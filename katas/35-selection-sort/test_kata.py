@@ -20,9 +20,13 @@ def test_orders_and_leaves_the_input():
     for sample in samples:
         snapshot = sample.copy()
         result = selection_sort(sample)
-        assert result == sorted(sample)
+        assert result == sorted(snapshot)
         assert sample == snapshot
-        assert result is not sample
+        if result is sample:
+            raise AssertionError(
+                "Return a new list. This result is the input object itself: "
+                + repr(sample)
+            )
 
 
 def test_a_longer_list():
@@ -31,4 +35,7 @@ def test_a_longer_list():
     result = selection_sort(values)
     assert result == sorted(snapshot)
     assert values == snapshot
-    assert result is not values
+    if result is values:
+        raise AssertionError(
+            "Return a new list. This result is the input object itself."
+        )

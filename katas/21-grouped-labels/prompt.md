@@ -1,0 +1,41 @@
+# Grouped labels
+
+Two labels are the same family when they use the same letters the same number of times. `eat` and `tea` are one family. `eat` and `tan` are not.
+
+Group the labels. Keep the order of labels inside a family as they appeared in the input. Order the families by the first time each family appears.
+
+## Contract
+
+```python
+def grouped_labels(words: list[str]) -> list[list[str]]:
+```
+
+Letters are case-sensitive. An empty string is a label. Its family is other empty strings.
+
+## Examples
+
+```python
+grouped_labels(["eat", "tea", "tan", "ate", "nat", "bat"]) == [
+    ["eat", "tea", "ate"],
+    ["tan", "nat"],
+    ["bat"],
+]
+grouped_labels(["", ""]) == [["" , ""]]
+grouped_labels([]) == []
+```
+
+## Constraints
+
+- `0 <= len(words) <= 10_000`
+- Each word is at most 100 characters.
+- Aim for O(total characters) with a count key, or O(total characters log alphabet) with a sort key. Say which one you used.
+
+## In the interview
+
+The key is the multiset of characters, not the word. A sorted word is a fine key. A count of 26 letters is the linear key when you promise lowercase English. This prompt allows any characters, so sort or count what you actually see.
+
+```bash
+uv run dojo test 21
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

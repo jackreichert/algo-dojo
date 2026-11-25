@@ -1,0 +1,8 @@
+{
+  "id": "27",
+  "slug": "phrase-palindrome",
+  "title": "Phrase palindrome",
+  "pattern": "two pointers",
+  "difficulty": "easy",
+  "minutes": 15
+}

@@ -1,0 +1,39 @@
+# Merge relays
+
+Two relay chains are already sorted by value, smallest first. Splice them into one sorted chain.
+
+## Contract
+
+```python
+class Relay:
+    def __init__(self, value: int, nxt: Relay | None = None):
+        self.value = value
+        self.next = nxt
+
+def merge_relays(left: Relay | None, right: Relay | None) -> Relay | None:
+```
+
+Rewire the existing nodes. Do not allocate nodes that carry the input values. When the two heads have the same value, take the node from `left`.
+
+Either argument may be `None`.
+
+## Examples
+
+`left` is 1, then 3, then 5. `right` is 2, then 2, then 4. The result is 1, 2, 2, 3, 4, 5, using those same nodes.
+
+`left` is 1, then 2. `right` is 1, then 3. The result starts with the left 1, then the right 1, then 2, then 3.
+
+## Constraints
+
+- Each chain is sorted ascending.
+- Aim for one pass and O(1) extra memory. A dummy head is fine. It must not appear in the result.
+
+## In the interview
+
+Say that the dummy head is not a data node. The values in the answer are the input nodes.
+
+```bash
+uv run dojo test 28
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

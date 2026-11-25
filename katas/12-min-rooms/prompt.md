@@ -1,0 +1,44 @@
+# Minimum rooms
+
+Meetings are half-open ranges `[start, end)`. A meeting that ends at time `t` frees its room for a meeting that starts at `t`.
+
+Return the smallest number of rooms that can hold every meeting. Meetings cannot share a room while they overlap.
+
+## Contract
+
+```python
+def min_rooms(meetings: list[tuple[int, int]]) -> int:
+```
+
+The input may be unsorted.
+
+Raise `ValueError` when any meeting has `end < start`. A zero-length meeting, `start == end`, ends as soon as it starts. It frees the room for any other meeting that starts at that same time. On its own it still counts as one room.
+
+An empty list returns 0.
+
+## Examples
+
+```python
+min_rooms([(0, 30), (5, 10), (15, 20)]) == 2
+min_rooms([(1, 2), (2, 3)]) == 1
+min_rooms([(1, 5), (2, 6), (3, 7)]) == 3
+min_rooms([]) == 0
+```
+
+## Constraints
+
+- `0 <= len(meetings) <= 10_000`
+- Starts and ends are integers and may be negative.
+- Aim for O(n log n) time.
+
+## In the interview
+
+Ask whether the ranges are half-open. This prompt says yes, so a meeting that ends at `t` and a meeting that starts at `t` need one room, not two. That is the opposite of the inclusive blocks in kata 03.
+
+Sort by start time. Keep the end times of meetings that are still using a room.
+
+```bash
+uv run dojo test 12
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

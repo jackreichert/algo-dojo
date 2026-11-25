@@ -1,0 +1,44 @@
+# Fewest coins
+
+You have unlimited coins of the given denominations. Make exactly `amount` with as few coins as possible.
+
+## Contract
+
+```python
+def fewest_coins(amount: int, coins: list[int]) -> int | None:
+```
+
+Return the number of coins. Return `None` when the amount cannot be made.
+
+`amount == 0` returns 0. You make nothing with no coins.
+
+Raise `ValueError` when `amount < 0` or any coin is less than 1.
+
+Denominations may repeat. A repeat is the same denomination.
+
+## Examples
+
+```python
+fewest_coins(11, [1, 5, 6]) == 2
+fewest_coins(3, [2]) is None
+fewest_coins(0, [2]) == 0
+fewest_coins(0, []) == 0
+```
+
+`6 + 5` makes 11 with two coins. Three 1s and one... 6 + 5 is fewer than 5 + 5 + 1.
+
+## Constraints
+
+- `0 <= amount <= 10_000`
+- `0 <= len(coins) <= 100`
+- Aim for O(amount * denominations) time.
+
+## In the interview
+
+A greedy "take the largest coin" choice fails. With coins 1, 5, and 6, greedy takes 6 then five 1s for amount 11, which is six coins. The best is 5 + 6. Say that before you build the table.
+
+```bash
+uv run dojo test 15
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

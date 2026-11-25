@@ -1,0 +1,48 @@
+# Relay cycle
+
+A relay is a singly linked list of hops. A hop points at the next hop, or at nothing. The chain has a cycle when some hop is reachable again by following `next`.
+
+Detect that cycle.
+
+## Contract
+
+The node class is given. Write the function.
+
+```python
+class Relay:
+    def __init__(self, value: int, nxt: Relay | None = None):
+        self.value = value
+        self.next = nxt
+
+def has_cycle(head: Relay | None) -> bool:
+```
+
+Return `True` when a cycle exists, including a hop that points at itself.
+
+Return `False` for an empty chain and for a chain that ends.
+
+Do not modify the chain. Values are not unique, so you cannot detect a cycle by seeing a repeated number.
+
+## Examples
+
+```text
+1 -> 2 -> 3 -> None          False
+1 -> 2 -> 3 -> 2             True
+1 -> 1                       True
+None                         False
+```
+
+## Constraints
+
+- The chain can be long. Do not store every hop you have seen if you can avoid it.
+- Aim for O(n) time and O(1) extra memory.
+
+## In the interview
+
+Ask whether you may mark nodes, and whether values are unique. This prompt says do not modify the chain, and values can repeat. Two pointers are the constant-memory answer. A set of seen node identities is the clear answer, and it uses O(n) memory. Mention both.
+
+```bash
+uv run dojo test 11
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

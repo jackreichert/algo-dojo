@@ -1,0 +1,39 @@
+# Power set
+
+List every subset of a set of distinct ids.
+
+## Contract
+
+```python
+def power_set(values: list[int]) -> list[list[int]]:
+```
+
+`values` holds distinct integers. Return every subset. Inside a subset, keep the relative order from `values`.
+
+Order the subsets by this rule: at each index, first include the value, then skip it. The full list comes first. The empty subset comes last.
+
+Do not change `values`.
+
+## Examples
+
+```python
+power_set([1, 2]) == [[1, 2], [1], [2], []]
+power_set([1]) == [[1], []]
+power_set([]) == [[]]
+```
+
+## Constraints
+
+- `0 <= len(values) <= 16`
+- Values are distinct.
+- The answer has `2^n` subsets. Writing them down is the bound.
+
+## In the interview
+
+There are `2^n` subsets. You cannot do better than writing them all. The work is to generate each one once, in a stable order.
+
+```bash
+uv run dojo test 30
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

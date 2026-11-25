@@ -1,0 +1,40 @@
+# Rotated search
+
+A list of distinct version numbers was sorted, then rotated. Some suffix was moved in front of the prefix. The list may also be rotated by zero places, so it is still sorted.
+
+Find the index of a target version.
+
+## Contract
+
+```python
+def rotated_search(versions: list[int], target: int) -> int:
+```
+
+Return the index, or `-1` when the target is absent.
+
+Values are distinct. An empty list returns `-1`.
+
+## Examples
+
+```python
+rotated_search([4, 5, 6, 7, 0, 1, 2], 0) == 4
+rotated_search([4, 5, 6, 7, 0, 1, 2], 3) == -1
+rotated_search([1, 2, 3, 4], 3) == 2
+rotated_search([3, 1], 1) == 1
+rotated_search([], 1) == -1
+```
+
+## Constraints
+
+- `0 <= len(versions) <= 10_000`
+- Aim for O(log n) time and O(1) extra memory.
+
+## In the interview
+
+Ask whether duplicates are allowed. This prompt says no. Duplicates are the follow-up, and they break a clean log-n search. One half of the list is always sorted. Decide which half, then decide whether the target sits in it.
+
+```bash
+uv run dojo test 05
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

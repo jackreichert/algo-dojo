@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+*.egg
+dist/
+build/
+.coverage
+.coverage.*
+coverage.xml
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Local solve state. The katas stay unsolved in git.
+.dojo/

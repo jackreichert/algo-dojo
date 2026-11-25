@@ -1,0 +1,8 @@
+{
+  "id": "15",
+  "slug": "fewest-coins",
+  "title": "Fewest coins",
+  "pattern": "dynamic programming",
+  "difficulty": "medium",
+  "minutes": 30
+}

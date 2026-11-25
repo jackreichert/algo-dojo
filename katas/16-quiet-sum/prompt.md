@@ -1,0 +1,39 @@
+# Quiet sum
+
+A list of non-negative scores sits in a row. Pick a subset with the largest sum. You may not pick two scores that are next to each other. You may skip any score, including every score.
+
+## Contract
+
+```python
+def quiet_sum(values: list[int]) -> int:
+```
+
+Return that sum. An empty list returns 0.
+
+Raise `ValueError` when any value is negative.
+
+## Examples
+
+```python
+quiet_sum([2, 7, 9, 3, 1]) == 12
+quiet_sum([1, 2]) == 2
+quiet_sum([5]) == 5
+quiet_sum([]) == 0
+```
+
+`2 + 9 + 1` is 12. `7 + 3` is 10. `7 + 1` is 8.
+
+## Constraints
+
+- `0 <= len(values) <= 100_000`
+- Aim for O(n) time and O(1) extra memory.
+
+## In the interview
+
+At each index the choice is small: take this score and skip the previous one, or skip this score and keep the best answer so far. You do not need a table of subsets.
+
+```bash
+uv run dojo test 16
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

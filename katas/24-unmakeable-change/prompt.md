@@ -1,0 +1,41 @@
+# Unmakeable change
+
+You have a handful of coins. Each coin may be used once. Find the smallest positive amount you cannot make.
+
+## Contract
+
+```python
+def unmakeable_change(coins: list[int]) -> int:
+```
+
+Coins are positive integers. The input may be unsorted. You may use each coin at most once.
+
+Raise `ValueError` when any coin is less than 1.
+
+If you have no coins, the answer is 1.
+
+## Examples
+
+```python
+unmakeable_change([1, 2, 5]) == 4
+unmakeable_change([1, 1, 1, 1]) == 5
+unmakeable_change([2]) == 1
+unmakeable_change([]) == 1
+```
+
+With 1 and 2 you can make 1, 2, and 3. You cannot make 4. The 5 does not fill that hole.
+
+## Constraints
+
+- `0 <= len(coins) <= 10_000`
+- Aim for O(n log n) time, dominated by the sort.
+
+## In the interview
+
+Sort the coins. Track the largest amount such that you can make every positive integer up to it. A coin extends that run only when it is not larger than that amount plus one.
+
+```bash
+uv run dojo test 24
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

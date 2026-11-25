@@ -1,0 +1,35 @@
+# Phrase palindrome
+
+A launch phrase is a palindrome when it reads the same forward and backward. Ignore case. Ignore every character that is not a letter or a digit.
+
+## Contract
+
+```python
+def phrase_palindrome(text: str) -> bool:
+```
+
+Return `True` when the letters and digits form a palindrome. An empty phrase is a palindrome. A phrase with no letters or digits is a palindrome.
+
+## Examples
+
+```python
+phrase_palindrome("A man, a plan, a canal: Panama") is True
+phrase_palindrome("race a car") is False
+phrase_palindrome("") is True
+phrase_palindrome("0P") is False
+```
+
+## Constraints
+
+- `0 <= len(text) <= 100_000`
+- Aim for one pass and O(1) extra memory.
+
+## In the interview
+
+Ask whether spaces and punctuation count. This prompt says they do not. Ask whether digits count. This prompt says they do.
+
+```bash
+uv run dojo test 27
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

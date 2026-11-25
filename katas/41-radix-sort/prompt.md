@@ -1,0 +1,36 @@
+# Radix sort
+
+Sort non-negative integers one digit at a time, from the ones place toward the highest place. Each pass is a stable counting sort on that digit.
+
+## Contract
+
+```python
+def radix_sort(values: list[int]) -> list[int]:
+```
+
+Return a new list in ascending order. Do not change `values`.
+
+Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+
+## Examples
+
+```python
+radix_sort([32, 5, 41, 8]) == [5, 8, 32, 41]
+radix_sort([0, 10, 2]) == [0, 2, 10]
+```
+
+## Constraints
+
+- `0 <= len(values) <= 100_000`
+- Every value is `>= 0`. A negative raises `ValueError`.
+- Aim for O(d (n + 10)), where d is the number of digits in the largest value.
+
+## In the interview
+
+The pass must be stable, or an earlier digit decision is lost. Least-significant digit first is the version that uses a stable pass. Most-significant digit first is a different recursion.
+
+```bash
+uv run dojo test 41
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

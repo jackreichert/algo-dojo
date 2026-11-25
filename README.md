@@ -6,34 +6,63 @@ The set follows the category map on [AlgoExpert](https://www.algoexpert.io/quest
 
 The practice method is the one in [AlgoExpert and Technical Interviews](../../websites/jackreichert.com/content/posts/2023-06-23-algoexpert-and-technical-interviews.md): about half an hour, walk the prompt, compare a slow solution and a better one by time and memory, then code. If you get stuck, take one hint. If you are still stuck, read the walkthrough, close it, and solve the worksheet again. That essay's working number was about 25 problems before the patterns started to show up in real interviews, and about 50 before they felt comfortable. Katas 01–25 are that first pass. Katas 26–33 are the next patterns. Fluency comes from the drill, timed or not, and from solving a kata again on a blank sheet.
 
-## Practice one kata
+## How to work
 
-From this directory:
+Work in this directory. Run `uv sync` once. Then:
 
 ```bash
-uv sync
-uv run dojo list
+uv run dojo next
 uv run dojo show 01
 ```
 
-Edit `katas/01-pair-sum/solution.py`. Then:
+`show` prints the prompt. The same text is `katas/01-pair-sum/prompt.md`.
+
+Write your code in `katas/01-pair-sum/solution.py`. Save that file. Run:
 
 ```bash
 uv run dojo test 01
 ```
 
-A passing test marks the kata solved on this machine. That mark lives in `.dojo/`, which git ignores.
+The tests import `solution.py` and call the function in the prompt. A passing run marks the kata solved on this machine. The mark lives in `.dojo/`, which git ignores.
 
-When the tests pass, or when you want the lesson anyway:
+Say the slow version, its cost, and a better version before you type. When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. Then:
 
 ```bash
-# read katas/01-pair-sum/walkthrough.md
 uv run dojo next
 ```
 
-`reference.py` is the executable copy of the solution in the walkthrough. `uv run dojo check` runs the tests against those references. Leave both closed while you solve.
+### Which file
 
-`solution.py` starts as a copy of `stub.py`. After you solve, `stub.py` stays blank so you can restore it.
+| File | What you do with it |
+|---|---|
+| `prompt.md` | Read the question. |
+| `solution.py` | Edit this. The tests load it. |
+| `stub.py` | Leave it. It stays blank. `dojo redo` copies it over `solution.py`. |
+| `hints.md` | Leave it closed. `dojo hint 01` prints one nudge. |
+| `test_kata.py` | Leave it. These are the checks. |
+| `walkthrough.md` | Open after you have a solution, or when you want the lesson. |
+| `reference.py` | Leave it closed. It is the walkthrough as code. `dojo check` loads it. |
+
+A print in `stub.py` does not run. The tests never import that file.
+
+### Prints
+
+`dojo test` runs pytest, and pytest holds stdout. A `print` inside your function shows up in the failure report when a test fails. A passing test stays quiet. Put the print on a path the test calls, and save `solution.py` before you run the test.
+
+### When you are stuck
+
+```bash
+uv run dojo hint 01
+uv run dojo hint 01 --all
+```
+
+Each hint is one nudge. The walkthrough stays closed. If you still want the lesson, read `walkthrough.md`, close it, and solve the kata again:
+
+```bash
+uv run dojo redo 01
+```
+
+`redo` archives the current `solution.py` under `.dojo/attempts/` when it differs from the stub, then restores the blank sheet and closes the hints.
 
 ## Get sharp
 
@@ -93,8 +122,19 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 | 31 | Grid distance | graph bfs | medium | 25 |
 | 32 | Prefix tree | trie | medium | 30 |
 | 33 | Kth largest | heap / top-k | medium | 20 |
+| 34 | Bubble sort | sorting | easy | 15 |
+| 35 | Selection sort | sorting | easy | 15 |
+| 36 | Insertion sort | sorting | easy | 20 |
+| 37 | Merge sort | sorting | medium | 30 |
+| 38 | Quick sort | sorting | medium | 30 |
+| 39 | Heap sort | sorting | medium | 30 |
+| 40 | Counting sort | sorting | medium | 25 |
+| 41 | Radix sort | sorting | medium | 30 |
+| 42 | Bucket sort | sorting | medium | 25 |
 
 Kata 11 is the short one. The walkthrough also covers the usual follow-up: where the cycle starts. Katas 13–25 fill the categories the first pass skipped. Katas 26–33 add the triplet scan, a phrase palindrome, a list merge, a minimum stack, subsets, a shortest grid walk, a prefix tree, and a size-k heap.
+
+Katas 34–42 are the sorts you write by hand. Comparison sorts are bubble, selection, insertion, merge, quick, and heap. The other three count or bucket the values: counting, radix, and bucket. Python's `sorted` is Timsort. These worksheets do not accept a call to it. Start them with `uv run dojo next --pattern sorting`.
 
 Say the slow version, then the cost, then the better version, before you write code. `uv run dojo drill --pair` is the 45-minute shape.
 
@@ -127,7 +167,7 @@ katas/04-warmer-span/
   meta.json
 ```
 
-Tests load `solution.py` unless `DOJO_REFERENCE=1`, in which case they load `reference.py`. The check command sets that for you.
+Tests load `solution.py`. `uv run dojo check` sets `DOJO_REFERENCE=1` and loads `reference.py` instead. See [How to work](#how-to-work) for the edit loop.
 
 ## Requirements
 

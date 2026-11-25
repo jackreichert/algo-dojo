@@ -1,0 +1,34 @@
+import os
+import random
+from pathlib import Path
+
+from dojo.loader import load_kata
+
+heap_sort = load_kata(Path(__file__).parent).heap_sort
+
+
+def test_is_hand_written():
+    if os.environ.get("DOJO_REFERENCE") == "1":
+        return
+    source = Path(__file__).with_name("solution.py").read_text(encoding="utf-8")
+    for banned in ("sorted(", ".sort(", "heapq"):
+        assert banned not in source
+
+
+def test_orders_and_leaves_the_input():
+    samples = [[], [1], [2, 1], [1, 2, 2, 1], [5, 4, 3, 2, 1], [1, 2, 3], [-2, 0, -2, 5, 3], [3, 3, 3]]
+    for sample in samples:
+        snapshot = sample.copy()
+        result = heap_sort(sample)
+        assert result == sorted(sample)
+        assert sample == snapshot
+        assert result is not sample
+
+
+def test_a_longer_list():
+    values = [random.Random(0).randint(-20, 40) for _ in range(50)]
+    snapshot = values.copy()
+    result = heap_sort(values)
+    assert result == sorted(snapshot)
+    assert values == snapshot
+    assert result is not values

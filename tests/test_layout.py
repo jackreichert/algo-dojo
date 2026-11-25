@@ -11,7 +11,7 @@ from dojo.practice import split_hints
 
 def test_catalog_has_the_starter_set():
     katas = discover()
-    assert [kata.id for kata in katas] == [f"{i:02d}" for i in range(1, 34)]
+    assert [kata.id for kata in katas] == [f"{i:02d}" for i in range(1, 43)]
     folders = [kata.path.name for kata in katas]
     assert folders == [kata.key for kata in katas]
 

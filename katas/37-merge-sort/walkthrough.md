@@ -1,0 +1,74 @@
+# Walkthrough: Merge sort
+
+Open this when you have a solution, or when you want the lesson.
+
+## What they are asking
+
+Split the list in half until each piece has one value. Merge those pieces back together in order.
+
+## Slow version
+
+Recurse on both halves, then merge two sorted lists with two pointers.
+
+## Insight
+
+A list of one value is sorted. Merging two sorted lists is a linear scan. The left head wins a tie, so earlier equals stay earlier.
+
+## Walk `[5, 1, 4, 2]`
+
+Split into `[5, 1]` and `[4, 2]`. Those split into `[5]`, `[1]`, `[4]`, and `[2]`.
+
+Merge `[5]` and `[1]` into `[1, 5]`. Merge `[4]` and `[2]` into `[2, 4]`. Merge those into `[1, 2, 4, 5]`.
+
+On a tie, `<=` takes the left run first.
+
+## Solution
+
+```python
+def merge_sort(values: list[int]) -> list[int]:
+    if len(values) < 2:
+        return list(values)
+    mid = len(values) // 2
+    left = merge_sort(values[:mid])
+    right = merge_sort(values[mid:])
+    return _merge(left, right)
+
+
+def _merge(left: list[int], right: list[int]) -> list[int]:
+    merged: list[int] = []
+    i = 0
+    j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
+```
+
+This is the same code as `reference.py`.
+
+## Cost
+
+- Time: O(n log n) on every input.
+- Memory: O(n) for the merged lists, plus O(log n) stack frames.
+
+## Pitfalls
+
+- Using `<` in the merge. An equal value from the right run would jump ahead of the left run.
+- Merging in place without a buffer. It is possible and it is a different algorithm.
+- Forgetting the base case. A one-value list must return a copy, not recurse forever.
+
+## Follow-ups
+
+- Bottom-up merge sort walks widths of 1, 2, 4, and so on. No recursion.
+- Merge k sorted lists. A heap of the current heads does that. Kata 28 is the two-list case.
+- Timsort is merge sort on natural runs, with insertion sort for short runs.
+
+## Close the interview
+
+"I split until each piece has one value, then I merge. During a merge I take the smaller head, and on a tie I take the left head. Every input is O(n log n), and the merge buffer is linear."

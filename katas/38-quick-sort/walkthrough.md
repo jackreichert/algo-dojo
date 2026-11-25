@@ -1,0 +1,72 @@
+# Walkthrough: Quick sort
+
+Open this when you have a solution, or when you want the lesson.
+
+## What they are asking
+
+Pick a pivot, partition the other values into those smaller than the pivot and those larger, then sort the two sides.
+
+## Slow version
+
+Partition around a pivot, then recurse on each side. The sides are shorter, so the recursion ends.
+
+## Insight
+
+Lomuto partition walks the window once. Values smaller than the pivot swap into a growing left region. The pivot swaps into the boundary. Then both sides are sorted the same way.
+
+## Walk `[5, 1, 4, 2]` with the last value as pivot
+
+The window is the whole list and the pivot is 2. 1 is the only value smaller than 2, so it swaps into index 0. The list is `[1, 5, 4, 2]`. The pivot swaps into index 1. The list is `[1, 2, 4, 5]`.
+
+The left side is `[1]`. The right side is `[4, 5]`, already in order after its own partition.
+
+## Solution
+
+```python
+def quick_sort(values: list[int]) -> list[int]:
+    ordered = list(values)
+    _quick(ordered, 0, len(ordered) - 1)
+    return ordered
+
+
+def _quick(ordered: list[int], lo: int, hi: int) -> None:
+    if lo >= hi:
+        return
+    pivot = _partition(ordered, lo, hi)
+    _quick(ordered, lo, pivot - 1)
+    _quick(ordered, pivot + 1, hi)
+
+
+def _partition(ordered: list[int], lo: int, hi: int) -> int:
+    pivot = ordered[hi]
+    store = lo
+    for index in range(lo, hi):
+        if ordered[index] < pivot:
+            ordered[store], ordered[index] = ordered[index], ordered[store]
+            store += 1
+    ordered[store], ordered[hi] = ordered[hi], ordered[store]
+    return store
+```
+
+This is the same code as `reference.py`.
+
+## Cost
+
+- Time: O(n log n) average. O(n^2) when every partition is lopsided. A sorted or reverse-sorted list does that with this pivot.
+- Memory: O(log n) stack on average, O(n) in the worst case. The sort itself is in place on a copy.
+
+## Pitfalls
+
+- Recursing on the pivot's own index. The pivot is already home. Recurse on the two strict sides.
+- Forgetting that a sorted input is the worst case for a fixed end pivot.
+- Claiming the sort is stable. Partition swaps do not preserve the order of equal values.
+
+## Follow-ups
+
+- Swap a random index into the pivot slot before you partition.
+- Three-way partition keeps one region for values equal to the pivot. Duplicates then cost linear time.
+- Introsort switches to heap sort when the recursion gets too deep. That caps the worst case at O(n log n).
+
+## Close the interview
+
+"I copy the list, then partition around the last value. Smaller values swap to the left, the pivot lands on the boundary, and I sort each side. I name the sorted-input worst case before I call this version done."

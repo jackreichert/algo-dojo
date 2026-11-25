@@ -1,0 +1,35 @@
+# Heap sort
+
+Turn the list into a max-heap. Then move the root, which is the largest value, to the end, and repair the heap on the prefix that remains.
+
+## Contract
+
+```python
+def heap_sort(values: list[int]) -> list[int]:
+```
+
+Return a new list in ascending order. Do not change `values`.
+
+Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.
+
+## Examples
+
+```python
+heap_sort([5, 1, 4, 2, 3]) == [1, 2, 3, 4, 5]
+heap_sort([3, 1, 2]) == [1, 2, 3]
+```
+
+## Constraints
+
+- `0 <= len(values) <= 100_000`
+- Aim for O(n log n) time and O(1) extra memory on the working copy.
+
+## In the interview
+
+Write the index arithmetic. Children of index `i` are `2i + 1` and `2i + 2`. Build the heap from the last parent backward. This sort is not stable.
+
+```bash
+uv run dojo test 39
+```
+
+`walkthrough.md` is the lesson. Open it when you have a solution, or when you want to be taught the pattern.

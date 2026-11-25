@@ -7,7 +7,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dojo.catalog import ROOT, Kata, load_progress, mark_progress
+from dojo.catalog import ROOT, Kata, is_passed, load_progress, mark_progress
 
 HINTS = ROOT / ".dojo" / "hints.json"
 SESSION = ROOT / ".dojo" / "session.json"
@@ -90,22 +90,31 @@ def show_hint(kata: Kata, *, reset: bool = False, show_all: bool = False) -> int
     return 0
 
 
-def redo(kata: Kata, *, now: datetime | None = None) -> int:
-    stub = kata.path / "stub.py"
-    solution = kata.path / "solution.py"
+def sheet_names(lang: str) -> tuple[str, str]:
+    if lang == "js":
+        return "stub.js", "solution.js"
+    if lang == "py":
+        return "stub.py", "solution.py"
+    raise ValueError(f"Unknown language {lang!r}")
+
+
+def redo(kata: Kata, *, now: datetime | None = None, lang: str = "py") -> int:
+    stub_name, solution_name = sheet_names(lang)
+    stub = kata.path / stub_name
+    solution = kata.path / solution_name
     current = solution.read_text(encoding="utf-8")
     blank = stub.read_text(encoding="utf-8")
     if current != blank:
         moment = now or datetime.now(timezone.utc)
         stamp = moment.strftime("%Y%m%dT%H%M%SZ")
         ATTEMPTS.mkdir(parents=True, exist_ok=True)
-        archive = ATTEMPTS / f"{kata.id}-{stamp}.py"
+        archive = ATTEMPTS / f"{kata.id}-{stamp}{stub.suffix}"
         archive.write_text(current, encoding="utf-8")
         print(f"Archived the current sheet to {archive}")
     else:
         print("The sheet is already blank.")
     solution.write_text(blank, encoding="utf-8")
-    mark_progress(kata.id, False)
+    mark_progress(kata.id, False, lang=lang)
     state = _load_json(HINTS)
     state[kata.id] = 0
     _save_json(HINTS, state)
@@ -115,7 +124,14 @@ def redo(kata: Kata, *, now: datetime | None = None) -> int:
     return 0
 
 
-def choose_drill(katas: list[Kata], *, pattern: str | None, pair: bool, kata: Kata | None) -> list[Kata]:
+def choose_drill(
+    katas: list[Kata],
+    *,
+    pattern: str | None,
+    pair: bool,
+    kata: Kata | None,
+    lang: str = "py",
+) -> list[Kata]:
     if kata is not None:
         return [kata]
     progress = load_progress()
@@ -123,7 +139,7 @@ def choose_drill(katas: list[Kata], *, pattern: str | None, pair: bool, kata: Ka
     if pattern:
         needle = pattern.lower()
         pool = [item for item in katas if needle in item.pattern.lower()]
-    open_katas = [item for item in pool if not progress.get(item.id, {}).get("passed")]
+    open_katas = [item for item in pool if not is_passed(progress, item.id, lang)]
     if not open_katas:
         return []
     count = 2 if pair else 1
@@ -145,7 +161,7 @@ def clock_line(elapsed: float, *, timed: bool, budget: object) -> str | None:
     return f"Time: {elapsed:.1f} min. Budget: {budget} min. You are {relation} the budget."
 
 
-def start_drill(chosen: list[Kata], *, timed: bool = True) -> int:
+def start_drill(chosen: list[Kata], *, timed: bool = True, lang: str = "py") -> int:
     if not chosen:
         print("No open kata matches that drill.")
         return 1
@@ -155,6 +171,7 @@ def start_drill(chosen: list[Kata], *, timed: bool = True) -> int:
         "started_at": datetime.now(timezone.utc).isoformat(),
         "budget_minutes": budget,
         "timed": timed,
+        "lang": lang,
     }
     _save_json(SESSION, session)
     if timed:
@@ -169,7 +186,8 @@ def start_drill(chosen: list[Kata], *, timed: bool = True) -> int:
             print(f"{item.key}  {item.title}  ({item.pattern})")
         print(f"uv run dojo show {item.id}")
     print()
-    print("uv run dojo grade")
+    grade = "uv run dojo grade" if lang == "py" else "uv run dojo grade --lang js"
+    print(grade)
     return 0
 
 
@@ -190,7 +208,7 @@ def record_round(payload: dict) -> None:
         handle.write(json.dumps(payload) + "\n")
 
 
-def pattern_rows(katas: list[Kata]) -> list[tuple[str, int, int]]:
+def pattern_rows(katas: list[Kata], *, lang: str = "py") -> list[tuple[str, int, int]]:
     progress = load_progress()
     buckets: dict[str, list[Kata]] = {}
     for kata in katas:
@@ -198,6 +216,6 @@ def pattern_rows(katas: list[Kata]) -> list[tuple[str, int, int]]:
     rows = []
     for pattern in sorted(buckets):
         group = buckets[pattern]
-        solved = sum(1 for kata in group if progress.get(kata.id, {}).get("passed"))
+        solved = sum(1 for kata in group if is_passed(progress, kata.id, lang))
         rows.append((pattern, len(group) - solved, solved))
     return rows

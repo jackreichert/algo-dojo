@@ -10,6 +10,12 @@ Merge them.
 def merge_blocks(blocks: list[tuple[int, int]]) -> list[tuple[int, int]]:
 ```
 
+```javascript
+export function mergeBlocks(blocks) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Each block is `(start, end)` with `end >= start`. The input may be unsorted.
 
 Return the merged blocks sorted by start time.

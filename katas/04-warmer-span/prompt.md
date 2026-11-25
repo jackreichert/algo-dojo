@@ -8,6 +8,12 @@ A room log gives one temperature per day. For each day, find how many days you w
 def warmer_span(temps: list[int]) -> list[int]:
 ```
 
+```javascript
+export function warmerSpan(temps) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return a list of the same length. An equal temperature does not count as warmer.
 
 ## Examples

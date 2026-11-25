@@ -8,6 +8,12 @@ A stretch is a contiguous run of the list. Find the largest sum of any non-empty
 def best_stretch(values: list[int]) -> int:
 ```
 
+```javascript
+export function bestStretch(values) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 The stretch must contain at least one value. If every value is negative, the answer is the largest value.
 
 Raise `ValueError` when `values` is empty.

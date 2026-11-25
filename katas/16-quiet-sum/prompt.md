@@ -8,6 +8,12 @@ A list of non-negative scores sits in a row. Pick a subset with the largest sum.
 def quiet_sum(values: list[int]) -> int:
 ```
 
+```javascript
+export function quietSum(values) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return that sum. An empty list returns 0.
 
 Raise `ValueError` when any value is negative.

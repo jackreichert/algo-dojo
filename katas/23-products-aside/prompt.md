@@ -8,6 +8,12 @@ Build a new list where each position holds the product of every input value exce
 def products_aside(values: list[int]) -> list[int]:
 ```
 
+```javascript
+export function productsAside(values) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Do not use division. Do not change `values`.
 
 An empty list returns an empty list. A single value returns `[1]`, the product of no numbers.

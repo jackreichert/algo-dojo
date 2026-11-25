@@ -8,6 +8,12 @@ Find the first character that appears once in a string. "First" means the earlie
 def first_unique(text: str) -> str | None:
 ```
 
+```javascript
+export function firstUnique(text) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return that character. Return `None` when every character repeats, and when the string is empty.
 
 Characters are case-sensitive. A space is a character.

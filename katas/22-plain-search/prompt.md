@@ -8,6 +8,12 @@ A list of distinct integers is sorted ascending. Find the index of a target.
 def plain_search(values: list[int], target: int) -> int:
 ```
 
+```javascript
+export function plainSearch(values, target) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return the index, or `-1` when the target is absent.
 
 An empty list returns `-1`.

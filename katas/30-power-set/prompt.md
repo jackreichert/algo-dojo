@@ -8,6 +8,12 @@ List every subset of a set of distinct ids.
 def power_set(values: list[int]) -> list[list[int]]:
 ```
 
+```javascript
+export function powerSet(values) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 `values` holds distinct integers. Return every subset. Inside a subset, keep the relative order from `values`.
 
 Order the subsets by this rule: at each index, first include the value, then skip it. The full list comes first. The empty subset comes last.

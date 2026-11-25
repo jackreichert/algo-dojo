@@ -1,6 +1,6 @@
 # Algo Dojo
 
-Coding katas for a job search. Each kata has a prompt, a blank `solution.py`, tests, and a walkthrough you open when you want the lesson.
+Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests, and a walkthrough you open when you want the lesson. The worksheet is `solution.py` or `solution.js`.
 
 The set follows the category map on [AlgoExpert](https://www.algoexpert.io/questions) and the pattern groups in the [Blind 75](https://neetcode.io/practice/practice/blind75). Prompts and tests here are original. The algorithms are the standard ones those lists use. Nothing in this repo is copied from those sites.
 
@@ -23,7 +23,13 @@ Write your code in `katas/01-pair-sum/solution.py`. Save that file. Run:
 uv run dojo test 01
 ```
 
-The tests import `solution.py` and call the function in the prompt. A passing run marks the kata solved on this machine. The mark lives in `.dojo/`, which git ignores.
+The same kata in JavaScript is `solution.js`:
+
+```bash
+uv run dojo test 01 --lang js
+```
+
+The tests call the function in the prompt. A passing run marks that language solved on this machine. Python and JavaScript are tracked separately. The mark lives in `.dojo/`, which git ignores.
 
 Say the slow version, its cost, and a better version before you type. When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. Then:
 
@@ -36,12 +42,16 @@ uv run dojo next
 | File | What you do with it |
 |---|---|
 | `prompt.md` | Read the question. |
-| `solution.py` | Edit this. The tests load it. |
+| `solution.py` | Python sheet. The tests load it. |
 | `stub.py` | Leave it. It stays blank. `dojo redo` copies it over `solution.py`. |
+| `solution.js` | JavaScript sheet. `dojo test 01 --lang js` loads it. |
+| `stub.js` | Leave it. `dojo redo 01 --lang js` copies it over `solution.js`. |
 | `hints.md` | Leave it closed. `dojo hint 01` prints one nudge. |
-| `test_kata.py` | Leave it. These are the checks. |
-| `walkthrough.md` | Open after you have a solution, or when you want the lesson. |
+| `test_kata.py` | Leave it. These are the Python checks. |
+| `test_kata.js` | Leave it. These are the JavaScript checks. |
+| `walkthrough.md` | Open after you have a solution, or when you want the lesson. The lesson code is Python. |
 | `reference.py` | Leave it closed. It is the walkthrough as code. `dojo check` loads it. |
+| `reference.js` | Leave it closed. `dojo check --lang js` loads it. |
 
 A print in `stub.py` does not run. The tests never import that file.
 
@@ -145,8 +155,10 @@ uv run dojo list          # catalog and which katas you have solved here
 uv run dojo next          # first kata not marked solved
 uv run dojo show 04       # print the prompt
 uv run dojo test 04       # pytest against your solution.py
-uv run dojo test          # every worksheet, including the ones you have not started
-uv run dojo check         # prove the reference solutions still pass
+uv run dojo test 04 --lang js   # node tests against your solution.js
+uv run dojo test          # every Python worksheet, including the ones you have not started
+uv run dojo check         # prove the Python reference solutions still pass
+uv run dojo check --lang js     # prove the JavaScript reference solutions still pass
 uv run dojo drill         # start a timed round
 uv run dojo drill --untimed
 uv run dojo grade         # test that round
@@ -158,17 +170,21 @@ uv run pytest             # layout checks only; stubs stay blank
 ```text
 katas/04-warmer-span/
   prompt.md         # the question
-  solution.py       # you edit this
-  stub.py           # the blank sheet, used by `dojo redo`
+  solution.py       # Python sheet
+  stub.py           # the blank Python sheet, used by `dojo redo`
+  solution.js       # JavaScript sheet
+  stub.js           # the blank JavaScript sheet, used by `dojo redo --lang js`
   hints.md          # three nudges, opened by `dojo hint`
-  test_kata.py      # behavior tests
+  test_kata.py      # Python checks
+  test_kata.js      # JavaScript checks
   walkthrough.md    # lesson, after you solve
-  reference.py      # same solution, used by `dojo check`
+  reference.py      # Python solution, used by `dojo check`
+  reference.js      # JavaScript solution, used by `dojo check --lang js`
   meta.json
 ```
 
-Tests load `solution.py`. `uv run dojo check` sets `DOJO_REFERENCE=1` and loads `reference.py` instead. See [How to work](#how-to-work) for the edit loop.
+Tests load `solution.py`, or `solution.js` when you pass `--lang js`. `uv run dojo check` sets `DOJO_REFERENCE=1` and loads the reference file instead. See [How to work](#how-to-work) for the edit loop.
 
 ## Requirements
 
-Python 3.11 or newer. This repo pins 3.13 in `.python-version`. `uv sync` installs pytest and the `dojo` command.
+Python 3.11 or newer. This repo pins 3.13 in `.python-version`. `uv sync` installs pytest and the `dojo` command. JavaScript worksheets need Node 20 or newer. Node's built-in test runner runs them. There are no JavaScript dependencies to install.

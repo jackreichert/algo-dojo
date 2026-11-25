@@ -8,6 +8,12 @@ A string is a mix of round, square, and curly brackets: `()[]{}`. It matches whe
 def brackets_match(text: str) -> bool:
 ```
 
+```javascript
+export function bracketsMatch(text) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 The string contains only those six characters. Any other character makes the string not a match.
 
 An empty string matches.

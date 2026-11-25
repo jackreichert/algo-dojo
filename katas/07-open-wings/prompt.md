@@ -10,6 +10,12 @@ Count the wings.
 def count_open_wings(plan: list[str]) -> int:
 ```
 
+```javascript
+export function countOpenWings(plan) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Each string is one row. Every row has the same length.
 
 Raise `ValueError` when the rows differ in length, or when a cell is neither `.` nor `#`.

@@ -8,6 +8,12 @@ You have unlimited coins of the given denominations. Make exactly `amount` with 
 def fewest_coins(amount: int, coins: list[int]) -> int | None:
 ```
 
+```javascript
+export function fewestCoins(amount, coins) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return the number of coins. Return `None` when the amount cannot be made.
 
 `amount == 0` returns 0. You make nothing with no coins.

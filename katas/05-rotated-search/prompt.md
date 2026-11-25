@@ -10,6 +10,12 @@ Find the index of a target version.
 def rotated_search(versions: list[int], target: int) -> int:
 ```
 
+```javascript
+export function rotatedSearch(versions, target) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return the index, or `-1` when the target is absent.
 
 Values are distinct. An empty list returns `-1`.

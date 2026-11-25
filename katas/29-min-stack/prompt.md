@@ -12,6 +12,17 @@ class MinStack:
     def minimum(self) -> int: ...
 ```
 
+```javascript
+export class MinStack {
+  push(value) {}
+  pop() {}
+  top() {}
+  minimum() {}
+}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 `push` adds a value. `pop` removes the latest value and returns it. `top` returns the latest value and leaves it in place. `minimum` returns the smallest value still on the stack.
 
 `pop`, `top`, and `minimum` raise `ValueError` when the stack is empty.

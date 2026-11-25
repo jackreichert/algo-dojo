@@ -8,6 +8,14 @@ Turn the list into a max-heap. Then move the root, which is the largest value, t
 def heap_sort(values: list[int]) -> list[int]:
 ```
 
+```javascript
+export function heapSort(values) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
+The JavaScript tests read `solution.js` and reject a call to `.sort` or `.toSorted`.
+
 Return a new list in ascending order. Do not change `values`.
 
 Write the algorithm in this file. The tests read `solution.py` and reject a call to `sorted`, `list.sort`, or `heapq`.

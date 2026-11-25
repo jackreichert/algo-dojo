@@ -10,6 +10,12 @@ Group the labels. Keep the order of labels inside a family as they appeared in t
 def grouped_labels(words: list[str]) -> list[list[str]]:
 ```
 
+```javascript
+export function groupedLabels(words) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Letters are case-sensitive. An empty string is a label. Its family is other empty strings.
 
 ## Examples

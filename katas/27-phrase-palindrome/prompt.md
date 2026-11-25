@@ -8,6 +8,12 @@ A launch phrase is a palindrome when it reads the same forward and backward. Ign
 def phrase_palindrome(text: str) -> bool:
 ```
 
+```javascript
+export function phrasePalindrome(text) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return `True` when the letters and digits form a palindrome. An empty phrase is a palindrome. A phrase with no letters or digits is a palindrome.
 
 ## Examples

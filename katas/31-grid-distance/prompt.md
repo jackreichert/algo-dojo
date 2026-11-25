@@ -8,6 +8,12 @@ A floor plan has open tiles, walls, one start, and one exit. How many steps is t
 def grid_distance(plan: list[str]) -> int | None:
 ```
 
+```javascript
+export function gridDistance(plan) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Each string is a row.
 
 - `.` is open.

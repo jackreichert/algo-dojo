@@ -17,6 +17,16 @@ class Relay:
 def has_cycle(head: Relay | None) -> bool:
 ```
 
+```javascript
+export class Relay {
+  constructor(value, nxt = null) {}
+}
+
+export function hasCycle(head) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return `True` when a cycle exists, including a hop that points at itself.
 
 Return `False` for an empty chain and for a chain that ends.

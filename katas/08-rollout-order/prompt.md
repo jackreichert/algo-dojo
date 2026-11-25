@@ -10,6 +10,12 @@ Return one valid shipping order of every feature.
 def rollout_order(features: list[str], deps: list[tuple[str, str]]) -> list[str] | None:
 ```
 
+```javascript
+export function rolloutOrder(features, deps) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 If several orders are valid, return the lexicographically smallest one. Compare names as strings.
 
 Return `None` when:

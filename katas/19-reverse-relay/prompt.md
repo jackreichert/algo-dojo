@@ -15,6 +15,16 @@ class Relay:
 def reverse_relay(head: Relay | None) -> Relay | None:
 ```
 
+```javascript
+export class Relay {
+  constructor(value, nxt = null) {}
+}
+
+export function reverseRelay(head) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return the new head. An empty list stays empty. A single hop stays that hop.
 
 Do not allocate a new node. Rewire `next`.

@@ -15,6 +15,18 @@ class RecentCache:
     def put(self, key: str, value: int) -> None: ...
 ```
 
+```javascript
+export class RecentCache {
+  constructor(capacity) {}
+
+  get(key) {}
+
+  put(key, value) {}
+}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Raise `ValueError` when `capacity < 1`.
 
 Aim for O(1) average time on `get` and `put`.

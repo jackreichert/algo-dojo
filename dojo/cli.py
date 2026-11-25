@@ -8,7 +8,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-from dojo.catalog import ROOT, Kata, discover, load_progress, mark_progress, resolve
+from dojo.catalog import ROOT, Kata, discover, is_passed, load_progress, mark_progress, resolve
 from dojo.practice import (
     choose_drill,
     extract_followups,
@@ -23,18 +23,28 @@ from dojo.practice import (
 )
 
 
+def _add_lang(parser: argparse.ArgumentParser, *, default: str | None = "py") -> None:
+    help_text = "Worksheet language. Python is the default."
+    if default is None:
+        help_text = "Worksheet language. Defaults to the language of the open drill."
+    parser.add_argument("--lang", choices=("py", "js"), default=default, help=help_text)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="dojo",
-        description="Practice interview katas. Tests hit solution.py. Walkthroughs stay closed until you want them.",
+        description="Practice interview katas. Tests hit solution.py or solution.js. Walkthroughs stay closed until you want them.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("list", help="Show the kata catalog")
-    sub.add_parser("patterns", help="Show open and solved counts by pattern")
+    listing = sub.add_parser("list", help="Show the kata catalog")
+    _add_lang(listing)
+    patterns = sub.add_parser("patterns", help="Show open and solved counts by pattern")
+    _add_lang(patterns)
 
     nxt = sub.add_parser("next", help="Show the next kata that is not marked solved")
     nxt.add_argument("--pattern", help="Only katas whose pattern contains this text")
+    _add_lang(nxt)
 
     show = sub.add_parser("show", help="Print a prompt")
     show.add_argument("kata", help="Id, slug, or folder name")
@@ -43,24 +53,30 @@ def main(argv: list[str] | None = None) -> int:
     hint.add_argument("kata", nargs="?", help="Id, slug, or folder name. Defaults to the open drill.")
     hint.add_argument("--reset", action="store_true", help="Close the hints again")
     hint.add_argument("--all", action="store_true", help="Reveal all three hints")
+    _add_lang(hint)
 
     redo_cmd = sub.add_parser("redo", aliases=["reset"], help="Archive your sheet and restore the blank stub")
     redo_cmd.add_argument("kata", help="Id, slug, or folder name")
     redo_cmd.set_defaults(command="redo")
+    _add_lang(redo_cmd)
 
     drill = sub.add_parser("drill", help="Start a round")
     drill.add_argument("kata", nargs="?", help="Id, slug, or folder name")
     drill.add_argument("--pair", action="store_true", help="Two open katas. A timed pair is capped at 45 minutes")
     drill.add_argument("--pattern", help="Only katas whose pattern contains this text")
     drill.add_argument("--untimed", action="store_true", help="Same round, with no clock and no budget")
+    _add_lang(drill)
 
-    sub.add_parser("grade", help="Test the open drill. A timed drill also reports the clock")
+    grade = sub.add_parser("grade", help="Test the open drill. A timed drill also reports the clock")
+    _add_lang(grade, default=None)
 
-    test = sub.add_parser("test", help="Run tests against your solution.py")
+    test = sub.add_parser("test", help="Run tests against your worksheet")
     test.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to run every kata.")
+    _add_lang(test)
 
     check = sub.add_parser("check", help="Run tests against the reference solutions")
     check.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to check every kata.")
+    _add_lang(check)
 
     args = parser.parse_args(argv)
     katas = discover()
@@ -69,61 +85,70 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if args.command == "list":
-        return _list(katas)
+        return _list(katas, lang=args.lang)
     if args.command == "patterns":
-        return _patterns(katas)
+        return _patterns(katas, lang=args.lang)
     if args.command == "next":
-        return _next(katas, pattern=args.pattern)
+        return _next(katas, pattern=args.pattern, lang=args.lang)
     if args.command == "show":
         return _show(resolve(args.kata, katas))
     if args.command == "hint":
-        return show_hint(_hint_target(args.kata, katas), reset=args.reset, show_all=args.all)
+        return show_hint(
+            _hint_target(args.kata, katas, lang=args.lang),
+            reset=args.reset,
+            show_all=args.all,
+        )
     if args.command == "redo":
-        return redo(resolve(args.kata, katas))
+        return redo(resolve(args.kata, katas), lang=args.lang)
     if args.command == "drill":
         chosen = choose_drill(
             katas,
             pattern=args.pattern,
             pair=args.pair,
             kata=resolve(args.kata, katas) if args.kata else None,
+            lang=args.lang,
         )
-        return start_drill(chosen, timed=not args.untimed)
+        return start_drill(chosen, timed=not args.untimed, lang=args.lang)
     if args.command == "grade":
-        return _grade(katas)
+        return _grade(katas, lang=args.lang)
     if args.command == "test":
         chosen = [resolve(args.kata, katas)] if args.kata else katas
-        return _pytest(chosen, reference=False, record=True)
+        return _run(chosen, reference=False, record=True, lang=args.lang)
     if args.command == "check":
         chosen = [resolve(args.kata, katas)] if args.kata else katas
-        return _pytest(chosen, reference=True, record=False)
+        return _run(chosen, reference=True, record=False, lang=args.lang)
     parser.error(f"Unknown command {args.command}")
     return 2
 
 
-def _list(katas: list[Kata]) -> int:
+def _list(katas: list[Kata], *, lang: str) -> int:
     progress = load_progress()
+    if lang == "js":
+        print("Language: js")
     print(f"{'id':<4} {'slug':<20} {'level':<8} {'min':>4}  {'pattern':<22} status")
     for kata in katas:
-        solved = bool(progress.get(kata.id, {}).get("passed"))
+        solved = is_passed(progress, kata.id, lang)
         status = "solved" if solved else "open"
         print(
             f"{kata.id:<4} {kata.slug:<20} {kata.difficulty:<8} {kata.minutes:>4}  {kata.pattern:<22} {status}"
         )
     print()
-    print("Start a clock:  uv run dojo drill")
-    print("No clock:       uv run dojo drill --untimed")
-    print("Two in 45 min:  uv run dojo drill --pair")
+    print(f"Start a clock:  uv run dojo drill{_flag(lang)}")
+    print(f"No clock:       uv run dojo drill --untimed{_flag(lang)}")
+    print(f"Two in 45 min:  uv run dojo drill --pair{_flag(lang)}")
     return 0
 
 
-def _patterns(katas: list[Kata]) -> int:
+def _patterns(katas: list[Kata], *, lang: str) -> int:
+    if lang == "js":
+        print("Language: js")
     print(f"{'pattern':<22} {'open':>5} {'solved':>7}")
-    for pattern, open_count, solved in pattern_rows(katas):
+    for pattern, open_count, solved in pattern_rows(katas, lang=lang):
         print(f"{pattern:<22} {open_count:>5} {solved:>7}")
     return 0
 
 
-def _next(katas: list[Kata], *, pattern: str | None = None) -> int:
+def _next(katas: list[Kata], *, pattern: str | None = None, lang: str = "py") -> int:
     progress = load_progress()
     pool = katas
     if pattern:
@@ -133,26 +158,27 @@ def _next(katas: list[Kata], *, pattern: str | None = None) -> int:
             print(f"No kata has a pattern matching {pattern!r}.")
             return 1
     for kata in pool:
-        if not progress.get(kata.id, {}).get("passed"):
+        if not is_passed(progress, kata.id, lang):
             print(f"Next: {kata.key}  {kata.title}")
             print(f"Pattern: {kata.pattern}  ({kata.difficulty}, {kata.minutes} min)")
             print(kata.path / "prompt.md")
             print()
-            print(f"uv run dojo drill {kata.id}")
+            print(f"uv run dojo drill {kata.id}{_flag(lang)}")
             return 0
     print("Every kata in that set is marked solved.")
     return 0
 
 
-def _hint_target(token: str | None, katas: list[Kata]) -> Kata:
+def _hint_target(token: str | None, katas: list[Kata], *, lang: str) -> Kata:
     if token:
         return resolve(token, katas)
     session = load_session()
     ids = session.get("kata_ids")
     if isinstance(ids, list) and ids:
         return resolve(str(ids[0]), katas)
+    progress = load_progress()
     for kata in katas:
-        if not load_progress().get(kata.id, {}).get("passed"):
+        if not is_passed(progress, kata.id, lang):
             return kata
     return katas[0]
 
@@ -163,31 +189,46 @@ def _show(kata: Kata) -> int:
     return 0
 
 
-def _pytest(katas: list[Kata], *, reference: bool, record: bool) -> int:
+def _flag(lang: str) -> str:
+    return "" if lang == "py" else " --lang js"
+
+
+def _sheet(lang: str) -> str:
+    return "solution.js" if lang == "js" else "solution.py"
+
+
+def _run(katas: list[Kata], *, reference: bool, record: bool, lang: str) -> int:
     env = os.environ.copy()
     if reference:
         env["DOJO_REFERENCE"] = "1"
     else:
         env.pop("DOJO_REFERENCE", None)
-    paths = [str(kata.path) for kata in katas]
-    completed = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", *paths],
-        cwd=ROOT,
-        env=env,
-    )
+    if lang == "js":
+        command = ["node", "--test", *[str(kata.path / "test_kata.js") for kata in katas]]
+    else:
+        command = [sys.executable, "-m", "pytest", "-q", *[str(kata.path) for kata in katas]]
+    try:
+        completed = subprocess.run(command, cwd=ROOT, env=env)
+    except FileNotFoundError:
+        print("Node 20 or newer is required for --lang js.", file=sys.stderr)
+        return 1
     passed = completed.returncode == 0
     if record and len(katas) == 1:
-        mark_progress(katas[0].id, passed)
+        mark_progress(katas[0].id, passed, lang=lang)
         if passed:
-            _celebrate(katas[0])
+            _celebrate(katas[0], lang=lang)
         else:
-            print()
-            print(f"Edit {katas[0].path / 'solution.py'}")
-            print(f"One nudge, the lesson stays closed: uv run dojo hint {katas[0].id}")
+            _failed(katas[0], lang=lang)
     return completed.returncode
 
 
-def _celebrate(kata: Kata) -> None:
+def _failed(kata: Kata, lang: str) -> None:
+    print()
+    print(f"Edit {kata.path / _sheet(lang)}")
+    print(f"One nudge, the lesson stays closed: uv run dojo hint {kata.id}")
+
+
+def _celebrate(kata: Kata, lang: str) -> None:
     print()
     print(f"Solved {kata.key}.")
     followups = extract_followups((kata.path / "walkthrough.md").read_text(encoding="utf-8"))
@@ -197,11 +238,14 @@ def _celebrate(kata: Kata) -> None:
         print(followups)
         print()
     print(f"Lesson: {kata.path / 'walkthrough.md'}")
-    print(f"Blank sheet, when you want the pattern again: uv run dojo redo {kata.id}")
+    print(f"Blank sheet, when you want the pattern again: uv run dojo redo {kata.id}{_flag(lang)}")
 
 
-def _grade(katas: list[Kata]) -> int:
+def _grade(katas: list[Kata], lang: str | None) -> int:
     session = load_session()
+    if lang is None:
+        stored = session.get("lang")
+        lang = stored if stored in ("py", "js") else "py"
     ids = session.get("kata_ids")
     started_at = session.get("started_at")
     budget = session.get("budget_minutes")
@@ -214,16 +258,14 @@ def _grade(katas: list[Kata]) -> int:
     chosen = [resolve(str(kata_id), katas) for kata_id in ids]
     now = datetime.now(timezone.utc)
     elapsed = _elapsed_minutes(started_at, now)
-    exit_code = _pytest(chosen, reference=False, record=False)
+    exit_code = _run(chosen, reference=False, record=False, lang=lang)
     passed = exit_code == 0
     if len(chosen) == 1:
-        mark_progress(chosen[0].id, passed)
+        mark_progress(chosen[0].id, passed, lang=lang)
         if passed:
-            _celebrate(chosen[0])
+            _celebrate(chosen[0], lang=lang)
         else:
-            print()
-            print(f"Edit {chosen[0].path / 'solution.py'}")
-            print(f"One nudge, the lesson stays closed: uv run dojo hint {chosen[0].id}")
+            _failed(chosen[0], lang=lang)
     line = clock_line(elapsed, timed=timed, budget=budget)
     if line:
         print(line)
@@ -236,6 +278,7 @@ def _grade(katas: list[Kata]) -> int:
             "elapsed_minutes": round(elapsed, 2),
             "budget_minutes": budget,
             "timed": timed,
+            "lang": lang,
             "passed": passed,
         }
     )

@@ -13,6 +13,16 @@ class Relay:
 def merge_relays(left: Relay | None, right: Relay | None) -> Relay | None:
 ```
 
+```javascript
+export class Relay {
+  constructor(value, nxt = null) {}
+}
+
+export function mergeRelays(left, right) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Rewire the existing nodes. Do not allocate nodes that carry the input values. When the two heads have the same value, take the node from `left`.
 
 Either argument may be `None`.

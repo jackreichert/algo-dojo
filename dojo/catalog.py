@@ -85,13 +85,28 @@ def load_progress() -> dict[str, dict[str, object]]:
     return data
 
 
-def mark_progress(kata_id: str, passed: bool, **fields: object) -> None:
+def progress_field(lang: str) -> str:
+    if lang == "py":
+        return "passed"
+    if lang == "js":
+        return "passed_js"
+    raise ValueError(f"Unknown language {lang!r}")
+
+
+def is_passed(progress: dict[str, dict[str, object]], kata_id: str, lang: str) -> bool:
+    entry = progress.get(kata_id, {})
+    if not isinstance(entry, dict):
+        return False
+    return bool(entry.get(progress_field(lang)))
+
+
+def mark_progress(kata_id: str, passed: bool, *, lang: str = "py", **fields: object) -> None:
     PROGRESS.parent.mkdir(parents=True, exist_ok=True)
     data = load_progress()
     entry = data.get(kata_id, {})
     if not isinstance(entry, dict):
         entry = {}
-    entry["passed"] = passed
+    entry[progress_field(lang)] = passed
     entry.update(fields)
     data[kata_id] = entry
     PROGRESS.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

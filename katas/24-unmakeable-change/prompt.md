@@ -8,6 +8,12 @@ You have a handful of coins. Each coin may be used once. Find the smallest posit
 def unmakeable_change(coins: list[int]) -> int:
 ```
 
+```javascript
+export function unmakeableChange(coins) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Coins are positive integers. The input may be unsorted. You may use each coin at most once.
 
 Raise `ValueError` when any coin is less than 1.

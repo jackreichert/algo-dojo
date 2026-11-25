@@ -8,6 +8,12 @@ Rank a list and return the value in kth place, counting from the largest.
 def kth_largest(values: list[int], k: int) -> int:
 ```
 
+```javascript
+export function kthLargest(values, k) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 `k` is 1-indexed. `k == 1` is the largest value. Duplicates count as separate ranks. `[3, 3]` with `k == 2` is `3`.
 
 Raise `ValueError` when `k` is below 1 or above `len(values)`.

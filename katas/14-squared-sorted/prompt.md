@@ -8,6 +8,12 @@ A list of integers is sorted ascending. It may contain negatives. Return a new l
 def squared_sorted(values: list[int]) -> list[int]:
 ```
 
+```javascript
+export function squaredSorted(values) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Do not change `values`. An empty list returns an empty list.
 
 ## Examples

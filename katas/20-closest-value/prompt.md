@@ -16,6 +16,16 @@ class Node:
 def closest_value(root: Node | None, target: int) -> int | None:
 ```
 
+```javascript
+export class Node {
+  constructor(value, left = null, right = null) {}
+}
+
+export function closestValue(root, target) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return that value. If two values are equally close, return the smaller one.
 
 An empty tree returns `None`.

@@ -8,6 +8,12 @@ A log of signed offsets should cancel in groups of three. Find every unique grou
 def three_sum(values: list[int]) -> list[list[int]]:
 ```
 
+```javascript
+export function threeSum(values) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return the unique triplets. Sort each triplet from small to large. Order the triplets the way a sorted scan finds them: sort a copy of `values`, then for each new first value scan the rest from both ends.
 
 Do not change `values`. The same three numbers count once, even when the input repeats them.

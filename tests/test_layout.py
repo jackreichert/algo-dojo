@@ -3,10 +3,18 @@
 from __future__ import annotations
 
 import os
+import subprocess
 
-from dojo.catalog import REQUIRED, discover
+from dojo.catalog import REQUIRED, ROOT, discover
 from dojo.loader import load_kata
 from dojo.practice import split_hints
+
+REQUIRED_JS = (
+    "solution.js",
+    "stub.js",
+    "reference.js",
+    "test_kata.js",
+)
 
 
 def test_catalog_has_the_starter_set():
@@ -31,6 +39,15 @@ def test_each_kata_has_its_files_and_a_blank_stub():
         assert kata.title in (kata.path / "prompt.md").read_text(encoding="utf-8")
         assert "Walkthrough" in walk[:40]
         assert "## Follow-ups" in walk
+        for name in REQUIRED_JS:
+            assert (kata.path / name).is_file(), f"{kata.key} missing {name}"
+        stub_js = (kata.path / "stub.js").read_text(encoding="utf-8")
+        reference_js = (kata.path / "reference.js").read_text(encoding="utf-8")
+        prompt = (kata.path / "prompt.md").read_text(encoding="utf-8")
+        assert 'throw new Error("Not implemented")' in stub_js
+        assert 'throw new Error("Not implemented")' not in reference_js
+        assert "```javascript" in prompt
+        assert "solution.js" in prompt
 
 
 def test_reference_modules_import():
@@ -44,3 +61,16 @@ def test_reference_modules_import():
             os.environ.pop("DOJO_REFERENCE", None)
         else:
             os.environ["DOJO_REFERENCE"] = previous
+
+
+def test_javascript_references_pass():
+    env = os.environ.copy()
+    env["DOJO_REFERENCE"] = "1"
+    paths = [str(kata.path / "test_kata.js") for kata in discover()]
+    completed = subprocess.run(
+        ["node", "--test", *paths],
+        cwd=ROOT,
+        env=env,
+        check=False,
+    )
+    assert completed.returncode == 0, "JavaScript references failed. See the node --test output above."

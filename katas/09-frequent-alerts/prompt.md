@@ -8,6 +8,12 @@ An alert log is a list of names. Return the `k` names that appear most often.
 def frequent_alerts(alerts: list[str], k: int) -> list[str]:
 ```
 
+```javascript
+export function frequentAlerts(alerts, k) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Order the result by count descending. When two names have the same count, the lexicographically smaller name comes first.
 
 If `k` is larger than the number of distinct names, return every name in that order.

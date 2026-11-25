@@ -8,6 +8,12 @@ A deploy log is one string. Find the length of the longest contiguous stretch in
 def longest_unique_span(log: str) -> int:
 ```
 
+```javascript
+export function longestUniqueSpan(log) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return that length. An empty log has length 0.
 
 Characters are case-sensitive. A space is a character.

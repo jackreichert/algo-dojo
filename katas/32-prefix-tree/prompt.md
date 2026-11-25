@@ -11,6 +11,16 @@ class PrefixTree:
     def starts_with(self, prefix: str) -> bool: ...
 ```
 
+```javascript
+export class PrefixTree {
+  insert(word) {}
+  contains(word) {}
+  startsWith(prefix) {}
+}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 `insert` stores a word. `contains` is true only when that exact word was inserted. `starts_with` is true when some inserted word begins with `prefix`.
 
 `starts_with("")` is true on an empty tree. `contains("")` is true only after `insert("")`.

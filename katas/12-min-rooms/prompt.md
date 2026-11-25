@@ -10,6 +10,12 @@ Return the smallest number of rooms that can hold every meeting. Meetings cannot
 def min_rooms(meetings: list[tuple[int, int]]) -> int:
 ```
 
+```javascript
+export function minRooms(meetings) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 The input may be unsorted.
 
 Raise `ValueError` when any meeting has `end < start`. A zero-length meeting, `start == end`, ends as soon as it starts. It frees the room for any other meeting that starts at that same time. On its own it still counts as one room.

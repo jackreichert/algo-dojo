@@ -8,6 +8,12 @@ A handoff window is a target number of minutes. You have a list of shift lengths
 def pair_sum(values: list[int], target: int) -> list[int] | None:
 ```
 
+```javascript
+export function pairSum(values, target) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return the indexes of two different items that add up to `target`.
 
 If several pairs work, return the pair you can confirm first while scanning from left to right. That pair has the smaller right index. Keep the earlier left index when you still have a choice.

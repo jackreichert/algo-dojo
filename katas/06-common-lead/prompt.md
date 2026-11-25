@@ -18,6 +18,16 @@ class Node:
 def common_lead(root: Node | None, a: str, b: str) -> str | None:
 ```
 
+```javascript
+export class Node {
+  constructor(value, left = null, right = null) {}
+}
+
+export function commonLead(root, a, b) {}
+```
+
+The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
+
 Return that lead's value.
 
 If `a` and `b` are the same name and that node exists, return it.

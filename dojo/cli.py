@@ -44,8 +44,9 @@ def main(argv: list[str] | None = None) -> int:
     hint.add_argument("--reset", action="store_true", help="Close the hints again")
     hint.add_argument("--all", action="store_true", help="Reveal all three hints")
 
-    redo_cmd = sub.add_parser("redo", help="Archive your sheet and restore the blank stub")
+    redo_cmd = sub.add_parser("redo", aliases=["reset"], help="Archive your sheet and restore the blank stub")
     redo_cmd.add_argument("kata", help="Id, slug, or folder name")
+    redo_cmd.set_defaults(command="redo")
 
     drill = sub.add_parser("drill", help="Start a round")
     drill.add_argument("kata", nargs="?", help="Id, slug, or folder name")

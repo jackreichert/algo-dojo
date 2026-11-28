@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Bubble sort](sort.gif)
+
+Each bar is one value. The red bar is under comparison. [Simpsons contributor, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sorting_bubblesort_anim.gif), CC BY-SA 3.0.
+
 ## What they are asking
 
 Walk neighboring values and swap them when they are out of order. Repeat until a pass makes no swap.
@@ -58,3 +62,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I swap neighbors when the left one is greater. Each pass places the next largest value. I stop when a pass swaps nothing."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

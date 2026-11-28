@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Insertion sort](sort.gif)
+
+Each bar is one value. The red bar is the value being inserted into the sorted prefix. [Suaudeau, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sorting_insertion_sort_anim.gif), CC BY-SA 4.0.
+
 ## What they are asking
 
 Take each next value and insert it into the sorted prefix by shifting larger values one step to the right.
@@ -57,3 +61,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "The prefix is sorted. I take the next value and shift greater prefix values one step right until the hole is in place. I shift only on a strictly greater value, so equals stay in order."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

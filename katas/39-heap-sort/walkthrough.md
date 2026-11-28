@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Heap sort](sort.gif)
+
+Each bar is one value. The arrow is a sift, and sorted values collect on the right. [RolandH, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sorting_heapsort_anim.gif), CC BY-SA 3.0.
+
 ## What they are asking
 
 Turn the list into a max-heap. Then move the root, which is the largest value, to the end, and repair the heap on the prefix that remains.
@@ -71,3 +75,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I build a max-heap in the array, parent before children from the bottom. I then swap the root to the end and sift the prefix down. Children of i are 2i + 1 and 2i + 2."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

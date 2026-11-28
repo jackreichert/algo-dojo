@@ -4,7 +4,7 @@ Coding katas for a job search. Each kata has a prompt, a blank worksheet, tests,
 
 The set follows the category map on [AlgoExpert](https://www.algoexpert.io/questions) and the pattern groups in the [Blind 75](https://neetcode.io/practice/practice/blind75). Prompts and tests here are original. The algorithms are the standard ones those lists use. Nothing in this repo is copied from those sites.
 
-The practice method is the one in [AlgoExpert and Technical Interviews](../../websites/jackreichert.com/content/posts/2023-06-23-algoexpert-and-technical-interviews.md): about half an hour, walk the prompt, compare a slow solution and a better one by time and memory, then code. If you get stuck, take one hint. If you are still stuck, read the walkthrough, close it, and solve the worksheet again. That essay's working number was about 25 problems before the patterns started to show up in real interviews, and about 50 before they felt comfortable. Katas 01–25 are that first pass. Katas 26–33 are the next patterns. Fluency comes from the drill, timed or not, and from solving a kata again on a blank sheet.
+The practice method is the one in [AlgoExpert and Technical Interviews](../../websites/jackreichert.com/content/posts/2023-06-23-algoexpert-and-technical-interviews.md): about half an hour, walk the prompt, compare a slow solution and a better one by time and memory, then code. If you get stuck, take one hint. If you are still stuck, read the walkthrough, close it, and solve the worksheet again. That essay's working number was about 25 problems before the patterns started to show up in real interviews, and about 50 before they felt comfortable. Katas 01–25 are that first pass. Katas 26–33 are the next patterns. Katas 43–48 are the structures you build by hand. Fluency comes from the drill, timed or not, and from solving a kata again on a blank sheet.
 
 ## How to work
 
@@ -50,6 +50,7 @@ uv run dojo next
 | `test_kata.py` | Leave it. These are the Python checks. |
 | `test_kata.js` | Leave it. These are the JavaScript checks. |
 | `walkthrough.md` | Open after you have a solution, or when you want the lesson. The lesson code is Python. |
+| `interview.md` | Sort katas only. Say it while you write the sheet. Open it with the lesson. |
 | `reference.py` | Leave it closed. It is the walkthrough as code. `dojo check` loads it. |
 | `reference.js` | Leave it closed. `dojo check --lang js` loads it. |
 
@@ -141,10 +142,18 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 | 40 | Counting sort | sorting | medium | 25 |
 | 41 | Radix sort | sorting | medium | 30 |
 | 42 | Bucket sort | sorting | medium | 25 |
+| 43 | Minimum heap | design / heap | medium | 30 |
+| 44 | Chain map | design / hash table | medium | 35 |
+| 45 | Search tree | design / search tree | medium | 35 |
+| 46 | Ring queue | design / queue | easy | 25 |
+| 47 | Union find | design / union find | medium | 25 |
+| 48 | Doubly list | design / linked list | medium | 30 |
 
 Kata 11 is the short one. The walkthrough also covers the usual follow-up: where the cycle starts. Katas 13–25 fill the categories the first pass skipped. Katas 26–33 add the triplet scan, a phrase palindrome, a list merge, a minimum stack, subsets, a shortest grid walk, a prefix tree, and a size-k heap.
 
-Katas 34–42 are the sorts you write by hand. Comparison sorts are bubble, selection, insertion, merge, quick, and heap. The other three count or bucket the values: counting, radix, and bucket. Python's `sorted` is Timsort. These worksheets do not accept a call to it. Start them with `uv run dojo next --pattern sorting`.
+Katas 34–42 are the sorts you write by hand. Comparison sorts are bubble, selection, insertion, merge, quick, and heap. The other three count or bucket the values: counting, radix, and bucket. Python's `sorted` is Timsort. These worksheets do not accept a call to it. Each of those folders has `interview.md`, the lines to say while you write the sort. Start them with `uv run dojo next --pattern sorting`.
+
+Katas 43–48 are the structures you build by hand: a minimum heap, a hash map, a binary search tree, a ring queue, union-find, and a doubly linked list. Earlier katas call these structures. These worksheets ask you to write them. A prefix tree is kata 32, a minimum stack is kata 29, and an LRU cache is kata 10. Start the new set with `uv run dojo next --pattern design`.
 
 Say the slow version, then the cost, then the better version, before you write code. `uv run dojo drill --pair` is the 45-minute shape.
 

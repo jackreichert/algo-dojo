@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Selection sort](sort.gif)
+
+Each bar is one value. The marked bar is the one the scan is holding. [Suaudeau, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sorting_selection_sort_anim.gif), CC BY-SA 4.0.
+
 ## What they are asking
 
 Build the ordered list from the left. Each step selects the smallest value still sitting in the unsorted suffix and swaps it into place.
@@ -56,3 +60,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I grow a sorted prefix. Each step I scan the suffix for its minimum and swap that value into the next open slot. The scan is always quadratic."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

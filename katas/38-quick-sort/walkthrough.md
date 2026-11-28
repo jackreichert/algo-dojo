@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Quick sort](sort.gif)
+
+Each bar is one value. Red marks the pivot. [RolandH, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sorting_quicksort_anim.gif), CC BY-SA 3.0.
+
 ## What they are asking
 
 Pick a pivot, partition the other values into those smaller than the pivot and those larger, then sort the two sides.
@@ -70,3 +74,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I copy the list, then partition around the last value. Smaller values swap to the left, the pivot lands on the boundary, and I sort each side. I name the sorted-input worst case before I call this version done."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

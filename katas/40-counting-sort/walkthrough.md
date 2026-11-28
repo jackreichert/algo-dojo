@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Counting sort](sort.gif)
+
+The animation counts each value, then writes the values back from those counts. [Ahsconnecticut, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CountingSort.gif), CC BY-SA 4.0.
+
 ## What they are asking
 
 Count how many times each integer appears, then write the values back from the smallest integer to the largest.
@@ -65,3 +69,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I count each integer in a span that starts at the minimum. I turn the counts into prefix sums, then I place each input value from right to left. That is O(n + span) and it keeps equal values in order."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

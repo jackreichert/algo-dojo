@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Radix sort](sort.gif)
+
+Numbers fall into digit buckets, starting at the ones place. The place labels are in Chinese. [GnolizX, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E5%9F%BA%E6%95%B0%E6%8E%92%E5%BA%8F.gif), CC BY-SA 4.0.
+
 ## What they are asking
 
 Sort non-negative integers one digit at a time, from the ones place toward the highest place. Each pass is a stable counting sort on that digit.
@@ -75,3 +79,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I counting-sort by the ones digit, then the tens digit, and so on. Each pass is stable. I stop when the place passes the largest value. Negatives are outside this contract."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

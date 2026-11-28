@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Merge sort](sort.gif)
+
+Each mark is one value. The list splits, then the halves merge back into order. [Nuno Nogueira, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Merge_sort_animation.gif), CC BY-SA 2.5.
+
 ## What they are asking
 
 Split the list in half until each piece has one value. Merge those pieces back together in order.
@@ -72,3 +76,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I split until each piece has one value, then I merge. During a merge I take the smaller head, and on a tie I take the left head. Every input is O(n log n), and the merge buffer is linear."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

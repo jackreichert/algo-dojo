@@ -2,6 +2,10 @@
 
 Open this when you have a solution, or when you want the lesson.
 
+![Bucket sort](sort.gif)
+
+The input is 8, 1, 4, 9, 2, and there are five buckets. A value lands in bucket `value * 5 // 10`. The green row is the buckets joined in order.
+
 ## What they are asking
 
 Scatter non-negative integers into buckets by size, sort each bucket, and concatenate the buckets.
@@ -78,3 +82,5 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I map each non-negative value into a bucket with value times n divided by one past the peak. I insertion-sort each bucket and concatenate them from small to large."
+
+`interview.md` is this solution as speech. Say it while you write the sheet.

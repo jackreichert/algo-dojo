@@ -2,15 +2,31 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 A binary search tree you can insert into, search, and delete from. Inorder lists the values in sorted order, which is how you show the tree is still a search tree.
 
-## Slow version
+### Gotchas
+
+- Decrementing the size in the two-child case and again when the successor is removed. One delete removes one value.
+- Taking the successor from the left subtree. The next larger value is on the right.
+- Deleting the successor before copying its value. The value you needed is gone.
+- Treating a second insert of the same value as a new node. The size stays the same.
+- Forgetting the missing-value case. Delete of a value that is not there returns the same tree.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Keep a sorted list and scan for the insert slot. This kata wants a node with a left child and a right child. The tests reject the library sort.
 
-## Insight
+### Insight
 
 Every node in the left subtree is smaller than the node. Every node in the right subtree is larger. Insert and contains follow that rule until they hit the value or an empty child.
 
@@ -22,7 +38,7 @@ Delete has three shapes.
 
 Drop the size by one only in the leaf and one-child shapes. The two-child shape counts the removal when the successor is deleted. A missing value walks off the tree and changes nothing.
 
-## Walk insert 5, 3, 7, 2, 4, then delete 3
+### Walk insert 5, 3, 7, 2, 4, then delete 3
 
 5 is the root. 3 goes left. 7 goes right. 2 goes left of 3. 4 goes right of 3.
 
@@ -48,7 +64,16 @@ Delete 3. It has two children. The successor is 4, the leftmost node under 3's r
 
 Inorder is 2, 4, 5, 7. The size is 4. `contains(3)` is false.
 
-## Solution
+### Cost
+
+- Time: O(h) for `insert`, `contains`, and `delete`, where `h` is the height. A skinny tree is O(n). `inorder` is O(n). `size` is O(1) if you store the count.
+- Memory: O(n) for the nodes.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 from __future__ import annotations
@@ -139,19 +164,6 @@ class SearchTree:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(h) for `insert`, `contains`, and `delete`, where `h` is the height. A skinny tree is O(n). `inorder` is O(n). `size` is O(1) if you store the count.
-- Memory: O(n) for the nodes.
-
-## Pitfalls
-
-- Decrementing the size in the two-child case and again when the successor is removed. One delete removes one value.
-- Taking the successor from the left subtree. The next larger value is on the right.
-- Deleting the successor before copying its value. The value you needed is gone.
-- Treating a second insert of the same value as a new node. The size stays the same.
-- Forgetting the missing-value case. Delete of a value that is not there returns the same tree.
-
 ## Follow-ups
 
 - Delete the root when it has two children. Which node becomes the root value?
@@ -161,3 +173,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "Smaller goes left, larger goes right. Delete of a leaf unlinks it. One child promotes that child. Two children copy the next larger value up, then delete that successor, which has no left child."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

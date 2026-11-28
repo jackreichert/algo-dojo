@@ -2,15 +2,29 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 The contiguous subarray with the largest sum. It cannot be empty. A list of negatives still has an answer: the least negative value.
 
-## Slow version
+### Gotchas
+
+- Resetting whenever the current value is negative. A negative in the middle can still belong to a larger stretch. Reset only when the stretch so far is worse than starting fresh.
+- Returning 0 for an all-negative list. The stretch must be non-empty, so 0 is not available unless 0 is in the list.
+- Starting `best` at 0. The same bug. Start at the first value.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Every start and end. O(n²) sums if you add carefully, worse if you rescan. Fine as a check on a tiny input.
 
-## Insight
+### Insight
 
 As you scan, keep the best stretch that ends at the current index.
 
@@ -20,7 +34,7 @@ Also keep the best sum seen anywhere. The answer does not have to end at the las
 
 This is Kadane's scan. One pass, two numbers.
 
-## Walk `[1, -2, 3, 4, -1]`
+### Walk `[1, -2, 3, 4, -1]`
 
 - End at 1. Best is 1.
 - End at -2. `1 + -2` is -1, which loses to -2? No, -1 is larger than -2, so the running sum is -1. Best stays 1.
@@ -28,7 +42,16 @@ This is Kadane's scan. One pass, two numbers.
 - End at 4. `3 + 4` is 7. Best is 7.
 - End at -1. `7 + -1` is 6. Best stays 7.
 
-## Solution
+### Cost
+
+- Time: O(n).
+- Memory: O(1).
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 def best_stretch(values: list[int]) -> int:
@@ -44,17 +67,6 @@ def best_stretch(values: list[int]) -> int:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(n).
-- Memory: O(1).
-
-## Pitfalls
-
-- Resetting whenever the current value is negative. A negative in the middle can still belong to a larger stretch. Reset only when the stretch so far is worse than starting fresh.
-- Returning 0 for an all-negative list. The stretch must be non-empty, so 0 is not available unless 0 is in the list.
-- Starting `best` at 0. The same bug. Start at the first value.
-
 ## Follow-ups
 
 - Return the start and end indexes too. Remember where the current stretch began, and copy those indexes when `best` improves.
@@ -64,3 +76,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I keep the best sum that ends here. It is this value, or this value plus a previous stretch that is still positive. I also keep the best ending I have seen. One pass, constant memory. This is Kadane's algorithm."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

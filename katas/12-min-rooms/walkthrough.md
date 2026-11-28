@@ -2,15 +2,30 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 The maximum number of meetings open at the same time. Ranges are half-open, so an end time frees the room for a start at that same time.
 
-## Slow version
+### Gotchas
+
+- Using `<` instead of `<=` when freeing a room. Back-to-back meetings then take two rooms.
+- Merging the ranges first. Merged coverage tells you whether anyone is in a room. It does not tell you how many rooms overlap.
+- Forgetting to sort.
+- Treating this as kata 03. Those blocks are inclusive and the question is "what is the union?" This question is "what is the peak overlap?"
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Compare every pair and build overlap groups. Overlap is not transitive in the way people hope: A overlaps B, and B overlaps C, while A may miss C. Counting "groups" that way over-counts rooms. Sweep in time order instead.
 
-## Insight
+### Insight
 
 Sort the meetings by start time.
 
@@ -22,7 +37,7 @@ Then this meeting takes a room. Push its end. The number of ends still in the he
 
 A zero-length meeting pushes `end == start`. The next meeting at that same start will pop it before taking a room. During its own step the heap does hold it, so a lone zero-length meeting reports 1 room. It does not stack on top of another meeting that starts when it ends.
 
-## Walk `[(0, 30), (5, 10), (15, 20)]`
+### Walk `[(0, 30), (5, 10), (15, 20)]`
 
 - `(0, 30)` starts. Heap: `[30]`. Rooms: 1.
 - `(5, 10)` starts. 30 is still open. Heap: `[10, 30]`. Rooms: 2.
@@ -32,7 +47,16 @@ Result: 2.
 
 `[(1, 2), (2, 3)]` pops 2 before the second meeting starts, because `2 <= 2`. One room.
 
-## Solution
+### Cost
+
+- Time: O(n log n) for the sort. Each meeting is pushed and popped at most once, so the heap work is also O(n log n).
+- Memory: O(n) for the heap.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 import heapq
@@ -59,18 +83,6 @@ This is the same code as `reference.py`.
 
 Another correct sweep sorts two event lists, starts and ends, and walks a counter. You still have to define what happens when a start and an end share a time. For half-open ranges, process the end first. The heap version makes that choice local: pop ended meetings before you push the new one.
 
-## Cost
-
-- Time: O(n log n) for the sort. Each meeting is pushed and popped at most once, so the heap work is also O(n log n).
-- Memory: O(n) for the heap.
-
-## Pitfalls
-
-- Using `<` instead of `<=` when freeing a room. Back-to-back meetings then take two rooms.
-- Merging the ranges first. Merged coverage tells you whether anyone is in a room. It does not tell you how many rooms overlap.
-- Forgetting to sort.
-- Treating this as kata 03. Those blocks are inclusive and the question is "what is the union?" This question is "what is the peak overlap?"
-
 ## Follow-ups
 
 - Return the meetings assigned to each room. Store room ids in the heap next to the end times, and reuse a freed id.
@@ -80,3 +92,7 @@ Another correct sweep sorts two event lists, starts and ends, and walks a counte
 ## Close the interview
 
 "I sort by start. I keep a min-heap of end times that are still occupying a room. Before each meeting I release every room whose end is at or before this start, because the ranges are half-open. The biggest the heap gets is the number of rooms."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

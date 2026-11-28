@@ -2,15 +2,31 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 A fixed-size cache. Reads and writes refresh recency. A new key into a full cache drops the least recently used key. An update of an existing key does not change the size.
 
-## Slow version
+### Gotchas
+
+- Evicting the most recently used key. The back of the list is the victim, not the front.
+- Forgetting to refresh on `get`. The next insert then evicts a key the caller just read.
+- Treating an update as a new entry. You would evict a key and then overflow, or store the same key twice.
+- Using a singly linked list. You cannot unlink an arbitrary node in O(1) without its previous pointer.
+- Deleting from the map and leaving the node on the list, or the reverse. They have to move together.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Keep an ordered list of keys, most recent at the front. Lookup scans the list. Moving a key to the front scans it too. Both are O(n). Say that, then make both ends O(1).
 
-## Insight
+### Insight
 
 You need two abilities at once:
 
@@ -27,14 +43,23 @@ Use two sentinel nodes, `head` and `tail`. Real entries live between them. The n
 
 `collections.OrderedDict` is this structure in the standard library. `move_to_end` and `popitem(last=False)` are the two list operations. It is a fair Python answer when you describe the list underneath it. The reference below is the list, because that is the version an interviewer can ask you to draw.
 
-## Walk capacity 2
+### Walk capacity 2
 
 - `put a`, `put b`. Order from most recent: `b`, `a`.
 - `get a` returns 1 and moves `a` in front of `b`.
 - `put c` evicts `b`. Order: `c`, `a`.
 - `get b` is `None`.
 
-## Solution
+### Cost
+
+- Time: O(1) average for `get` and `put`. The map is average O(1). The list edits are O(1).
+- Memory: O(capacity).
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 class _Node:
@@ -98,19 +123,6 @@ class RecentCache:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(1) average for `get` and `put`. The map is average O(1). The list edits are O(1).
-- Memory: O(capacity).
-
-## Pitfalls
-
-- Evicting the most recently used key. The back of the list is the victim, not the front.
-- Forgetting to refresh on `get`. The next insert then evicts a key the caller just read.
-- Treating an update as a new entry. You would evict a key and then overflow, or store the same key twice.
-- Using a singly linked list. You cannot unlink an arbitrary node in O(1) without its previous pointer.
-- Deleting from the map and leaving the node on the list, or the reverse. They have to move together.
-
 ## Follow-ups
 
 - TTL plus LRU. Each node also stores an expiry. `get` treats an expired node as missing and unlinks it. Evict expired nodes before you evict the least recent live node.
@@ -120,3 +132,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "A map finds the node. A doubly linked list with sentinels orders the nodes from most recent to least recent. Get and put move the node to the front. A new key at capacity unlinks the node before the tail and drops it from the map. Each call is constant time."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

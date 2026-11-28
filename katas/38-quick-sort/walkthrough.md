@@ -6,25 +6,48 @@ Open this when you have a solution, or when you want the lesson.
 
 Each bar is one value. Red marks the pivot. [RolandH, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sorting_quicksort_anim.gif), CC BY-SA 3.0.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 Pick a pivot, partition the other values into those smaller than the pivot and those larger, then sort the two sides.
 
-## Slow version
+### Gotchas
+
+- Recursing on the pivot's own index. The pivot is already home. Recurse on the two strict sides.
+- Forgetting that a sorted input is the worst case for a fixed end pivot.
+- Claiming the sort is stable. Partition swaps do not preserve the order of equal values.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Partition around a pivot, then recurse on each side. The sides are shorter, so the recursion ends.
 
-## Insight
+### Insight
 
 Lomuto partition walks the window once. Values smaller than the pivot swap into a growing left region. The pivot swaps into the boundary. Then both sides are sorted the same way.
 
-## Walk `[5, 1, 4, 2]` with the last value as pivot
+### Walk `[5, 1, 4, 2]` with the last value as pivot
 
 The window is the whole list and the pivot is 2. 1 is the only value smaller than 2, so it swaps into index 0. The list is `[1, 5, 4, 2]`. The pivot swaps into index 1. The list is `[1, 2, 4, 5]`.
 
 The left side is `[1]`. The right side is `[4, 5]`, already in order after its own partition.
 
-## Solution
+### Cost
+
+- Time: O(n log n) average. O(n^2) when every partition is lopsided. A sorted or reverse-sorted list does that with this pivot.
+- Memory: O(log n) stack on average, O(n) in the worst case. The sort itself is in place on a copy.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 def quick_sort(values: list[int]) -> list[int]:
@@ -54,17 +77,6 @@ def _partition(ordered: list[int], lo: int, hi: int) -> int:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(n log n) average. O(n^2) when every partition is lopsided. A sorted or reverse-sorted list does that with this pivot.
-- Memory: O(log n) stack on average, O(n) in the worst case. The sort itself is in place on a copy.
-
-## Pitfalls
-
-- Recursing on the pivot's own index. The pivot is already home. Recurse on the two strict sides.
-- Forgetting that a sorted input is the worst case for a fixed end pivot.
-- Claiming the sort is stable. Partition swaps do not preserve the order of equal values.
-
 ## Follow-ups
 
 - Swap a random index into the pivot slot before you partition.
@@ -76,3 +88,7 @@ This is the same code as `reference.py`.
 "I copy the list, then partition around the last value. Smaller values swap to the left, the pivot lands on the boundary, and I sort each side. I name the sorted-input worst case before I call this version done."
 
 `interview.md` is this solution as speech. Say it while you write the sheet.
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

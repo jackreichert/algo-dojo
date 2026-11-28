@@ -2,15 +2,31 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 A minimum heap as a class. Push any integer. Peek and pop always see the smallest one. You write the sift. `heapq` is the library version of this class.
 
-## Slow version
+### Gotchas
+
+- Calling `heapq`. The tests reject it. The point is the index arithmetic.
+- Sifting down toward the larger child. The parent has to become the smaller of the three.
+- Forgetting to move the last value into the hole before sifting. The root would be duplicated or lost.
+- Swapping while the parent is equal to the child. Equal values are already in heap order. Stop.
+- Popping the last value and also treating it as a hole to fill. A one-element heap returns that value and becomes empty.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Keep a list and scan it on every pop. That pop is O(n). A sorted list, with the new value inserted in order, makes pop O(1) and push O(n).
 
-## Insight
+### Insight
 
 A complete binary tree lets you store the heap in a list with no node objects. Index 0 is the root. Children of `i` are `2i + 1` and `2i + 2`. Parent of `i` is `(i - 1) // 2`.
 
@@ -18,7 +34,7 @@ The heap property: every parent is less than or equal to its children. The small
 
 Push appends, which keeps the tree complete, then sifts up. Pop saves the root, moves the last value into the hole, then sifts down. Sift down swaps with the smaller child, so the heap property comes back.
 
-## Walk push 5, push 1, push 4, then pop
+### Walk push 5, push 1, push 4, then pop
 
 - Push 5. The list is `[5]`.
 - Push 1. The list is `[5, 1]`. 1 is smaller than its parent, so it swaps. The list is `[1, 5]`.
@@ -29,7 +45,16 @@ Push appends, which keeps the tree complete, then sifts up. Pop saves the root, 
 
 A second 1 sits beside the first. Either 1 may come out first. Both come out before any larger value.
 
-## Solution
+### Cost
+
+- Time: O(log n) for `push` and `pop`. The sift walks at most the height of the tree. O(1) for `peek` and `size`.
+- Memory: O(n) for the list.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 class MinHeap:
@@ -87,19 +112,6 @@ class MinHeap:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(log n) for `push` and `pop`. The sift walks at most the height of the tree. O(1) for `peek` and `size`.
-- Memory: O(n) for the list.
-
-## Pitfalls
-
-- Calling `heapq`. The tests reject it. The point is the index arithmetic.
-- Sifting down toward the larger child. The parent has to become the smaller of the three.
-- Forgetting to move the last value into the hole before sifting. The root would be duplicated or lost.
-- Swapping while the parent is equal to the child. Equal values are already in heap order. Stop.
-- Popping the last value and also treating it as a hole to fill. A one-element heap returns that value and becomes empty.
-
 ## Follow-ups
 
 - Turn this into a maximum heap. Which comparison flips?
@@ -110,3 +122,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "The heap lives in a list. Index 0 is the minimum. Push appends and sifts up. Pop saves the root, moves the last value into the hole, and sifts down toward the smaller child."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

@@ -19,7 +19,7 @@ REQUIRED_JS = (
 
 def test_catalog_has_the_starter_set():
     katas = discover()
-    assert [kata.id for kata in katas] == [f"{i:02d}" for i in range(1, 49)]
+    assert [kata.id for kata in katas] == [f"{i:02d}" for i in range(1, 58)]
     folders = [kata.path.name for kata in katas]
     assert folders == [kata.key for kata in katas]
 
@@ -38,6 +38,9 @@ def test_each_kata_has_its_files_and_a_blank_stub():
         assert len(split_hints(hints)) == 3
         assert kata.title in (kata.path / "prompt.md").read_text(encoding="utf-8")
         assert "Walkthrough" in walk[:40]
+        assert "## 1. The problem and the gotchas" in walk
+        assert "## 2. The solutions" in walk
+        assert "## 3. The code" in walk
         assert "## Follow-ups" in walk
         for name in REQUIRED_JS:
             assert (kata.path / name).is_file(), f"{kata.key} missing {name}"

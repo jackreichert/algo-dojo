@@ -2,15 +2,31 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 A way to merge groups and ask whether two items share a group. The items are integers in a fixed range. The count is the number of groups, not the number of items.
 
-## Slow version
+### Gotchas
+
+- Merging the original indexes when one of them is not the root. Union the representatives, or a later find splits the group.
+- Subtracting from the count when the two items were already connected.
+- Updating rank on every link. Rank grows only when the two ranks were equal.
+- Compressing the path before you know the root. Walk to the root first, then point the chain at it.
+- Using `count` as the number of items. The item count is fixed. `count` is the number of groups.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Keep a list of member sets. Union scans for the two sets and concatenates them. Find scans for the set that holds the item. Both are O(n).
 
-## Insight
+### Insight
 
 Store a parent for each item. A root is an item whose parent is itself. `find` walks parents to the root. That root is the representative the tests compare.
 
@@ -18,7 +34,7 @@ Path compression points every walked item at the root after you have found it. T
 
 Union merges roots, not the original items. If the roots match, the count stays. If they differ, hang the shorter tree from the taller one. Rank is an upper bound on height, not a node count. Add one to the rank only when the two ranks were equal and you picked one root to remain. Then subtract one from the count.
 
-## Walk five items
+### Walk five items
 
 Parents start as `[0, 1, 2, 3, 4]`. The count is 5.
 
@@ -28,7 +44,16 @@ Parents start as `[0, 1, 2, 3, 4]`. The count is 5.
 
 A later union of 0 and 3 merges those two groups and the count becomes 1. Union of two items already in that group does not change the count.
 
-## Solution
+### Cost
+
+- Time: nearly O(1) per `find` and `union` with path compression and union by rank. A plain parent walk without either rule can be O(n).
+- Memory: O(n) for the parent links and the ranks.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 class UnionFind:
@@ -75,19 +100,6 @@ class UnionFind:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: nearly O(1) per `find` and `union` with path compression and union by rank. A plain parent walk without either rule can be O(n).
-- Memory: O(n) for the parent links and the ranks.
-
-## Pitfalls
-
-- Merging the original indexes when one of them is not the root. Union the representatives, or a later find splits the group.
-- Subtracting from the count when the two items were already connected.
-- Updating rank on every link. Rank grows only when the two ranks were equal.
-- Compressing the path before you know the root. Walk to the root first, then point the chain at it.
-- Using `count` as the number of items. The item count is fixed. `count` is the number of groups.
-
 ## Follow-ups
 
 - Detect a cycle in an undirected graph while you add edges. When does `union` tell you the edge closes a cycle?
@@ -97,3 +109,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "Each item has a parent. Find walks to the root and points the path at that root. Union links the two roots, shorter under taller, and the group count drops only when the roots differed."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

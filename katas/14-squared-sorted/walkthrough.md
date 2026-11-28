@@ -2,15 +2,29 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 Square every value in a sorted list and return the squares in sorted order.
 
-## Slow version
+### Gotchas
+
+- Squaring in place and expecting the list to stay sorted. Negatives move.
+- Filling the answer from the front. The ends give you the largest square, not the smallest, unless you compare the other way and write forward into a structure you then reverse.
+- Using `**` on a huge integer without comment. In Python it is fine. In a language with fixed-width integers, say whether the square can overflow.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Square each value, then sort. Correct. O(n log n). The input is already sorted, so the extra log factor is the thing to remove.
 
-## Insight
+### Insight
 
 After squaring, the largest result is the value with the largest absolute value. In a sorted list that value sits at the left end or the right end.
 
@@ -18,7 +32,7 @@ Put a pointer on each end. Write the larger square into the back of the answer. 
 
 Ties do not matter for correctness. Either end can be written first when the absolute values match.
 
-## Walk `[-4, -1, 0, 3, 10]`
+### Walk `[-4, -1, 0, 3, 10]`
 
 - abs(10) is larger than abs(-4). Write 100. Right pointer moves to 3.
 - abs(-4) is larger than abs(3). Write 16. Left pointer moves to -1.
@@ -28,7 +42,16 @@ Ties do not matter for correctness. Either end can be written first when the abs
 
 Result: `[0, 1, 9, 16, 100]`.
 
-## Solution
+### Cost
+
+- Time: O(n).
+- Memory: O(n) for the answer. Extra working memory is O(1).
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 def squared_sorted(values: list[int]) -> list[int]:
@@ -47,17 +70,6 @@ def squared_sorted(values: list[int]) -> list[int]:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(n).
-- Memory: O(n) for the answer. Extra working memory is O(1).
-
-## Pitfalls
-
-- Squaring in place and expecting the list to stay sorted. Negatives move.
-- Filling the answer from the front. The ends give you the largest square, not the smallest, unless you compare the other way and write forward into a structure you then reverse.
-- Using `**` on a huge integer without comment. In Python it is fine. In a language with fixed-width integers, say whether the square can overflow.
-
 ## Follow-ups
 
 - The list is not sorted. Then you do have to square and sort, unless another order is promised.
@@ -67,3 +79,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "The sorted input means the biggest square is at an end. I take the larger end, write it at the back of the answer, and walk inward. That is linear."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

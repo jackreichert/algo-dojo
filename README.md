@@ -31,7 +31,7 @@ uv run dojo test 01 --lang js
 
 The tests call the function in the prompt. A passing run marks that language solved on this machine. Python and JavaScript are tracked separately. The mark lives in `.dojo/`, which git ignores.
 
-Say the slow version, its cost, and a better version before you type. When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. Then:
+Say the slow version, its cost, and a better version before you type. When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. The lesson has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments from [Mithril](https://github.com/jackreichert/mithril). Then:
 
 ```bash
 uv run dojo next
@@ -49,7 +49,8 @@ uv run dojo next
 | `hints.md` | Leave it closed. `dojo hint 01` prints one nudge. |
 | `test_kata.py` | Leave it. These are the Python checks. |
 | `test_kata.js` | Leave it. These are the JavaScript checks. |
-| `walkthrough.md` | Open after you have a solution, or when you want the lesson. The lesson code is Python. |
+| `walkthrough.md` | Open after you have a solution, or when you want the lesson. Part 1 is the problem and the gotchas. Part 2 walks the solutions. Part 3 is the code. The lesson code is Python. |
+| `lessons/write-the-sheet.md` | How the sheet should read: names, depth, and comments. Open it with any walkthrough. |
 | `interview.md` | Sort katas only. Say it while you write the sheet. Open it with the lesson. |
 | `reference.py` | Leave it closed. It is the walkthrough as code. `dojo check` loads it. |
 | `reference.js` | Leave it closed. `dojo check --lang js` loads it. |
@@ -148,12 +149,23 @@ When one kata passes, the command prints the follow-up questions. Answer them ou
 | 46 | Ring queue | design / queue | easy | 25 |
 | 47 | Union find | design / union find | medium | 25 |
 | 48 | Doubly list | design / linked list | medium | 30 |
+| 49 | Row bands | tree bfs | easy | 20 |
+| 50 | Ordered tree | binary search tree | medium | 25 |
+| 51 | Leaf totals | binary tree | easy | 20 |
+| 52 | Orderings | backtracking | medium | 30 |
+| 53 | Extra road | graphs / union find | medium | 25 |
+| 54 | Ferry load | search / answer | medium | 30 |
+| 55 | Common thread | dynamic programming | medium | 30 |
+| 56 | Cheapest route | graph dijkstra | medium | 35 |
+| 57 | Guided route | graph a-star | hard | 40 |
 
 Kata 11 is the short one. The walkthrough also covers the usual follow-up: where the cycle starts. Katas 13–25 fill the categories the first pass skipped. Katas 26–33 add the triplet scan, a phrase palindrome, a list merge, a minimum stack, subsets, a shortest grid walk, a prefix tree, and a size-k heap.
 
 Katas 34–42 are the sorts you write by hand. Comparison sorts are bubble, selection, insertion, merge, quick, and heap. The other three count or bucket the values: counting, radix, and bucket. Python's `sorted` is Timsort. These worksheets do not accept a call to it. Each of those folders has `interview.md`, the lines to say while you write the sort. Start them with `uv run dojo next --pattern sorting`.
 
 Katas 43–48 are the structures you build by hand: a minimum heap, a hash map, a binary search tree, a ring queue, union-find, and a doubly linked list. Earlier katas call these structures. These worksheets ask you to write them. A prefix tree is kata 32, a minimum stack is kata 29, and an LRU cache is kata 10. Start the new set with `uv run dojo next --pattern design`.
+
+Katas 49–57 are the next algorithms. Three trees: rows, a search-tree check, and root-to-leaf totals. Then every ordering of a list, the extra road in a web of towns, the smallest ferry that finishes on time, the longest shared subsequence, the cheapest toll, and a grid walk that estimates the remaining distance. Each of those lessons codes the best version and a lesser one an interview still asks to see. Start them with `uv run dojo show 49`.
 
 Say the slow version, then the cost, then the better version, before you write code. `uv run dojo drill --pair` is the 45-minute shape.
 
@@ -191,6 +203,8 @@ katas/04-warmer-span/
   reference.js      # JavaScript solution, used by `dojo check --lang js`
   meta.json
 ```
+
+`lessons/write-the-sheet.md` sits beside `katas/`. It is the craft lesson on names, depth, and comments. Every walkthrough links to it.
 
 Tests load `solution.py`, or `solution.js` when you pass `--lang js`. `uv run dojo check` sets `DOJO_REFERENCE=1` and loads the reference file instead. See [How to work](#how-to-work) for the edit loop.
 

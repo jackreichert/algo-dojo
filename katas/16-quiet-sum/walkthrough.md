@@ -2,15 +2,29 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 The largest sum of non-adjacent values. Skipping everything is allowed, so an empty selection sums to 0. The prompt also keeps every value non-negative, so you never want a negative.
 
-## Slow version
+### Gotchas
+
+- Taking every other value from the start. `[4, 1, 4]` wants both 4s, not 4 and 1.
+- Building a full table when two rolling numbers are enough. The table is a fine first version. Collapse it once the recurrence is clear.
+- Allowing adjacent picks when the values are large. The recurrence is what forbids that.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Every subset that has no two neighbors. There are O(2^n) subsets. Too many.
 
-## Insight
+### Insight
 
 Walk left to right. Keep two numbers:
 
@@ -24,7 +38,7 @@ For the new value, the best sum is the larger of:
 
 Then slide the window forward.
 
-## Walk `[2, 7, 9, 3, 1]`
+### Walk `[2, 7, 9, 3, 1]`
 
 - 2: best is 2.
 - 7: max(2, 0 + 7) is 7.
@@ -34,7 +48,16 @@ Then slide the window forward.
 
 `2 + 9 + 1`.
 
-## Solution
+### Cost
+
+- Time: O(n).
+- Memory: O(1) beyond the input.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 def quiet_sum(values: list[int]) -> int:
@@ -54,17 +77,6 @@ This is the same code as `reference.py`.
 
 The tuple assignment matters. Both new values must be computed from the old pair. Updating one variable before you read it for the other drops a prefix.
 
-## Cost
-
-- Time: O(n).
-- Memory: O(1) beyond the input.
-
-## Pitfalls
-
-- Taking every other value from the start. `[4, 1, 4]` wants both 4s, not 4 and 1.
-- Building a full table when two rolling numbers are enough. The table is a fine first version. Collapse it once the recurrence is clear.
-- Allowing adjacent picks when the values are large. The recurrence is what forbids that.
-
 ## Follow-ups
 
 - Values may be negative. Skip any negative. The same recurrence works if "take it" is allowed to lose, because `max` will refuse a loss when leaving it out is better. This prompt rejects negatives so the statement stays small.
@@ -74,3 +86,7 @@ The tuple assignment matters. Both new values must be computed from the old pair
 ## Close the interview
 
 "At each score I either take it plus the best sum that excluded the previous score, or I leave it and keep the best sum so far. Two rolling numbers hold that. The scan is linear."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

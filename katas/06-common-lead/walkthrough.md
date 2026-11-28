@@ -2,15 +2,30 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 The deepest node that has both names in its subtree. A node counts as being in its own subtree. If either name is absent, there is no answer.
 
-## Slow version
+### Gotchas
+
+- Returning as soon as one name is found, without letting the other subtree answer. The early `return node` is correct only because the other name, if it is below this node, was already found in `left` or `right`. Check the children first.
+- Forgetting the missing-name case. The classic walk assumes both nodes exist.
+- Comparing names that are not unique. This prompt guarantees unique names.
+- Treating the root as a special case. The same rule covers it.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Find the path from the root to `a` and the path to `b`. Walk those paths while they share a prefix. The last shared node is the answer. That is clear, and it needs parent links or two stored paths. One post-order walk does the same job.
 
-## Insight
+### Insight
 
 From a node, look at the left subtree and the right subtree.
 
@@ -23,14 +38,23 @@ That rule returns a node even when the other name does not exist. The walk found
 
 When `a` and `b` are the same name, set both flags on that one visit.
 
-## Walk `d` and `e` on the sample tree
+### Walk `d` and `e` on the sample tree
 
 - `d` returns itself.
 - `e` returns itself.
 - `b` sees a find on both sides, so `b` is the answer.
 - Higher nodes see a find on only one side and pass `b` up.
 
-## Solution
+### Cost
+
+- Time: O(n). Every node is visited once.
+- Memory: O(h) for the call stack. A skewed tree makes that O(n).
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 def common_lead(root: Node | None, a: str, b: str) -> str | None:
@@ -61,18 +85,6 @@ def common_lead(root: Node | None, a: str, b: str) -> str | None:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(n). Every node is visited once.
-- Memory: O(h) for the call stack. A skewed tree makes that O(n).
-
-## Pitfalls
-
-- Returning as soon as one name is found, without letting the other subtree answer. The early `return node` is correct only because the other name, if it is below this node, was already found in `left` or `right`. Check the children first.
-- Forgetting the missing-name case. The classic walk assumes both nodes exist.
-- Comparing names that are not unique. This prompt guarantees unique names.
-- Treating the root as a special case. The same rule covers it.
-
 ## Follow-ups
 
 - Both nodes are guaranteed to exist. You can drop the flags.
@@ -82,3 +94,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "One post-order walk. A node is the answer when the two names fall in different child subtrees, or when this node is one name and the other name is in its subtree. I also record that both names exist, because a missing name must return nothing."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

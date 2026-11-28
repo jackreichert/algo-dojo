@@ -2,19 +2,34 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 Insert words, test an exact word, and test whether any word has a given prefix.
 
-## Slow version
+### Gotchas
+
+- Treating a successful walk as `contains`. A prefix is not a word until insert marked the end.
+- Marking every node on the path as an end. Then every prefix would look like a stored word.
+- Returning false for the empty prefix. The root is a valid place to stop.
+- Using one child slot per alphabet when the caller may insert any character. A map of children matches this contract.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Keep a set of words. `contains` is one lookup. `starts_with` scans every word. Shared prefixes do not help.
 
-## Insight
+### Insight
 
 Each node is one character, with a map of children and a flag that says a word ends here. Insert walks or creates that path and sets the flag on the last node. A prefix exists when the walk stays on the tree. A word exists when that walk also lands on an end flag.
 
-## Walk `apple`, then `app`
+### Walk `apple`, then `app`
 
 Insert `apple`. The path is `a-p-p-l-e`, and only `e` is marked as an end.
 
@@ -24,7 +39,16 @@ Insert `app`. The same `p` node is now also an end. `contains("app")` becomes tr
 
 The empty prefix walks zero characters and lands on the root, which exists, so `starts_with("")` is true. `contains("")` is true only after the root itself is marked as an end.
 
-## Solution
+### Cost
+
+- Time: O(length) for insert, contains, and starts_with.
+- Memory: O(total characters inserted), less when words share a prefix.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 from __future__ import annotations
@@ -64,18 +88,6 @@ class PrefixTree:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(length) for insert, contains, and starts_with.
-- Memory: O(total characters inserted), less when words share a prefix.
-
-## Pitfalls
-
-- Treating a successful walk as `contains`. A prefix is not a word until insert marked the end.
-- Marking every node on the path as an end. Then every prefix would look like a stored word.
-- Returning false for the empty prefix. The root is a valid place to stop.
-- Using one child slot per alphabet when the caller may insert any character. A map of children matches this contract.
-
 ## Follow-ups
 
 - Delete a word. Clear the end flag, and remove nodes that no other word still needs.
@@ -85,3 +97,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I walk one node per character, creating children on insert. A word is an end flag. A prefix is any node I can reach. The empty prefix is the root."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

@@ -2,15 +2,29 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 The smallest positive integer you cannot produce by summing a subset of the coins. Each coin is used at most once.
 
-## Slow version
+### Gotchas
+
+- Forgetting to sort. The "no later coin is smaller" claim is false otherwise.
+- Starting `reachable` at 1. You cannot make 1 until you have seen a 1.
+- Treating this as kata 15. That problem allows unlimited coins and asks for the fewest coins for one amount. This problem uses each coin once and asks for the first amount you cannot make.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 Try every subset, mark the sums you can make, and scan from 1 until you find a hole. That is O(2^n). Fine for a dozen coins. Not the interview answer at `10_000`.
 
-## Insight
+### Insight
 
 Sort the coins ascending.
 
@@ -22,7 +36,7 @@ If `c > reachable + 1`, then `reachable + 1` is a hole. No later coin is smaller
 
 Start at `reachable = 0`. You can make nothing yet. The first hole is 1 unless the first coin is 1.
 
-## Walk `[1, 2, 5]`
+### Walk `[1, 2, 5]`
 
 - 1 extends 0. Reachable becomes 1.
 - 2 is `<= 2`. Reachable becomes 3.
@@ -30,7 +44,16 @@ Start at `reachable = 0`. You can make nothing yet. The first hole is 1 unless t
 
 `[1, 1, 1, 1]` extends the run by 1 four times. Reachable is 4. The next amount is 5.
 
-## Solution
+### Cost
+
+- Time: O(n log n) for the sort, then O(n).
+- Memory: O(1) extra if the sort is in place, O(n) if it is not. Python's sort uses extra memory. Say that.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 def unmakeable_change(coins: list[int]) -> int:
@@ -46,17 +69,6 @@ def unmakeable_change(coins: list[int]) -> int:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(n log n) for the sort, then O(n).
-- Memory: O(1) extra if the sort is in place, O(n) if it is not. Python's sort uses extra memory. Say that.
-
-## Pitfalls
-
-- Forgetting to sort. The "no later coin is smaller" claim is false otherwise.
-- Starting `reachable` at 1. You cannot make 1 until you have seen a 1.
-- Treating this as kata 15. That problem allows unlimited coins and asks for the fewest coins for one amount. This problem uses each coin once and asks for the first amount you cannot make.
-
 ## Follow-ups
 
 - Unlimited coins. The first unmakeable amount is 1 unless you have a 1. With a 1, you can make everything. The interesting unlimited question is the fewest coins, which is kata 15.
@@ -66,3 +78,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I sort. I track the longest prefix of positive integers I can make. The next coin extends that prefix only when it is at most one past the end. The first coin that jumps leaves the answer behind it."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

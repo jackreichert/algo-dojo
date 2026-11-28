@@ -2,15 +2,31 @@
 
 Open this when you have a solution, or when you want the lesson.
 
-## What they are asking
+## 1. The problem and the gotchas
+
+What they asked, and the mistakes that lose the interview.
+
+### What they are asking
 
 A hash map you can explain on a board. Put, get, delete, and a size. The language's dictionary is off limits.
 
-## Slow version
+### Gotchas
+
+- Using the language dictionary. The tests reject it.
+- Forgetting to compare keys inside the bucket. The hash is a hint. Equal hashes can still be different keys.
+- Counting an overwrite as a new key. Size stays the same when the key was already there.
+- Growing by calling `put`. `put` may grow again while the pairs are only half moved.
+- Hashing with the old bucket count after the list has doubled. Recompute the index from the new length.
+
+## 2. The solutions
+
+The slow version, the better idea, one example, and the cost.
+
+### Slow version
 
 One list of pairs. Every call scans the list. That is O(n) per call.
 
-## Insight
+### Insight
 
 Split the pairs into buckets. A hash of the key chooses the bucket, so a call scans one short list instead of every key.
 
@@ -24,7 +40,7 @@ A collision is two keys in the same bucket. Scan that bucket and compare keys. T
 
 When the number of keys is more than three quarters of the bucket count, the chains get long. Double the buckets, reset the size, and place every pair again. The modulo uses the new count, so a key can land in a new bucket. Grow through the place step, not through `put`, or the grow would call itself.
 
-## Walk the example
+### Walk the example
 
 Put `"a"` at 1. One bucket gains `("a", 1)`. Size is 1.
 
@@ -36,7 +52,16 @@ Delete `"b"`. That pair leaves its bucket. Size is 1. `has("b")` scans and finds
 
 An empty string hashes to 0. It is a real key. Get and delete of a missing key raise `KeyError`.
 
-## Solution
+### Cost
+
+- Time: O(1) average per call while the chains stay short. One grow copies every pair, and grows are rare enough that the average stays constant. Worst case is O(n) when every key lands in one bucket.
+- Memory: O(n) for the pairs, plus the empty buckets.
+
+## 3. The code
+
+Write this version on the sheet.
+
+### Best solution
 
 ```python
 class ChainMap:
@@ -97,19 +122,6 @@ class ChainMap:
 
 This is the same code as `reference.py`.
 
-## Cost
-
-- Time: O(1) average per call while the chains stay short. One grow copies every pair, and grows are rare enough that the average stays constant. Worst case is O(n) when every key lands in one bucket.
-- Memory: O(n) for the pairs, plus the empty buckets.
-
-## Pitfalls
-
-- Using the language dictionary. The tests reject it.
-- Forgetting to compare keys inside the bucket. The hash is a hint. Equal hashes can still be different keys.
-- Counting an overwrite as a new key. Size stays the same when the key was already there.
-- Growing by calling `put`. `put` may grow again while the pairs are only half moved.
-- Hashing with the old bucket count after the list has doubled. Recompute the index from the new length.
-
 ## Follow-ups
 
 - Open addressing stores one pair per slot and probes the next slot on a collision. How does delete leave a tombstone so later probes still work?
@@ -119,3 +131,7 @@ This is the same code as `reference.py`.
 ## Close the interview
 
 "I hash the key into a bucket and keep a short chain of pairs there. The same key overwrites. When the chains would get long, I double the buckets and place every pair again."
+
+## Write the sheet
+
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).

@@ -8,17 +8,32 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-from dojo.catalog import ROOT, Kata, discover, is_passed, load_progress, mark_progress, resolve
+from dojo.catalog import (
+    ROOT,
+    Kata,
+    discover,
+    is_passed,
+    load_progress,
+    mark_progress,
+    resolve,
+    solved_at_field,
+)
 from dojo.practice import (
+    archived_sheet,
     choose_drill,
     extract_followups,
+    format_attempt_line,
+    last_solved_line,
+    load_attempt_records,
     load_session,
     clock_line,
     pattern_rows,
     record_round,
     redo,
+    sheet_status,
     show_hint,
     start_drill,
+    utc_stamp,
     _elapsed_minutes,
 )
 
@@ -46,8 +61,24 @@ def main(argv: list[str] | None = None) -> int:
     nxt.add_argument("--pattern", help="Only katas whose pattern contains this text")
     _add_lang(nxt)
 
-    show = sub.add_parser("show", help="Print a prompt")
+    show = sub.add_parser("show", help="Print when you last solved a kata, then its prompt")
     show.add_argument("kata", help="Id, slug, or folder name")
+    _add_lang(show)
+
+    attempts = sub.add_parser("attempts", help="List sheets archived by redo")
+    attempts.add_argument("kata", nargs="?", help="Id, slug, or folder name")
+    attempts.add_argument(
+        "number",
+        nargs="?",
+        type=int,
+        help="Print this archived sheet, counting from the oldest",
+    )
+    attempts.add_argument(
+        "--lang",
+        choices=("py", "js"),
+        default=None,
+        help="Worksheet language. A named kata defaults to Python. The full list shows both.",
+    )
 
     hint = sub.add_parser("hint", help="Reveal the next nudge. The walkthrough stays closed.")
     hint.add_argument("kata", nargs="?", help="Id, slug, or folder name. Defaults to the open drill.")
@@ -91,7 +122,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "next":
         return _next(katas, pattern=args.pattern, lang=args.lang)
     if args.command == "show":
-        return _show(resolve(args.kata, katas))
+        return _show(resolve(args.kata, katas), lang=args.lang)
+    if args.command == "attempts":
+        return _attempts(katas, token=args.kata, number=args.number, lang=args.lang)
     if args.command == "hint":
         return show_hint(
             _hint_target(args.kata, katas, lang=args.lang),
@@ -127,8 +160,7 @@ def _list(katas: list[Kata], *, lang: str) -> int:
         print("Language: js")
     print(f"{'id':<4} {'slug':<20} {'level':<8} {'min':>4}  {'pattern':<22} status")
     for kata in katas:
-        solved = is_passed(progress, kata.id, lang)
-        status = "solved" if solved else "open"
+        status = sheet_status(progress, kata.id, lang)
         print(
             f"{kata.id:<4} {kata.slug:<20} {kata.difficulty:<8} {kata.minutes:>4}  {kata.pattern:<22} {status}"
         )
@@ -183,10 +215,82 @@ def _hint_target(token: str | None, katas: list[Kata], *, lang: str) -> Kata:
     return katas[0]
 
 
-def _show(kata: Kata) -> int:
+def _show(kata: Kata, *, lang: str) -> int:
+    print(last_solved_line(kata.id, lang))
+    print()
     text = (kata.path / "prompt.md").read_text(encoding="utf-8")
     print(text, end="" if text.endswith("\n") else "\n")
     return 0
+
+
+def _attempts(
+    katas: list[Kata],
+    *,
+    token: str | None,
+    number: int | None,
+    lang: str | None,
+) -> int:
+    records = load_attempt_records()
+    if token is None:
+        langs = (lang,) if lang else ("py", "js")
+        if _print_attempt_groups(katas, records, langs):
+            return 0
+        print("No archived sheets.")
+        return 0
+    kata = resolve(token, katas)
+    chosen = lang or "py"
+    rows = [record for record in records if record.get("kata") == kata.id and record.get("lang") == chosen]
+    if number is None:
+        if not rows:
+            print(f"No archived sheets for {kata.key} {chosen}.")
+            return 0
+        print(f"{kata.id} {kata.slug}  {chosen}")
+        for index, record in enumerate(rows, start=1):
+            print(format_attempt_line(index, record))
+        return 0
+    if number < 1 or number > len(rows):
+        print(f"No sheet {number} for {kata.key} {chosen}.")
+        return 1
+    name = str(rows[number - 1].get("file", ""))
+    path = archived_sheet(name)
+    if path is None:
+        print(f"Archived sheet {name} is missing.")
+        return 1
+    text = path.read_text(encoding="utf-8")
+    print(text, end="" if text.endswith("\n") else "\n")
+    return 0
+
+
+def _print_attempt_groups(katas: list[Kata], records: list[dict], langs: tuple[str, ...]) -> bool:
+    blocks = []
+    for kata in katas:
+        for lang in langs:
+            rows = [
+                record
+                for record in records
+                if record.get("kata") == kata.id and record.get("lang") == lang
+            ]
+            if not rows:
+                continue
+            lines = [f"{kata.id} {kata.slug}  {lang}"]
+            lines.extend(format_attempt_line(index, record) for index, record in enumerate(rows, start=1))
+            blocks.append("\n".join(lines))
+    if not blocks:
+        return False
+    print("\n\n".join(blocks))
+    return True
+
+
+def _save_result(kata_id: str, passed: bool, lang: str) -> None:
+    if passed:
+        mark_progress(
+            kata_id,
+            True,
+            lang=lang,
+            **{solved_at_field(lang): utc_stamp(datetime.now(timezone.utc))},
+        )
+        return
+    mark_progress(kata_id, False, lang=lang)
 
 
 def _flag(lang: str) -> str:
@@ -214,7 +318,7 @@ def _run(katas: list[Kata], *, reference: bool, record: bool, lang: str) -> int:
         return 1
     passed = completed.returncode == 0
     if record and len(katas) == 1:
-        mark_progress(katas[0].id, passed, lang=lang)
+        _save_result(katas[0].id, passed, lang)
         if passed:
             _celebrate(katas[0], lang=lang)
         else:
@@ -261,7 +365,7 @@ def _grade(katas: list[Kata], lang: str | None) -> int:
     exit_code = _run(chosen, reference=False, record=False, lang=lang)
     passed = exit_code == 0
     if len(chosen) == 1:
-        mark_progress(chosen[0].id, passed, lang=lang)
+        _save_result(chosen[0].id, passed, lang)
         if passed:
             _celebrate(chosen[0], lang=lang)
         else:

@@ -7,12 +7,23 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from dojo.catalog import ROOT, Kata, is_passed, load_progress, mark_progress
+from dojo.catalog import (
+    ROOT,
+    Kata,
+    is_passed,
+    load_progress,
+    mark_progress,
+    solve_count,
+    solved_at_value,
+    solves_field,
+)
 
 HINTS = ROOT / ".dojo" / "hints.json"
 SESSION = ROOT / ".dojo" / "session.json"
 ROUNDS = ROOT / ".dojo" / "rounds.jsonl"
 ATTEMPTS = ROOT / ".dojo" / "attempts"
+ATTEMPTS_LOG = ROOT / ".dojo" / "attempts.jsonl"
+_ARCHIVE_NAME = re.compile(r"(\d+)-(\d{8}T\d{6}Z)(?:-(\d+))?\.(py|js)")
 
 TALK = """Before you type:
 1. Restate the contract in one sentence.
@@ -98,23 +109,181 @@ def sheet_names(lang: str) -> tuple[str, str]:
     raise ValueError(f"Unknown language {lang!r}")
 
 
+def _as_utc(moment: datetime) -> datetime:
+    if moment.tzinfo is None:
+        return moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc)
+
+
+def utc_stamp(moment: datetime) -> str:
+    return _as_utc(moment).replace(microsecond=0).isoformat()
+
+
+def parse_archive_name(name: str) -> tuple[str, str, str] | None:
+    match = _ARCHIVE_NAME.fullmatch(name)
+    if match is None:
+        return None
+    return match.group(1), match.group(2), match.group(4)
+
+
+def _collision_index(name: str) -> int:
+    match = _ARCHIVE_NAME.fullmatch(name)
+    if match is None or match.group(3) is None:
+        return 1
+    return int(match.group(3))
+
+
+def _attempt_sort_key(record: dict) -> tuple[str, int, str]:
+    name = str(record.get("file", ""))
+    return (str(record.get("at", "")), _collision_index(name), name)
+
+
+def parse_moment(value: str) -> datetime | None:
+    try:
+        if re.fullmatch(r"\d{8}T\d{6}Z", value):
+            return datetime.strptime(value, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def format_when(value: str, *, utc: bool = True) -> str:
+    moment = parse_moment(value)
+    if moment is None:
+        return value
+    text = moment.strftime("%Y-%m-%d %H:%M")
+    return f"{text} UTC" if utc else text
+
+
+def _read_attempt_log() -> list[dict]:
+    if not ATTEMPTS_LOG.exists():
+        return []
+    records = []
+    for line in ATTEMPTS_LOG.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(record, dict):
+            continue
+        if not isinstance(record.get("file"), str) or not isinstance(record.get("kata"), str):
+            continue
+        if record.get("lang") not in ("py", "js") or not isinstance(record.get("at"), str):
+            continue
+        records.append(record)
+    return records
+
+
+def _append_attempts(records: list[dict]) -> None:
+    if not records:
+        return
+    ATTEMPTS_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with ATTEMPTS_LOG.open("a", encoding="utf-8") as handle:
+        for record in records:
+            handle.write(json.dumps(record) + "\n")
+
+
+def load_attempt_records() -> list[dict]:
+    records = _read_attempt_log()
+    known = {record["file"] for record in records}
+    fresh: list[dict] = []
+    if ATTEMPTS.is_dir():
+        for path in sorted(ATTEMPTS.iterdir()):
+            if not path.is_file() or path.name in known:
+                continue
+            parsed = parse_archive_name(path.name)
+            if parsed is None:
+                continue
+            kata_id, stamp, lang = parsed
+            moment = parse_moment(stamp)
+            if moment is None:
+                continue
+            fresh.append(
+                {
+                    "kata": kata_id,
+                    "lang": lang,
+                    "at": utc_stamp(moment),
+                    "file": path.name,
+                }
+            )
+    if fresh:
+        _append_attempts(fresh)
+        records.extend(fresh)
+    records.sort(key=_attempt_sort_key)
+    return records
+
+
+def archived_sheet(name: str) -> Path | None:
+    if parse_archive_name(name) is None:
+        return None
+    path = (ATTEMPTS / name).resolve()
+    if path.parent != ATTEMPTS.resolve() or not path.is_file():
+        return None
+    return path
+
+
+def open_drill_minutes(kata_id: str, lang: str, now: datetime) -> float | None:
+    session = load_session()
+    if session.get("timed") is False or session.get("lang", "py") != lang:
+        return None
+    ids = session.get("kata_ids")
+    started_at = session.get("started_at")
+    if not isinstance(ids, list) or kata_id not in {str(item) for item in ids}:
+        return None
+    if not isinstance(started_at, str):
+        return None
+    return round(_elapsed_minutes(started_at, now), 2)
+
+
+def _archive_path(kata_id: str, moment: datetime, suffix: str) -> Path:
+    stamp = _as_utc(moment).strftime("%Y%m%dT%H%M%SZ")
+    archive = ATTEMPTS / f"{kata_id}-{stamp}{suffix}"
+    extra = 2
+    while archive.exists():
+        archive = ATTEMPTS / f"{kata_id}-{stamp}-{extra}{suffix}"
+        extra += 1
+    return archive
+
+
 def redo(kata: Kata, *, now: datetime | None = None, lang: str = "py") -> int:
     stub_name, solution_name = sheet_names(lang)
     stub = kata.path / stub_name
     solution = kata.path / solution_name
     current = solution.read_text(encoding="utf-8")
     blank = stub.read_text(encoding="utf-8")
+    moment = now or datetime.now(timezone.utc)
     if current != blank:
-        moment = now or datetime.now(timezone.utc)
-        stamp = moment.strftime("%Y%m%dT%H%M%SZ")
+        load_attempt_records()
         ATTEMPTS.mkdir(parents=True, exist_ok=True)
-        archive = ATTEMPTS / f"{kata.id}-{stamp}{stub.suffix}"
+        archive = _archive_path(kata.id, moment, stub.suffix)
         archive.write_text(current, encoding="utf-8")
         print(f"Archived the current sheet to {archive}")
+        passed = is_passed(load_progress(), kata.id, lang)
+        record: dict[str, object] = {
+            "kata": kata.id,
+            "lang": lang,
+            "at": utc_stamp(moment),
+            "file": archive.name,
+            "passed": passed,
+            "hints": revealed_count(kata.id),
+        }
+        minutes = open_drill_minutes(kata.id, lang, moment)
+        if minutes is not None:
+            record["minutes"] = minutes
+        _append_attempts([record])
+        fields: dict[str, object] = {}
+        if passed:
+            fields[solves_field(lang)] = solve_count(load_progress(), kata.id, lang) + 1
+        mark_progress(kata.id, False, lang=lang, **fields)
     else:
         print("The sheet is already blank.")
+        mark_progress(kata.id, False, lang=lang)
     solution.write_text(blank, encoding="utf-8")
-    mark_progress(kata.id, False, lang=lang)
     state = _load_json(HINTS)
     state[kata.id] = 0
     _save_json(HINTS, state)
@@ -122,6 +291,78 @@ def redo(kata: Kata, *, now: datetime | None = None, lang: str = "py") -> int:
     print("Hints are closed again.")
     print(f"uv run dojo show {kata.id}")
     return 0
+
+
+def format_attempt_line(index: int, record: dict) -> str:
+    parts = [str(index), format_when(str(record.get("at", "")), utc=False)]
+    passed = record.get("passed")
+    if isinstance(passed, bool):
+        parts.append("passed" if passed else "failed")
+    hints = record.get("hints")
+    if isinstance(hints, int) and not isinstance(hints, bool):
+        parts.append("1 hint" if hints == 1 else f"{hints} hints")
+    minutes = record.get("minutes")
+    if isinstance(minutes, (int, float)) and not isinstance(minutes, bool):
+        if float(minutes).is_integer():
+            parts.append(f"{int(minutes)} min")
+        else:
+            parts.append(f"{float(minutes):.1f} min")
+    return "  ".join(parts)
+
+
+def _latest_solved_attempt(attempts: list[dict]) -> str | None:
+    latest_passed = None
+    latest_unknown = None
+    for record in attempts:
+        at = record.get("at")
+        if not isinstance(at, str):
+            continue
+        passed = record.get("passed")
+        if passed is True:
+            latest_passed = at
+        elif "passed" not in record:
+            latest_unknown = at
+    return latest_passed if latest_passed is not None else latest_unknown
+
+
+def render_last_solved(
+    lang: str,
+    *,
+    solved_at: str | None,
+    solves: int,
+    attempts: list[dict],
+) -> str:
+    moment = solved_at or _latest_solved_attempt(attempts)
+    if moment is None:
+        return "Last solved: never"
+    line = f"Last solved: {format_when(moment)}  {lang}"
+    if solves > 0:
+        word = "solve" if solves == 1 else "solves"
+        line += f"  ({solves} {word})"
+    return line
+
+
+def last_solved_line(kata_id: str, lang: str) -> str:
+    progress = load_progress()
+    attempts = [
+        record
+        for record in load_attempt_records()
+        if record.get("kata") == kata_id and record.get("lang") == lang
+    ]
+    return render_last_solved(
+        lang,
+        solved_at=solved_at_value(progress, kata_id, lang),
+        solves=solve_count(progress, kata_id, lang),
+        attempts=attempts,
+    )
+
+
+def sheet_status(progress: dict[str, dict[str, object]], kata_id: str, lang: str) -> str:
+    if is_passed(progress, kata_id, lang):
+        return "solved"
+    if solve_count(progress, kata_id, lang) > 0:
+        return "again"
+    return "open"
 
 
 def choose_drill(
@@ -193,9 +434,7 @@ def start_drill(chosen: list[Kata], *, timed: bool = True, lang: str = "py") -> 
 
 def _elapsed_minutes(started_at: str, now: datetime) -> float:
     started = datetime.fromisoformat(started_at)
-    if started.tzinfo is None:
-        started = started.replace(tzinfo=timezone.utc)
-    return (now - started).total_seconds() / 60
+    return (_as_utc(now) - _as_utc(started)).total_seconds() / 60
 
 
 def load_session() -> dict:

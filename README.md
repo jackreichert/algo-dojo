@@ -15,7 +15,7 @@ uv run dojo next
 uv run dojo show 01
 ```
 
-`show` prints the prompt. The same text is `katas/01-pair-sum/prompt.md`.
+`show` prints when you last solved it, then the prompt. The same text is `katas/01-pair-sum/prompt.md`. A kata you have not solved prints `Last solved: never`.
 
 Write your code in `katas/01-pair-sum/solution.py`. Save that file. Run:
 
@@ -74,7 +74,7 @@ Each hint is one nudge. The walkthrough stays closed. If you still want the less
 uv run dojo redo 01
 ```
 
-`redo` archives the current `solution.py` under `.dojo/attempts/` when it differs from the stub, then restores the blank sheet and closes the hints.
+`redo` archives the current `solution.py` under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then restores the blank sheet and closes the hints. `dojo list` shows `again` after a passing sheet is archived. `dojo attempts 01` lists those sheets.
 
 ## Get sharp
 
@@ -93,7 +93,7 @@ uv run dojo next --pattern "dynamic programming"
 
 `drill` starts a round and prints a four-step talk track. One kata uses that kata's minute budget. `--pair` takes the next two open katas and caps a timed round at 45 minutes. `--untimed` keeps the same round and drops the clock and the budget. `grade` runs the tests. A timed round also reports the clock. An untimed round does not.
 
-`hint` reveals one of three nudges. The walkthrough stays closed. `--all` opens the three nudges. `redo` archives `solution.py` under `.dojo/attempts/` when it differs from the stub, then copies `stub.py` back and closes the hints.
+`hint` reveals one of three nudges. The walkthrough stays closed. `--all` opens the three nudges. `redo` archives `solution.py` under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then copies `stub.py` back and closes the hints. A passing sheet counts as one solve. `dojo list` shows `again` while that sheet is blank.
 
 When one kata passes, the command prints the follow-up questions. Answer them out loud. Then open the lesson.
 
@@ -174,7 +174,10 @@ Say the slow version, then the cost, then the better version, before you write c
 ```bash
 uv run dojo list          # catalog and which katas you have solved here
 uv run dojo next          # first kata not marked solved
-uv run dojo show 04       # print the prompt
+uv run dojo show 04       # last solved, then the prompt
+uv run dojo attempts      # every archived sheet
+uv run dojo attempts 04   # one kata, oldest first
+uv run dojo attempts 04 2 # print the second archived sheet
 uv run dojo test 04       # pytest against your solution.py
 uv run dojo test 04 --lang js   # node tests against your solution.js
 uv run dojo test          # every Python worksheet, including the ones you have not started

@@ -93,11 +93,41 @@ def progress_field(lang: str) -> str:
     raise ValueError(f"Unknown language {lang!r}")
 
 
-def is_passed(progress: dict[str, dict[str, object]], kata_id: str, lang: str) -> bool:
+def solves_field(lang: str) -> str:
+    if lang == "py":
+        return "solves"
+    if lang == "js":
+        return "solves_js"
+    raise ValueError(f"Unknown language {lang!r}")
+
+
+def solved_at_field(lang: str) -> str:
+    if lang == "py":
+        return "solved_at"
+    if lang == "js":
+        return "solved_at_js"
+    raise ValueError(f"Unknown language {lang!r}")
+
+
+def _entry(progress: dict[str, dict[str, object]], kata_id: str) -> dict[str, object]:
     entry = progress.get(kata_id, {})
-    if not isinstance(entry, dict):
-        return False
-    return bool(entry.get(progress_field(lang)))
+    return entry if isinstance(entry, dict) else {}
+
+
+def is_passed(progress: dict[str, dict[str, object]], kata_id: str, lang: str) -> bool:
+    return bool(_entry(progress, kata_id).get(progress_field(lang)))
+
+
+def solve_count(progress: dict[str, dict[str, object]], kata_id: str, lang: str) -> int:
+    raw = _entry(progress, kata_id).get(solves_field(lang), 0)
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw < 0:
+        return 0
+    return raw
+
+
+def solved_at_value(progress: dict[str, dict[str, object]], kata_id: str, lang: str) -> str | None:
+    raw = _entry(progress, kata_id).get(solved_at_field(lang))
+    return raw if isinstance(raw, str) and raw else None
 
 
 def mark_progress(kata_id: str, passed: bool, *, lang: str = "py", **fields: object) -> None:

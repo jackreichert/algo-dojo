@@ -45,7 +45,7 @@ None                    stays       None
 
 ## In the interview
 
-You need the next hop before you overwrite `next`. Three names are enough: previous, current, and next.
+A caller keeps a reference to the middle node. What will that caller see after reversal? How would you test that reversing twice restores every original link, even if all values are equal?
 
 ```bash
 uv run dojo test 19

@@ -77,9 +77,11 @@ def extra_road(towns: int, roads: list[list[int]]) -> list[int]:
 
     extra: list[int] | None = None
     for road in roads:
-        if len(road) != 2:
+        if not isinstance(road, (list, tuple)) or len(road) != 2:
             raise ValueError("a road needs two towns")
         left, right = road
+        if any(type(value) is not int for value in road):
+            raise ValueError("road entries must be integers")
         if not (0 <= left < towns and 0 <= right < towns):
             raise ValueError("town out of range")
         if not union(left, right):
@@ -143,4 +145,4 @@ def extra_road_slow(towns, roads):
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

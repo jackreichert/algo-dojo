@@ -27,3 +27,7 @@ def test_ends_pivot_and_missing():
 def test_not_rotated():
     assert rotated_search([1, 3, 5, 7], 1) == 0
     assert rotated_search([1, 3, 5, 7], 8) == -1
+
+
+def test_pivot_at_final_index():
+    assert rotated_search([2, 3, 4, 5, 1], 1) == 4

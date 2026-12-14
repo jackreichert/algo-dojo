@@ -34,3 +34,7 @@ test("three and distinct lists", () => {
 });
 
 void readFileSync;
+
+test("retain unsorted input order", () => {
+  assert.deepEqual(powerSet([4, -1]), [[4, -1], [4], [-1], []]);
+});

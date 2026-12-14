@@ -18,3 +18,7 @@ def test_signs_and_ties():
     original = [-3, -1, 2]
     assert squared_sorted(original) == [1, 4, 9]
     assert original == [-3, -1, 2]
+
+
+def test_opposite_signs_and_repeated_zeros():
+    assert squared_sorted([-4, -2, 0, 0, 2, 4]) == [0, 0, 4, 4, 16, 16]

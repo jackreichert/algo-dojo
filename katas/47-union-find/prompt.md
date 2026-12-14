@@ -44,7 +44,7 @@ Five items. The count is 5. `connected(0, 1)` is false. Union 0 with 1, then 1 w
 
 ## In the interview
 
-The slow version scans a list of groups. The parent array answers "who is the root of this item?" Path compression makes the next walk shorter. Union by rank keeps the trees flat.
+A caller wants to undo the last union. Which writes would you need to reverse? How does shortening paths during a lookup affect the cost of supporting undo?
 
 ```bash
 uv run dojo test 47

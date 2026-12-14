@@ -2,11 +2,11 @@
 
 ## 1
 
-Taking the largest coin that fits can lose. Name that before you build a table.
+Try making 6 with coins 1, 3 and 4. Compare starting with a 4 against starting with a 3.
 
 ## 2
 
-best of a value is the fewest coins that make that value. best of zero is zero.
+If the last coin is worth 3, what smaller amount must you already know how to make? Let best[0] be zero and mark other amounts unreachable at first.
 
 ## 3
 

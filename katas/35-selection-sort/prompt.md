@@ -32,7 +32,7 @@ selection_sort([3, 3, 1]) == [1, 3, 3]
 
 ## In the interview
 
-Say that this sort is not stable. Swapping a later duplicate into place can leap over an earlier equal value.
+Writes are much more expensive than comparisons. How many swaps can your implementation make? Label the two 2s in `[2, 2, 1]` and trace whether they keep their order.
 
 ```bash
 uv run dojo test 35

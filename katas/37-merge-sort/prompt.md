@@ -34,7 +34,7 @@ merge_sort([2, 2, 1]) == [1, 2, 2]
 
 ## In the interview
 
-The merge step decides stability. Take the left value when the two heads are equal. Say the extra memory out loud. This version spends linear extra memory.
+The data occupies ten times the available memory. How could you adapt the merge step to sorted files? Explain what limits the number of files you can merge in one pass.
 
 ```bash
 uv run dojo test 37

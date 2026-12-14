@@ -64,3 +64,14 @@ def test_bounds():
     assert groups.connected(0, 1) is False
     groups.union(1, 1)
     assert groups.count() == 3
+
+
+def test_redundant_unions_preserve_count():
+    groups = UnionFind(4)
+    groups.union(0, 1)
+    groups.union(2, 3)
+    groups.union(1, 3)
+    groups.union(3, 0)
+    groups.union(2, 2)
+    assert groups.count() == 1
+    assert groups.connected(0, 2) == True

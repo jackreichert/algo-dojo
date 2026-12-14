@@ -59,3 +59,7 @@ test("invalid", () => {
   assert.throws(() => ferryLoad([1, 2], 0), Error);
   assert.throws(() => ferryLoad([1, 2], 3), Error);
 });
+
+test("order prevents perfect split", () => {
+  assert.deepEqual(ferryLoad([4, 4, 2, 2], 2), 8);
+});

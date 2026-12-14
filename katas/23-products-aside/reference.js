@@ -8,7 +8,9 @@ export function productsAside(values) {
   }
   let right = 1;
   for (let index = values.length - 1; index >= 0; index--) {
-    output[index] *= right;
+    const product = output[index] * right;
+    // Multiplying a negative number by zero can produce JavaScript's -0.
+    output[index] = product === 0 ? 0 : product;
     right *= values[index];
   }
   return output;

@@ -10,4 +10,4 @@ Sort by start. Keep the end times of meetings that still hold a room, earliest e
 
 ## 3
 
-Free a room when its end is at or before the next start. These ranges are half-open.
+Free a room when its end is at or before the next start. For equal starts, process the earliest end first. A zero-length meeting needs a room but immediately releases it.

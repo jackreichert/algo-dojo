@@ -33,3 +33,7 @@ test("test_decreasing_and_single", () => {
 test("test_later_jump", () => {
   assert.deepEqual(warmerSpan([70, 69, 68, 71]), [3, 2, 1, 0]);
 });
+
+test("equal peaks wait for a higher day", () => {
+  assert.deepEqual(warmerSpan([8, 6, 8, 8, 9]), [4, 1, 2, 1, 0]);
+});

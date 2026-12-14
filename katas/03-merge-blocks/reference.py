@@ -5,6 +5,7 @@ def merge_blocks(blocks: list[tuple[int, int]]) -> list[tuple[int, int]]:
     ordered = sorted(blocks)
     merged: list[tuple[int, int]] = []
     for start, end in ordered:
+        # Touching blocks share an endpoint and stay one block.
         if not merged or start > merged[-1][1]:
             merged.append((start, end))
         else:

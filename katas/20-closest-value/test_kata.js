@@ -31,3 +31,7 @@ test("exact and tie", () => {
   assert.equal(closestValue(tie, 12), 10);
   assert.equal(closestValue(new Node(3), 100), 3);
 });
+
+test("prefer smaller ancestor over equally close leaf", () => {
+  assert.equal(closestValue(new Node(-8, null, new Node(-2)), -5), -8);
+});

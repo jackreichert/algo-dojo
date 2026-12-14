@@ -38,7 +38,7 @@ With 1 and 2 you can make 1, 2, and 3. You cannot make 4. The 5 does not fill th
 
 ## In the interview
 
-Sort the coins. Track the largest amount such that you can make every positive integer up to it. A coin extends that run only when it is not larger than that amount plus one.
+Suppose you can make every amount from 0 through 7. Compare adding a coin worth 8 with one worth 9. Why can no later coin repair a gap if the remaining coins are sorted?
 
 ```bash
 uv run dojo test 24

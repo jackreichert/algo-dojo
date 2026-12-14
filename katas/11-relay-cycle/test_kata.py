@@ -41,3 +41,11 @@ def test_cycles():
 
 def test_repeated_values_are_not_a_cycle():
     assert has_cycle(_chain(1, 1, 1)) is False
+
+
+def test_cycle_check_preserves_links():
+    first = Relay(5)
+    second = Relay(5, first)
+    first.next = second
+    assert has_cycle(first) is True
+    assert first.next is second and second.next is first

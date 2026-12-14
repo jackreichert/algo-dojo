@@ -48,3 +48,11 @@ test("longer chain is the same nodes", () => {
   assert.equal(reversedHead, nodes[nodes.length - 1]);
   assert.deepEqual(values(reversedHead), [7, 6, 5, 4]);
 });
+
+test("reverse twice restores identity", () => {
+  const tail = new Relay(7);
+  const head = new Relay(7, tail);
+  assert.equal(reverseRelay(reverseRelay(head)), head);
+  assert.equal(head.next, tail);
+  assert.equal(tail.next, null);
+});

@@ -60,9 +60,11 @@ def closest_value(root: Node | None, target: int) -> int | None:
     best: int | None = None
     node = root
     while node is not None:
-        if best is None or abs(node.value - target) < abs(best - target) or (
-            abs(node.value - target) == abs(best - target) and node.value < best
-        ):
+        distance = abs(node.value - target)
+        best_distance = None if best is None else abs(best - target)
+        closer = best is None or distance < best_distance
+        tie_to_smaller = best is not None and distance == best_distance and node.value < best
+        if closer or tie_to_smaller:
             best = node.value
         if target < node.value:
             node = node.left
@@ -87,4 +89,4 @@ This is the same code as `reference.py`.
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

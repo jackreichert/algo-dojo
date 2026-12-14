@@ -37,7 +37,7 @@ Push 3, then push 5. The minimum is 3 and the top is 5. Push 2. The minimum is 2
 
 ## In the interview
 
-A scan of the whole stack on every `minimum` is the slow version. Say that before you store a running minimum beside each value.
+Compare storing a minimum at every depth with storing only changes to the minimum. Trace two equal minima followed by one pop. What extra information does the second design need?
 
 ```bash
 uv run dojo test 29

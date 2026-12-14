@@ -54,3 +54,13 @@ def test_get_on_the_oldest_key_saves_it():
     assert cache.get("a") == 1
     assert cache.get("b") is None
     assert cache.get("c") == 3
+
+
+def test_zero_value_refreshes_recency():
+    cache = RecentCache(2)
+    cache.put("a", 0)
+    cache.put("b", 1)
+    assert cache.get("a") == 0
+    cache.put("c", 2)
+    assert cache.get("b") == None
+    assert cache.get("a") == 0

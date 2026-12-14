@@ -36,7 +36,7 @@ power_set([]) == [[]]
 
 ## In the interview
 
-There are `2^n` subsets. You cannot do better than writing them all. The work is to generate each one once, in a stable order.
+If you add one more value, how many subsets do you produce and how many element references do you copy in total? What memory would a lazy iterator save?
 
 ```bash
 uv run dojo test 30

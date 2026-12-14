@@ -33,3 +33,12 @@ test("invalid", () => {
   assert.throws(() => extraRoad(2, [[0, 2], [0, 1]]), Error);
   assert.throws(() => extraRoad(2, [[0], [0, 1]]), Error);
 });
+
+test("reject numeric strings in roads", () => {
+  assert.throws(() => extraRoad(1, [[0, "0"]]), Error);
+});
+
+test("validate roads after the first cycle", () => {
+  assert.throws(() => extraRoad(3, [[0, 1], [1, 0], [2, 3]]), Error);
+  assert.throws(() => extraRoad(4, [[0, 1], [1, 0], [2, 3], [3, 2]]), Error);
+});

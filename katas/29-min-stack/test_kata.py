@@ -51,3 +51,11 @@ def test_minimum_hides_under_larger_values():
     assert stack.minimum() == 1
     assert stack.pop() == 1
     assert stack.minimum() == 4
+
+
+def test_reuse_after_draining():
+    stack = MinStack()
+    stack.push(-5)
+    assert stack.pop() == -5
+    stack.push(9)
+    assert stack.minimum() == 9

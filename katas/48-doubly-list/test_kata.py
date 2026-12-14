@@ -64,3 +64,13 @@ def test_empty():
     nodes.prepend(5)
     assert nodes.to_list() == [5]
     assert nodes.to_reversed() == [5]
+
+
+def test_reuse_after_removing_last_node():
+    items = DoublyList()
+    items.append(1)
+    assert items.delete(1) == True
+    items.prepend(2)
+    items.append(3)
+    assert items.to_list() == [2, 3]
+    assert items.to_reversed() == [3, 2]

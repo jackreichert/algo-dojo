@@ -24,3 +24,7 @@ def test_skips():
 def test_rejects_negatives():
     with pytest.raises(ValueError):
         quiet_sum([1, -1, 1])
+
+
+def test_skip_a_local_maximum():
+    assert quiet_sum([6, 10, 6, 0, 5]) == 17

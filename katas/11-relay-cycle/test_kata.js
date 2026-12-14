@@ -48,3 +48,12 @@ test("test_cycles", () => {
 test("test_repeated_values_are_not_a_cycle", () => {
   assert.equal(hasCycle(chain(1, 1, 1)), false);
 });
+
+test("cycle check preserves links", () => {
+  const first = new Relay(5);
+  const second = new Relay(5, first);
+  first.next = second;
+  assert.equal(hasCycle(first), true);
+  assert.equal(first.next, second);
+  assert.equal(second.next, first);
+});

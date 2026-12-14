@@ -28,3 +28,7 @@ test("resets after a loss", () => {
 test("rejects empty", () => {
   assert.throws(() => bestStretch([]), Error);
 });
+
+test("best stretch crosses multiple dips", () => {
+  assert.deepEqual(bestStretch([-9, 5, -2, 4, -1, 3, -12]), 9);
+});

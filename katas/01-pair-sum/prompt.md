@@ -16,7 +16,7 @@ The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `No
 
 Return the indexes of two different items that add up to `target`.
 
-If several pairs work, return the pair you can confirm first while scanning from left to right. That pair has the smaller right index. Keep the earlier left index when you still have a choice.
+Return zero-based indexes `[i, j]` with `i < j`. Choose the smallest possible `j`, then the smallest `i` for that `j`. For example, `[2, 2, 5]` with target `7` gives `[0, 2]`.
 
 Return `None` when no pair exists.
 
@@ -38,7 +38,7 @@ pair_sum([1, 2, 3], 7) is None
 
 ## In the interview
 
-Ask whether values are unique, whether more than one pair can work, and what to return when none does. This prompt already answers those. Say the cost of your approach before you code.
+For `[1, 3, 7, 0, 9]` and target `10`, both `[0, 4]` and `[1, 2]` work. At which index can you stop, and why can no later match improve the answer? Give a separate example where replacing an earlier index with a later one changes the answer.
 
 ```bash
 uv run dojo test 01

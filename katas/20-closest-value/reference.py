@@ -12,9 +12,11 @@ def closest_value(root: Node | None, target: int) -> int | None:
     best: int | None = None
     node = root
     while node is not None:
-        if best is None or abs(node.value - target) < abs(best - target) or (
-            abs(node.value - target) == abs(best - target) and node.value < best
-        ):
+        distance = abs(node.value - target)
+        best_distance = None if best is None else abs(best - target)
+        closer = best is None or distance < best_distance
+        tie_to_smaller = best is not None and distance == best_distance and node.value < best
+        if closer or tie_to_smaller:
             best = node.value
         if target < node.value:
             node = node.left

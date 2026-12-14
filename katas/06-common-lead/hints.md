@@ -10,4 +10,4 @@ One walk can do it. A node is the split when the two names fall in different chi
 
 ## 3
 
-A node is an ancestor of itself. If one name is missing, throw the answer away. Record that both names were seen.
+A node is an ancestor of itself. If one name is missing, throw the answer away. Count distinct target names in each subtree. The first subtree completed with all targets gives the lowest lead. An explicit stack can handle a chain of 10,000 nodes.

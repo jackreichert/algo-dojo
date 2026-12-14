@@ -15,6 +15,7 @@ export function mergeBlocks(blocks) {
   });
   const merged = [];
   for (const [start, end] of ordered) {
+    // Touching blocks share an endpoint and stay one block.
     if (merged.length === 0 || start > merged[merged.length - 1][1]) {
       merged.push([start, end]);
     } else {

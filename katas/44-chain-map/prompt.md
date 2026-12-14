@@ -44,7 +44,7 @@ Put `"a"` at 1 and `"b"` at 2. Get `"a"` returns 1. Put `"a"` at 3. Get `"a"` re
 
 ## In the interview
 
-Separate chaining is the usual board answer. A hash picks a bucket. The bucket is a short list of pairs. Say what you do when two keys land in the same bucket, and when you double the number of buckets.
+All keys happen to land in the same bucket. What happens to lookup time? Explain why doubling the table may leave the problem unchanged and how you would detect that.
 
 ```bash
 uv run dojo test 44

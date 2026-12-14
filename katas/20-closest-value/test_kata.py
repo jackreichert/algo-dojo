@@ -25,3 +25,7 @@ def test_exact_and_tie():
     tie = Node(14, Node(10), None)
     assert closest_value(tie, 12) == 10
     assert closest_value(Node(3), 100) == 3
+
+
+def test_prefer_smaller_ancestor_over_equally_close_leaf():
+    assert closest_value(Node(-8, None, Node(-2)), -5) == -8

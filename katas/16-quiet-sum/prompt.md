@@ -36,7 +36,7 @@ quiet_sum([]) == 0
 
 ## In the interview
 
-At each index the choice is small: take this score and skip the previous one, or skip this score and keep the best answer so far. You do not need a table of subsets.
+Suppose the scores form a circle, so the first and last entries are neighbors. How would you reuse your linear solution? Check your reasoning on a single score and on two scores.
 
 ```bash
 uv run dojo test 16

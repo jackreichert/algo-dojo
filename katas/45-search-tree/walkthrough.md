@@ -67,7 +67,7 @@ Inorder is 2, 4, 5, 7. The size is 4. `contains(3)` is false.
 ### Cost
 
 - Time: O(h) for `insert`, `contains`, and `delete`, where `h` is the height. A skinny tree is O(n). `inorder` is O(n). `size` is O(1) if you store the count.
-- Memory: O(n) for the nodes.
+- Memory: O(n) for the nodes. Deletion uses O(1) working space. Inorder traversal uses an explicit O(h) stack plus the result.
 
 ## 3. The code
 
@@ -122,44 +122,46 @@ class SearchTree:
         return False
 
     def delete(self, value: int) -> None:
-        self._root = self._remove(self._root, value)
+        parent = None
+        node = self._root
+        while node is not None and node.value != value:
+            parent = node
+            node = node.left if value < node.value else node.right
+        if node is None:
+            return
+
+        # Copy the successor, then unlink it at its original position.
+        if node.left is not None and node.right is not None:
+            target = node
+            parent, node = node, node.right
+            while node.left is not None:
+                parent, node = node, node.left
+            target.value = node.value
+
+        child = node.left if node.left is not None else node.right
+        if parent is None:
+            self._root = child
+        elif parent.left is node:
+            parent.left = child
+        else:
+            parent.right = child
+        self._size -= 1
 
     def size(self) -> int:
         return self._size
 
     def inorder(self) -> list[int]:
         values: list[int] = []
-
-        def walk(node: _Node | None) -> None:
-            if node is None:
-                return
-            walk(node.left)
+        stack: list[_Node] = []
+        node = self._root
+        while stack or node is not None:
+            while node is not None:
+                stack.append(node)
+                node = node.left
+            node = stack.pop()
             values.append(node.value)
-            walk(node.right)
-
-        walk(self._root)
+            node = node.right
         return values
-
-    def _remove(self, node: _Node | None, value: int) -> _Node | None:
-        if node is None:
-            return None
-        if value < node.value:
-            node.left = self._remove(node.left, value)
-            return node
-        if value > node.value:
-            node.right = self._remove(node.right, value)
-            return node
-        if node.left is not None and node.right is not None:
-            successor = node.right
-            while successor.left is not None:
-                successor = successor.left
-            node.value = successor.value
-            node.right = self._remove(node.right, successor.value)
-            return node
-        self._size -= 1
-        if node.left is None:
-            return node.right
-        return node.left
 ```
 
 This is the same code as `reference.py`.
@@ -176,4 +178,4 @@ This is the same code as `reference.py`.
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

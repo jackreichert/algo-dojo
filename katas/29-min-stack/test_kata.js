@@ -53,3 +53,11 @@ test("minimum hides under larger values", () => {
 });
 
 void readFileSync;
+
+test("reuse after draining", () => {
+  const stack = new MinStack();
+  stack.push(-5);
+  assert.deepEqual(stack.pop(), -5);
+  stack.push(9);
+  assert.deepEqual(stack.minimum(), 9);
+});

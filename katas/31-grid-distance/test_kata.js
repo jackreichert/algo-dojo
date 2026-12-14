@@ -34,3 +34,7 @@ test("invalid", () => {
 });
 
 void readFileSync;
+
+test("diagonal exit behind walls", () => {
+  assert.deepEqual(gridDistance(["S#", "#E"]), null);
+});

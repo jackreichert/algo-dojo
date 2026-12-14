@@ -61,7 +61,7 @@ A single node is ordered. A node with a child of the same value is not.
 
 ## In the interview
 
-Ask whether equal values are allowed. This prompt says no. A child that beats its parent can still break an ancestor.
+Construct a tree where every child passes a comparison with its parent but the whole tree is invalid. What information must survive the trip down from the root?
 
 ```bash
 uv run dojo test 50

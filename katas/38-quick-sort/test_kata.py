@@ -30,7 +30,8 @@ def test_orders_and_leaves_the_input():
 
 
 def test_a_longer_list():
-    values = [random.Random(0).randint(-20, 40) for _ in range(50)]
+    rng = random.Random(0)
+    values = [rng.randint(-20, 40) for _ in range(50)]
     snapshot = values.copy()
     result = quick_sort(values)
     assert result == sorted(snapshot)
@@ -39,3 +40,8 @@ def test_a_longer_list():
         raise AssertionError(
             "Return a new list. This result is the input object itself."
         )
+
+
+def test_long_equal_run():
+    values = [7] * 1500
+    assert quick_sort(values) == values

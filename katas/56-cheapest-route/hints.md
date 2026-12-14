@@ -10,4 +10,4 @@ Always extend the route with the smallest toll so far. A heap stores those route
 
 ## 3
 
-When you take a town off the heap, skip the entry if a cheaper toll already settled that town. The first time you settle the goal, return that toll.
+Skip a heap entry if a cheaper route to that town is already known. Only queue strict improvements so a zero-cost cycle cannot keep adding entries. The first time you settle the goal, return that toll.

@@ -25,13 +25,14 @@ Denominations may repeat. A repeat is the same denomination.
 ## Examples
 
 ```python
+fewest_coins(10, [1, 5, 6]) == 2
 fewest_coins(11, [1, 5, 6]) == 2
 fewest_coins(3, [2]) is None
 fewest_coins(0, [2]) == 0
 fewest_coins(0, []) == 0
 ```
 
-`6 + 5` makes 11 with two coins. Three 1s and one... 6 + 5 is fewer than 5 + 5 + 1.
+`6 + 5` makes 11 with two coins. For 10, two 5s are enough.
 
 ## Constraints
 
@@ -41,7 +42,7 @@ fewest_coins(0, []) == 0
 
 ## In the interview
 
-A greedy "take the largest coin" choice fails. With coins 1, 5, and 6, greedy takes 6 then five 1s for amount 11, which is six coins. The best is 5 + 6. Say that before you build the table.
+Compare targets 10 and 11 with coins 1, 5 and 6. For which target does choosing the largest coin that fits fail? How would you return the actual coins as well as their count?
 
 ```bash
 uv run dojo test 15

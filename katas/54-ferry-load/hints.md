@@ -10,4 +10,4 @@ A capacity works when a left-to-right pack fits in the allowed days. If it works
 
 ## 3
 
-Test the middle of the remaining range. Keep the low half when the middle works, and the high half when it does not.
+Test the middle of the remaining range. A working midpoint might be the answer, so keep it as the upper bound. A failing midpoint rules out itself and every smaller capacity.

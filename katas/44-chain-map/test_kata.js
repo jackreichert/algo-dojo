@@ -63,3 +63,14 @@ test("many keys", () => {
   assert.equal(store.get("k20"), 7);
   assert.equal(store.size(), 40);
 });
+
+test("delete and reinsert zero value", () => {
+  const mapping = new ChainMap();
+  mapping.put("__proto__", 0);
+  assert.deepEqual(mapping.has("__proto__"), true);
+  mapping.delete("__proto__");
+  assert.deepEqual(mapping.has("__proto__"), false);
+  mapping.put("__proto__", 3);
+  assert.deepEqual(mapping.get("__proto__"), 3);
+  assert.deepEqual(mapping.size(), 1);
+});

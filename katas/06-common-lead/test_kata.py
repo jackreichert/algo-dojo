@@ -37,3 +37,10 @@ def test_single_node_and_deeper_split():
     root = Node("a", Node("b", Node("c"), Node("d")), Node("e"))
     assert common_lead(root, "c", "d") == "b"
     assert common_lead(root, "c", "e") == "a"
+
+
+def test_deep_chain():
+    root = Node("9999")
+    for value in reversed(range(9999)):
+        root = Node(str(value), right=root)
+    assert common_lead(root, "8000", "9999") == "8000"

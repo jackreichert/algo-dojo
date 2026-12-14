@@ -33,3 +33,7 @@ test("test_same_start_and_zero_length", () => {
 test("test_rejects_reversed_range", () => {
   assert.throws(() => minRooms([[3, 1]]), Error);
 });
+
+test("zero length meetings at an occupied time", () => {
+  assert.deepEqual(minRooms([[0, 5], [2, 4], [2, 2], [2, 2]]), 2);
+});

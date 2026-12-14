@@ -68,3 +68,13 @@ test("bad capacity and empty", () => {
   assert.equal(queue.isEmpty(), true);
   assert.throws(() => queue.dequeue(), Error);
 });
+
+test("full single slot preserves front", () => {
+  const queue = new RingQueue(1);
+  assert.deepEqual(queue.enqueue(0), true);
+  assert.deepEqual(queue.enqueue(1), false);
+  assert.deepEqual(queue.front(), 0);
+  assert.deepEqual(queue.dequeue(), 0);
+  assert.deepEqual(queue.enqueue(2), true);
+  assert.deepEqual(queue.front(), 2);
+});

@@ -28,3 +28,7 @@ test("order case and duplicates", () => {
   assert.deepEqual(groupedLabels(["aa", "aa"]), [["aa", "aa"]]);
   assert.deepEqual(groupedLabels(["a"]), [["a"]]);
 });
+
+test("empty labels and repeated letters", () => {
+  assert.deepEqual(groupedLabels(["", "aba", "ab", "", "baa"]), [["", ""], ["aba", "baa"], ["ab"]]);
+});

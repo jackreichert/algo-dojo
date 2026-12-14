@@ -53,7 +53,7 @@ A single node `7` returns `[[7]]`.
 
 ## In the interview
 
-Ask whether the root sits alone in the first row. This prompt says yes. An empty tree is an empty list.
+Compare a tree shaped like a chain with a complete tree of the same size. Excluding the result, how much temporary storage does your traversal need in each case?
 
 ```bash
 uv run dojo test 49

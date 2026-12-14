@@ -7,6 +7,7 @@ def bucket_sort(values: list[int]) -> list[int]:
     if peak == 0:
         return [0] * len(values)
     buckets: list[list[int]] = [[] for _ in range(len(values))]
+    # peak + 1 keeps the last value inside the bucket list.
     span = peak + 1
     for value in values:
         index = value * len(values) // span
@@ -22,6 +23,7 @@ def _insertion(values: list[int]) -> list[int]:
     for index in range(1, len(ordered)):
         current = ordered[index]
         hole = index - 1
+        # A strict greater-than keeps equals in the order they entered the bucket.
         while hole >= 0 and ordered[hole] > current:
             ordered[hole + 1] = ordered[hole]
             hole -= 1

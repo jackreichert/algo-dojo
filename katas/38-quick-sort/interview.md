@@ -8,7 +8,7 @@ Say these lines in order while you fill in `solution.py`. Write the code a line 
 
 I partition around the last value in the window. Values smaller than the pivot swap toward a store index. The pivot then swaps into that boundary and is home. I sort the two strict sides.
 
-Average time is O(n log n). With this fixed end pivot, a sorted list and a reverse-sorted list make every partition lopsided, so the worst case is O(n squared). I name that before I call the version done. Average stack is O(log n). The worst stack is O(n). Partition swaps do not keep equal values in order, so this version is not stable."
+Average time is O(n log n). With this fixed end pivot, a sorted list and a reverse-sorted list make every partition lopsided, so the worst case is O(n squared). I name that before I call the version done. I recurse only on the smaller side, so stack depth stays O(log n) even when time is quadratic. Partition swaps do not keep equal values in order, so this version is not stable."
 
 ## Example
 
@@ -26,7 +26,7 @@ I scan from `lo` up to, and not including, `hi`. A value smaller than the pivot 
 
 I swap the pivot into `store` and return `store`.
 
-I recurse on `lo` through `pivot - 1`, and on `pivot + 1` through `hi`. The pivot's own index is finished."
+I recurse on the smaller side and loop over the larger one. The pivot's own index is finished."
 
 ## Check before you stop
 

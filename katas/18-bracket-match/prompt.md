@@ -14,7 +14,7 @@ export function bracketsMatch(text) {}
 
 The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
 
-The string contains only those six characters. Any other character makes the string not a match.
+Return `False` for any character outside those six brackets, including whitespace.
 
 An empty string matches.
 
@@ -35,7 +35,7 @@ brackets_match("a") is False
 
 ## In the interview
 
-The closer you see has to match the opener you opened most recently. That is a stack. A counter is enough for one bracket type. Three types that can nest need the stack.
+Two strings have the same number of each bracket. One is `([])` and the other is `([)]`. What information distinguishes them? How would you report the first offending position?
 
 ```bash
 uv run dojo test 18

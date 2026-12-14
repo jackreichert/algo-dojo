@@ -36,3 +36,7 @@ def test_negatives_and_zero():
 def test_does_not_reuse_an_index():
     assert pair_sum([4], 8) is None
     assert pair_sum([4, 2], 8) is None
+
+
+def test_earliest_left_index_for_a_shared_right_index():
+    assert pair_sum([2, 2, 5], 7) == [0, 2]

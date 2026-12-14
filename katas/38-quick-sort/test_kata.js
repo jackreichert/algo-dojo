@@ -38,3 +38,8 @@ test("a longer list", () => {
   assert.deepEqual(values, snapshot);
   assert.notEqual(result, values);
 });
+
+test("long equal run", () => {
+  const values = Array(1500).fill(7);
+  assert.deepEqual(quickSort(values), values);
+});

@@ -22,6 +22,10 @@ def test_edges():
 
 
 def test_repeat_behind_the_window_does_not_shrink_it():
-    # The first "a" is already outside the window when the third "a" arrives.
+    # In "tmmzuxt", the repeated m pushes the first t outside the window.
     assert longest_unique_span("abca") == 3
     assert longest_unique_span("tmmzuxt") == 5
+
+
+def test_repeated_supplementary_character():
+    assert longest_unique_span("😀a😀b") == 3

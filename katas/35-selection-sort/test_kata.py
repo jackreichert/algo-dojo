@@ -30,7 +30,8 @@ def test_orders_and_leaves_the_input():
 
 
 def test_a_longer_list():
-    values = [random.Random(0).randint(-20, 40) for _ in range(50)]
+    rng = random.Random(0)
+    values = [rng.randint(-20, 40) for _ in range(50)]
     snapshot = values.copy()
     result = selection_sort(values)
     assert result == sorted(snapshot)

@@ -10,4 +10,4 @@ Keep the current row in a list. The next row is the children of that list, left 
 
 ## 3
 
-An empty tree has no rows. Finish a row before you read its children, or the row grows while you scan it.
+An empty tree has no rows. Keep children separate from the current row. If you use a queue, record its length before removing the first node of each row.

@@ -35,7 +35,7 @@ bucket_sort([0, 0, 3]) == [0, 0, 3]
 
 ## In the interview
 
-The bucket index has to rise with the value, and it has to stay inside the bucket list. Insertion sort keeps equals in the order they entered the bucket.
+Imagine nearly every value lands in one bucket in descending order. What happens to the running time? How would you choose boundaries if you had a sample of the distribution?
 
 ```bash
 uv run dojo test 42

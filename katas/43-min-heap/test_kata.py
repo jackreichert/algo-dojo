@@ -56,3 +56,17 @@ def test_pop_order():
     assert heap.pop() == 1
     heap.push(0)
     assert [heap.pop(), heap.pop(), heap.pop()] == [0, 2, 3]
+
+
+def test_push_after_partial_drain():
+    heap = MinHeap()
+    heap.push(3)
+    heap.push(1)
+    assert heap.pop() == 1
+    heap.push(-2)
+    heap.push(-2)
+    assert heap.pop() == -2
+    assert heap.peek() == -2
+    assert heap.size() == 2
+    assert heap.pop() == -2
+    assert heap.pop() == 3

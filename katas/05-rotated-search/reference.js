@@ -6,6 +6,7 @@ export function rotatedSearch(versions, target) {
     if (versions[mid] === target) {
       return mid;
     }
+    // A one-index half is sorted, and the target test keeps lo inclusive.
     if (versions[lo] <= versions[mid]) {
       if (versions[lo] <= target && target < versions[mid]) {
         hi = mid - 1;

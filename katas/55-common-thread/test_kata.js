@@ -36,3 +36,7 @@ test("matches the slow walk on short labels", () => {
     assert.equal(commonThread(pair[0], pair[1]), slow(pair[0], pair[1]));
   }
 });
+
+test("skip in both labels and count code points", () => {
+  assert.deepEqual(commonThread("a😀xb", "y😀b"), 2);
+});

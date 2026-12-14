@@ -8,6 +8,7 @@ def ferry_load(weights: list[int], days: int) -> int:
         for weight in weights:
             if weight > capacity:
                 return False
+            # A day that weighs exactly the capacity still fits.
             if load + weight > capacity:
                 used += 1
                 load = 0

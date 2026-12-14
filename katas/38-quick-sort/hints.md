@@ -10,4 +10,4 @@ Choose the last value as the pivot. Walk the window and swap smaller values towa
 
 ## 3
 
-Put the pivot on the boundary. Sort the left side and the right side. Do not include the pivot again.
+Put the pivot on the boundary. Sort the left side and the right side. Exclude the pivot from both sides. To limit stack depth, recurse on the smaller side and process the larger side in a loop.

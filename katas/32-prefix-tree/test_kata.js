@@ -36,3 +36,14 @@ test("empty word", () => {
 });
 
 void readFileSync;
+
+test("insert prefix after longer word", () => {
+  const tree = new PrefixTree();
+  tree.insert("cart");
+  tree.insert("car");
+  tree.insert("car");
+  assert.deepEqual(tree.contains("cart"), true);
+  assert.deepEqual(tree.contains("car"), true);
+  assert.deepEqual(tree.startsWith("ca"), true);
+  assert.deepEqual(tree.contains("ca"), false);
+});

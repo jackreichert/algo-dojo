@@ -64,3 +64,14 @@ test("bounds", () => {
   groups.union(1, 1);
   assert.equal(groups.count(), 3);
 });
+
+test("redundant unions preserve count", () => {
+  const groups = new UnionFind(4);
+  groups.union(0, 1);
+  groups.union(2, 3);
+  groups.union(1, 3);
+  groups.union(3, 0);
+  groups.union(2, 2);
+  assert.deepEqual(groups.count(), 1);
+  assert.deepEqual(groups.connected(0, 2), true);
+});

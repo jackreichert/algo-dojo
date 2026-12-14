@@ -7,33 +7,32 @@ export class Node {
 }
 
 export function commonLead(root, a, b) {
-  let foundA = false;
-  let foundB = false;
-
-  function walk(node) {
-    if (node === null) {
-      return null;
-    }
-    const left = walk(node.left);
-    const right = walk(node.right);
-    if (node.value === a) {
-      foundA = true;
-    }
-    if (node.value === b) {
-      foundB = true;
-    }
-    if (node.value === a || node.value === b) {
-      return node;
-    }
-    if (left !== null && right !== null) {
-      return node;
-    }
-    return left !== null ? left : right;
-  }
-
-  const answer = walk(root);
-  if (answer === null || !foundA || !foundB) {
+  if (root === null) {
     return null;
   }
-  return answer.value;
+  const targets = new Set([a, b]);
+  let matches = 0;
+  // On exit, the change in matches counts targets in this subtree.
+  const stack = [{ node: root }];
+  while (stack.length > 0) {
+    const { node, before } = stack.pop();
+    if (before !== undefined) {
+      if (matches - before === targets.size) {
+        return node.value;
+      }
+      continue;
+    }
+
+    stack.push({ node, before: matches });
+    if (targets.has(node.value)) {
+      matches += 1;
+    }
+    if (node.right !== null) {
+      stack.push({ node: node.right });
+    }
+    if (node.left !== null) {
+      stack.push({ node: node.left });
+    }
+  }
+  return null;
 }

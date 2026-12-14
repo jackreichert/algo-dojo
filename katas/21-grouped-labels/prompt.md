@@ -38,7 +38,7 @@ grouped_labels([]) == []
 
 ## In the interview
 
-The key is the multiset of characters, not the word. A sorted word is a fine key. A count of 26 letters is the linear key when you promise lowercase English. This prompt allows any characters, so sort or count what you actually see.
+Compare grouping short labels over a fixed alphabet with grouping long labels containing arbitrary Unicode characters. How would you represent a group key without confusing different character counts?
 
 ```bash
 uv run dojo test 21

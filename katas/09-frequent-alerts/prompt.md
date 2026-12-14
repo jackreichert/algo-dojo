@@ -24,6 +24,8 @@ Raise `ValueError` when `k < 0`.
 
 Names are case-sensitive.
 
+Compare names case-sensitively by Unicode code point. If one name is a prefix of the other, the shorter name comes first.
+
 ## Examples
 
 ```python
@@ -42,7 +44,7 @@ frequent_alerts([], 3) == []
 
 ## In the interview
 
-Ask how ties break, and what `k == 0` means. This prompt answers both. Count with a map before you rank. Ranking the raw log without counting will treat every row as a separate item.
+Compare finding the top 10 names with returning nearly every distinct name. When would you switch strategies? Explain which name loses the last spot when counts tie.
 
 ```bash
 uv run dojo test 09

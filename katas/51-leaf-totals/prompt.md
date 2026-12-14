@@ -51,7 +51,7 @@ The paths are `1-2-4`, `1-2-5`, and `1-3`. The totals are `[7, 8, 4]`.
 
 ## In the interview
 
-Ask whether a node with one child counts as a leaf. This prompt says no. Visit the left branch before the right branch.
+Two leaves have the same total. How would you extend the result to show each full path? Account for the cost of copying paths in a deep tree.
 
 ```bash
 uv run dojo test 51

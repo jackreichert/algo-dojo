@@ -55,13 +55,18 @@ class MinHeap {
 }
 
 function compareNames(left, right) {
-  if (left < right) {
-    return -1;
+  // String iteration yields code points, including characters outside the BMP.
+  const other = right[Symbol.iterator]();
+  for (const char of left) {
+    const next = other.next();
+    if (next.done) {
+      return 1;
+    }
+    if (char !== next.value) {
+      return char.codePointAt(0) - next.value.codePointAt(0);
+    }
   }
-  if (left > right) {
-    return 1;
-  }
-  return 0;
+  return other.next().done ? 0 : -1;
 }
 
 export function rolloutOrder(features, deps) {

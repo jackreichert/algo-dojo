@@ -60,3 +60,14 @@ def test_many_keys():
     store.put("k20", 7)
     assert store.get("k20") == 7
     assert store.size() == 40
+
+
+def test_delete_and_reinsert_zero_value():
+    mapping = ChainMap()
+    mapping.put("__proto__", 0)
+    assert mapping.has("__proto__") == True
+    mapping.delete("__proto__")
+    assert mapping.has("__proto__") == False
+    mapping.put("__proto__", 3)
+    assert mapping.get("__proto__") == 3
+    assert mapping.size() == 1

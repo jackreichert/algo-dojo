@@ -48,7 +48,7 @@ The shortest walk is three steps: down, down, right.
 
 ## In the interview
 
-Ask whether the walk may cut corners. This prompt says no. A first search that stops at the exit is the shortest walk only when every step costs the same.
+Now return a shortest route as well as its length. What would you record as you explore? Explain how you could choose consistently between two routes of equal length.
 
 ```bash
 uv run dojo test 31

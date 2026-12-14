@@ -35,3 +35,7 @@ test("test_not_rotated", () => {
   assert.equal(rotatedSearch([1, 3, 5, 7], 1), 0);
   assert.equal(rotatedSearch([1, 3, 5, 7], 8), -1);
 });
+
+test("pivot at final index", () => {
+  assert.deepEqual(rotatedSearch([2, 3, 4, 5, 1], 1), 4);
+});

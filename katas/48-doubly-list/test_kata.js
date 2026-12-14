@@ -74,3 +74,13 @@ test("empty", () => {
   assert.deepEqual(nodes.toList(), [5]);
   assert.deepEqual(nodes.toReversed(), [5]);
 });
+
+test("reuse after removing last node", () => {
+  const items = new DoublyList();
+  items.append(1);
+  assert.deepEqual(items.delete(1), true);
+  items.prepend(2);
+  items.append(3);
+  assert.deepEqual(items.toList(), [2, 3]);
+  assert.deepEqual(items.toReversed(), [3, 2]);
+});

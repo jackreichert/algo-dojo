@@ -25,3 +25,11 @@ def test_ties_and_extra_k():
 def test_negative_k():
     with pytest.raises(ValueError):
         frequent_alerts(["a"], -1)
+
+
+def test_tie_at_cutoff_with_prefix_names():
+    assert frequent_alerts(["app", "api", "ap", "app"], 2) == ["app", "ap"]
+
+
+def test_unicode_tie_break():
+    assert frequent_alerts(["😀", "Ａ"], 1) == ["Ａ"]

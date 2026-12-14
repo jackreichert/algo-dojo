@@ -34,7 +34,7 @@ insertion_sort([2, 2, 1]) == [1, 2, 2]
 
 ## In the interview
 
-This is the stable quadratic sort, and it is the one Timsort uses on small runs. Shift while the prefix value is strictly greater, so an equal value stays to the left.
+A teammate proposes binary search for the insertion point. Which cost falls and which cost stays quadratic on reversed input? Where should a new value go among equal keys?
 
 ```bash
 uv run dojo test 36

@@ -91,3 +91,24 @@ test("duplicates and empty", () => {
   assert.deepEqual(tree.inorder(), []);
   assert.equal(tree.contains(2), false);
 });
+
+test("deep unbalanced tree", () => {
+  const tree = new SearchTree();
+  for (let value = 0; value < 1500; value += 1) {
+    tree.insert(value);
+  }
+  tree.delete(1499);
+  assert.deepEqual(tree.inorder(), Array.from({ length: 1499 }, (_, i) => i));
+});
+
+test("successor retains right child", () => {
+  const tree = new SearchTree();
+  tree.insert(5);
+  tree.insert(2);
+  tree.insert(9);
+  tree.insert(7);
+  tree.insert(8);
+  tree.delete(5);
+  assert.deepEqual(tree.inorder(), [2, 7, 8, 9]);
+  assert.deepEqual(tree.size(), 4);
+});

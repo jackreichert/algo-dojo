@@ -30,3 +30,7 @@ def test_same_start_and_zero_length():
 def test_rejects_reversed_range():
     with pytest.raises(ValueError):
         min_rooms([(3, 1)])
+
+
+def test_zero_length_meetings_at_an_occupied_time():
+    assert min_rooms([(0, 5), (2, 4), (2, 2), (2, 2)]) == 2

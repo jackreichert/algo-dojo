@@ -20,6 +20,7 @@ export function ferryLoad(weights, days) {
       if (weight > capacity) {
         return false;
       }
+      // A day that weighs exactly the capacity still fits.
       if (load + weight > capacity) {
         used += 1;
         load = 0;

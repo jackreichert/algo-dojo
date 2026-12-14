@@ -29,3 +29,7 @@ def test_matches_the_slow_walk_on_short_labels():
     pairs = [("ace", "abcde"), ("ab", "ba"), ("xyz", "axbycz"), ("", "z"), ("aa", "a")]
     for left, right in pairs:
         assert common_thread(left, right) == _slow(left, right)
+
+
+def test_skip_in_both_labels_and_count_code_points():
+    assert common_thread("a😀xb", "y😀b") == 2

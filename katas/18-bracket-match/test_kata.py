@@ -21,3 +21,7 @@ def test_nesting_and_order():
     assert brackets_match("((())") is False
     assert brackets_match("())") is False
     assert brackets_match("(]") is False
+
+
+def test_whitespace_inside_balanced_brackets():
+    assert brackets_match("[ ]") is False

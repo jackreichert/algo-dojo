@@ -34,3 +34,7 @@ def test_rejects_bad_plans():
         count_open_wings(["..", "."])
     with pytest.raises(ValueError):
         count_open_wings([".x"])
+
+
+def test_diagonal_checkerboard():
+    assert count_open_wings([".#.", "#.#", ".#."]) == 5

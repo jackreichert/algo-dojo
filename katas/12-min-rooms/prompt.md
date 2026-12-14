@@ -39,9 +39,7 @@ min_rooms([]) == 0
 
 ## In the interview
 
-Ask whether the ranges are half-open. This prompt says yes, so a meeting that ends at `t` and a meeting that starts at `t` need one room, not two. That is the opposite of the inclusive blocks in kata 03.
-
-Sort by start time. Keep the end times of meetings that are still using a room.
+Now return a room number for each meeting in its original input order. What information must survive sorting? Walk through two zero-length meetings during a longer one.
 
 ```bash
 uv run dojo test 12

@@ -35,3 +35,16 @@ test("rejects bad input", () => {
   assert.throws(() => fewestCoins(-1, [1]), Error);
   assert.throws(() => fewestCoins(3, [1, 0]), Error);
 });
+
+test("reuse beats greedy with duplicate coins", () => {
+  assert.deepEqual(fewestCoins(8, [5, 4, 4, 1]), 2);
+});
+
+test("same coins different greedy outcomes", () => {
+  assert.equal(fewestCoins(10, [1, 5, 6]), 2);
+  assert.equal(fewestCoins(11, [1, 5, 6]), 2);
+});
+
+test("validate coins even for zero amount", () => {
+  assert.throws(() => fewestCoins(0, [0]), Error);
+});

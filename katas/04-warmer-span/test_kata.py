@@ -25,3 +25,7 @@ def test_decreasing_and_single():
 
 def test_later_jump():
     assert warmer_span([70, 69, 68, 71]) == [3, 2, 1, 0]
+
+
+def test_equal_peaks_wait_for_a_higher_day():
+    assert warmer_span([8, 6, 8, 8, 9]) == [4, 1, 2, 1, 0]

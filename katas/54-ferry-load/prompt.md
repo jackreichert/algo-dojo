@@ -40,7 +40,7 @@ Capacity `5` needs four days, so it is too small.
 
 ## In the interview
 
-Ask whether a package can be split or reordered. This prompt says no. Name the low and high ends of the capacity before you search.
+Explain why a capacity that works also makes every larger capacity feasible. For a fixed capacity, why can starting a new day early never reduce the number of days needed?
 
 ```bash
 uv run dojo test 54

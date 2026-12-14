@@ -38,3 +38,7 @@ test("test_rejects_bad_plans", () => {
   assert.throws(() => countOpenWings(["..", "."]), Error);
   assert.throws(() => countOpenWings([".x"]), Error);
 });
+
+test("diagonal checkerboard", () => {
+  assert.deepEqual(countOpenWings([".#.", "#.#", ".#."]), 5);
+});

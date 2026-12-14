@@ -18,3 +18,7 @@ def test_edges():
     assert phrase_palindrome("ab") is False
     assert phrase_palindrome(".,") is True
     assert phrase_palindrome("A b1b a") is True
+
+
+def test_digits_matter_across_punctuation():
+    assert phrase_palindrome("1-a-2") is False

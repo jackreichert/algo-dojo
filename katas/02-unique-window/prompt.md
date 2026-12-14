@@ -16,7 +16,7 @@ The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `No
 
 Return that length. An empty log has length 0.
 
-Characters are case-sensitive. A space is a character.
+Count Unicode code points. Matching is case-sensitive. A space is a character.
 
 ## Examples
 
@@ -31,11 +31,11 @@ longest_unique_span("abba") == 2
 ## Constraints
 
 - `0 <= len(log) <= 100_000`
-- Aim for one pass and O(1) extra memory relative to the alphabet, or O(k) where k is the number of distinct characters in the current window.
+- Aim for one pass and O(k) extra memory, where k is the number of distinct characters seen so far.
 
 ## In the interview
 
-Ask whether you need the substring or only the length. This prompt wants the length. Ask whether the match is case-sensitive. Say how the window moves before you code.
+Trace the left edge of your window through `abba`. What goes wrong if the final `a` moves that edge backward? How would you process the same text in chunks?
 
 ```bash
 uv run dojo test 02

@@ -61,6 +61,7 @@ def bucket_sort(values: list[int]) -> list[int]:
     if peak == 0:
         return [0] * len(values)
     buckets: list[list[int]] = [[] for _ in range(len(values))]
+    # peak + 1 keeps the last value inside the bucket list.
     span = peak + 1
     for value in values:
         index = value * len(values) // span
@@ -76,6 +77,7 @@ def _insertion(values: list[int]) -> list[int]:
     for index in range(1, len(ordered)):
         current = ordered[index]
         hole = index - 1
+        # A strict greater-than keeps equals in the order they entered the bucket.
         while hole >= 0 and ordered[hole] > current:
             ordered[hole + 1] = ordered[hole]
             hole -= 1
@@ -99,4 +101,4 @@ This is the same code as `reference.py`.
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

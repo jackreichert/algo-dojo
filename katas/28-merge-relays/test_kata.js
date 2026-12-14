@@ -72,3 +72,15 @@ test("test_empty_sides", () => {
   assert.equal(mergeRelays(null, other), other);
   assert.deepEqual(nodes(other).map((node) => node.value), [5, 6]);
 });
+
+test("all equal nodes keep identity and order", () => {
+  const left = new Relay(2, new Relay(2));
+  const right = new Relay(2, new Relay(2));
+  const expected = [left, left.next, right, right.next];
+  let current = mergeRelays(left, right);
+  for (const node of expected) {
+    assert.equal(current, node);
+    current = current.next;
+  }
+  assert.equal(current, null);
+});

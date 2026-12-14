@@ -20,3 +20,7 @@ def test_ends_and_even_length():
     assert plain_search([2, 4, 6, 8], 6) == 2
     assert plain_search([2, 4, 6, 8], 8) == 3
     assert plain_search([2, 4], 2) == 0
+
+
+def test_missing_between_adjacent_values():
+    assert plain_search([-1, 1], 0) == -1

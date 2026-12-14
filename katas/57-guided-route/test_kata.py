@@ -79,3 +79,7 @@ def test_invalid():
     for plan in ([], ["S.", "E"], ["SX"], ["SS"], ["EE"], [".."], ["SEE"], [""], ["S1E"], ["S0E"]):
         with pytest.raises(ValueError):
             guided_route(plan)
+
+
+def test_cheaper_longer_detour():
+    assert guided_route(["S99E", "...."]) == 5

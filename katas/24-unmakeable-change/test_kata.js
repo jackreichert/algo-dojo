@@ -30,3 +30,7 @@ test("test_rejects_non_positive", () => {
   assert.throws(() => unmakeableChange([1, 0]), Error);
   assert.throws(() => unmakeableChange([-1]), Error);
 });
+
+test("gap after duplicate coins", () => {
+  assert.deepEqual(unmakeableChange([8, 1, 1, 3]), 6);
+});

@@ -29,6 +29,7 @@ function countDigit(values, place) {
     counts[index] += counts[index - 1];
   }
   const ordered = new Array(values.length).fill(0);
+  // Fill from the right so an earlier digit's order survives.
   for (let index = values.length - 1; index >= 0; index -= 1) {
     const value = values[index];
     const digit = Math.floor(value / place) % 10;

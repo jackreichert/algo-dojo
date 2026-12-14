@@ -34,7 +34,7 @@ heap_sort([3, 1, 2]) == [1, 2, 3]
 
 ## In the interview
 
-Write the index arithmetic. Children of index `i` are `2i + 1` and `2i + 2`. Build the heap from the last parent backward. This sort is not stable.
+Building a heap by repeated insertion can take O(n log n) time. Why can building it from the bottom take linear time? Count how many nodes can move down two or more levels.
 
 ```bash
 uv run dojo test 39

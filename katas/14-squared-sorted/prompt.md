@@ -32,7 +32,7 @@ squared_sorted([]) == []
 
 ## In the interview
 
-The largest square is at one of the two ends, because the list is sorted and squaring makes negatives positive. Fill the answer from the back.
+Why can an interior value never have a larger square than both endpoints? Use that argument to explain how many comparisons you need when every value is negative.
 
 ```bash
 uv run dojo test 14

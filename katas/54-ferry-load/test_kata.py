@@ -57,3 +57,7 @@ def test_invalid():
         ferry_load([1, 2], 0)
     with pytest.raises(ValueError):
         ferry_load([1, 2], 3)
+
+
+def test_order_prevents_perfect_split():
+    assert ferry_load([4, 4, 2, 2], 2) == 8

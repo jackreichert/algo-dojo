@@ -23,3 +23,7 @@ def test_resets_after_a_loss():
 def test_rejects_empty():
     with pytest.raises(ValueError):
         best_stretch([])
+
+
+def test_best_stretch_crosses_multiple_dips():
+    assert best_stretch([-9, 5, -2, 4, -1, 3, -12]) == 9

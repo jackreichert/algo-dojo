@@ -41,7 +41,7 @@ merge_blocks([]) == []
 
 ## In the interview
 
-Ask whether the ranges are inclusive, whether touching endpoints merge, and whether the input is sorted. This prompt answers those. Sort first, then make one sweep.
+Suppose the blocks arrive in order of start time. At what point can you safely emit a merged block and forget it? Show why that point changes if a late block can arrive out of order.
 
 ```bash
 uv run dojo test 03

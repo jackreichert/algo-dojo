@@ -10,4 +10,4 @@ The number you still need is the target minus the value in your hand. Remember i
 
 ## 3
 
-Check the memory before you store the current index, or a value can pair with itself.
+Look up the complement before recording the current index. If a value repeats, keep its earliest index. Which pair should win for [2, 2, 5] and target 7?

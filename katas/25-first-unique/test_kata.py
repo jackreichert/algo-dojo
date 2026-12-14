@@ -17,3 +17,7 @@ def test_later_unique_and_space():
     assert first_unique("x") == "x"
     assert first_unique("  a ") == "a"
     assert first_unique("zzy") == "y"
+
+
+def test_unique_supplementary_character():
+    assert first_unique("a😀a") == "😀"

@@ -26,3 +26,7 @@ test("test_negatives_and_input_unchanged", () => {
   assert.deepEqual(productsAside(values), [12, 8, 6]);
   assert.deepEqual(values, [2, 3, 4]);
 });
+
+test("zero with negative factors", () => {
+  assert.deepEqual(productsAside([-2, 0, 3]), [0, -6, 0]);
+});

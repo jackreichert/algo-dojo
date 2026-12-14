@@ -27,3 +27,7 @@ def test_invalid():
     for plan in ([], ["S.", "E"], ["SX"], ["SS"], ["EE"], [".."], ["SEE"], [""]):
         with pytest.raises(ValueError):
             grid_distance(plan)
+
+
+def test_diagonal_exit_behind_walls():
+    assert grid_distance(["S#", "#E"]) is None

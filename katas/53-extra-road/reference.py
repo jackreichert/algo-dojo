@@ -28,9 +28,11 @@ def extra_road(towns: int, roads: list[list[int]]) -> list[int]:
 
     extra: list[int] | None = None
     for road in roads:
-        if len(road) != 2:
+        if not isinstance(road, (list, tuple)) or len(road) != 2:
             raise ValueError("a road needs two towns")
         left, right = road
+        if any(type(value) is not int for value in road):
+            raise ValueError("road entries must be integers")
         if not (0 <= left < towns and 0 <= right < towns):
             raise ValueError("town out of range")
         if not union(left, right):

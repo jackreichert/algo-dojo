@@ -32,7 +32,7 @@ bubble_sort([]) == []
 
 ## In the interview
 
-Name the bound before you code. Early exit makes a sorted list linear. The worst case is still quadratic.
+Compare `[2, 3, 4, 5, 1]` and `[5, 1, 2, 3, 4]` using left-to-right passes. Both need four adjacent swaps. Why can they require different numbers of passes?
 
 ```bash
 uv run dojo test 34

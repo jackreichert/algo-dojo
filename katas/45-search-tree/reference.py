@@ -44,41 +44,43 @@ class SearchTree:
         return False
 
     def delete(self, value: int) -> None:
-        self._root = self._remove(self._root, value)
+        parent = None
+        node = self._root
+        while node is not None and node.value != value:
+            parent = node
+            node = node.left if value < node.value else node.right
+        if node is None:
+            return
+
+        # Copy the successor, then unlink it at its original position.
+        if node.left is not None and node.right is not None:
+            target = node
+            parent, node = node, node.right
+            while node.left is not None:
+                parent, node = node, node.left
+            target.value = node.value
+
+        child = node.left if node.left is not None else node.right
+        if parent is None:
+            self._root = child
+        elif parent.left is node:
+            parent.left = child
+        else:
+            parent.right = child
+        self._size -= 1
 
     def size(self) -> int:
         return self._size
 
     def inorder(self) -> list[int]:
         values: list[int] = []
-
-        def walk(node: _Node | None) -> None:
-            if node is None:
-                return
-            walk(node.left)
+        stack: list[_Node] = []
+        node = self._root
+        while stack or node is not None:
+            while node is not None:
+                stack.append(node)
+                node = node.left
+            node = stack.pop()
             values.append(node.value)
-            walk(node.right)
-
-        walk(self._root)
+            node = node.right
         return values
-
-    def _remove(self, node: _Node | None, value: int) -> _Node | None:
-        if node is None:
-            return None
-        if value < node.value:
-            node.left = self._remove(node.left, value)
-            return node
-        if value > node.value:
-            node.right = self._remove(node.right, value)
-            return node
-        if node.left is not None and node.right is not None:
-            successor = node.right
-            while successor.left is not None:
-                successor = successor.left
-            node.value = successor.value
-            node.right = self._remove(node.right, successor.value)
-            return node
-        self._size -= 1
-        if node.left is None:
-            return node.right
-        return node.left

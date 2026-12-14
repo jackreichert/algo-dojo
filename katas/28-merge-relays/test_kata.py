@@ -60,3 +60,14 @@ def test_empty_sides():
     other = Relay(5, Relay(6))
     assert merge_relays(None, other) is other
     assert [node.value for node in _nodes(other)] == [5, 6]
+
+
+def test_all_equal_nodes_keep_identity_and_order():
+    left = Relay(2, Relay(2))
+    right = Relay(2, Relay(2))
+    expected = [left, left.next, right, right.next]
+    current = merge_relays(left, right)
+    for node in expected:
+        assert current is node
+        current = current.next
+    assert current is None

@@ -10,24 +10,25 @@ export function mergeSort(values) {
 
 function merge(left, right) {
   const merged = [];
-  let i = 0;
-  let j = 0;
-  while (i < left.length && j < right.length) {
-    if (left[i] <= right[j]) {
-      merged.push(left[i]);
-      i += 1;
+  let leftIndex = 0;
+  let rightIndex = 0;
+  while (leftIndex < left.length && rightIndex < right.length) {
+    // Equal heads take the left run.
+    if (left[leftIndex] <= right[rightIndex]) {
+      merged.push(left[leftIndex]);
+      leftIndex += 1;
     } else {
-      merged.push(right[j]);
-      j += 1;
+      merged.push(right[rightIndex]);
+      rightIndex += 1;
     }
   }
-  while (i < left.length) {
-    merged.push(left[i]);
-    i += 1;
+  while (leftIndex < left.length) {
+    merged.push(left[leftIndex]);
+    leftIndex += 1;
   }
-  while (j < right.length) {
-    merged.push(right[j]);
-    j += 1;
+  while (rightIndex < right.length) {
+    merged.push(right[rightIndex]);
+    rightIndex += 1;
   }
   return merged;
 }

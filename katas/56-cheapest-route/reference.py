@@ -8,9 +8,11 @@ def cheapest_route(towns: int, roads: list[list[int]], start: int, end: int) -> 
         raise ValueError("town out of range")
     graph: list[list[tuple[int, int]]] = [[] for _ in range(towns)]
     for road in roads:
-        if len(road) != 3:
+        if not isinstance(road, (list, tuple)) or len(road) != 3:
             raise ValueError("a road needs two towns and a cost")
         src, dst, cost = road
+        if any(type(value) is not int for value in road):
+            raise ValueError("road entries must be integers")
         if not (0 <= src < towns and 0 <= dst < towns):
             raise ValueError("town out of range")
         if cost < 0:
@@ -27,6 +29,7 @@ def cheapest_route(towns: int, roads: list[list[int]], start: int, end: int) -> 
             return cost
         for nxt, step in graph[town]:
             nxt_cost = cost + step
+            # A zero toll must be strictly cheaper before the town is opened again.
             if best[nxt] is None or nxt_cost < best[nxt]:
                 best[nxt] = nxt_cost
                 heapq.heappush(heap, (nxt_cost, nxt))

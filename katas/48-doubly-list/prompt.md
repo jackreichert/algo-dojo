@@ -44,7 +44,7 @@ Append 1, append 2, prepend 0. Forward is `[0, 1, 2]`. Backward is `[2, 1, 0]`. 
 
 ## In the interview
 
-Draw four pointers for an insert: the new node's previous and next, and the two neighbors that have to point back. Delete is the same picture with the new node already gone. Sentinels mean the neighbor always exists.
+Compare deleting by value with deleting through a handle to a node. Which work disappears? What should happen if the caller uses a handle after that node was removed?
 
 ```bash
 uv run dojo test 48

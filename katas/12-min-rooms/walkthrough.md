@@ -72,6 +72,7 @@ def min_rooms(meetings: list[tuple[int, int]]) -> int:
     open_ends: list[int] = []
     rooms = 0
     for start, end in ordered:
+        # A meeting that ends when the next one starts has already freed the room.
         while open_ends and open_ends[0] <= start:
             heapq.heappop(open_ends)
         heapq.heappush(open_ends, end)
@@ -95,4 +96,4 @@ Another correct sweep sorts two event lists, starts and ends, and walks a counte
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

@@ -5,11 +5,15 @@ def quick_sort(values: list[int]) -> list[int]:
 
 
 def _quick(ordered: list[int], lo: int, hi: int) -> None:
-    if lo >= hi:
-        return
-    pivot = _partition(ordered, lo, hi)
-    _quick(ordered, lo, pivot - 1)
-    _quick(ordered, pivot + 1, hi)
+    # Each recursive call handles at most half of the remaining values.
+    while lo < hi:
+        pivot = _partition(ordered, lo, hi)
+        if pivot - lo < hi - pivot:
+            _quick(ordered, lo, pivot - 1)
+            lo = pivot + 1
+        else:
+            _quick(ordered, pivot + 1, hi)
+            hi = pivot - 1
 
 
 def _partition(ordered: list[int], lo: int, hi: int) -> int:

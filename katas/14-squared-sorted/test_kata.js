@@ -24,3 +24,6 @@ test("test_signs_and_ties", () => {
   assert.deepEqual(squaredSorted(original), [1, 4, 9]);
   assert.deepEqual(original, [-3, -1, 2]);
 });
+test("opposite signs and repeated zeros", () => {
+  assert.deepEqual(squaredSorted([-4, -2, 0, 0, 2, 4]), [0, 0, 4, 4, 16, 16]);
+});

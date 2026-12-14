@@ -79,3 +79,23 @@ def test_duplicates_and_empty():
     assert tree.size() == 0
     assert tree.inorder() == []
     assert tree.contains(2) is False
+
+
+def test_deep_unbalanced_tree():
+    tree = SearchTree()
+    for value in range(1500):
+        tree.insert(value)
+    tree.delete(1499)
+    assert tree.inorder() == list(range(1499))
+
+
+def test_successor_retains_right_child():
+    tree = SearchTree()
+    tree.insert(5)
+    tree.insert(2)
+    tree.insert(9)
+    tree.insert(7)
+    tree.insert(8)
+    tree.delete(5)
+    assert tree.inorder() == [2, 7, 8, 9]
+    assert tree.size() == 4

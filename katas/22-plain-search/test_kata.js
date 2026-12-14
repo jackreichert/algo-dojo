@@ -28,3 +28,7 @@ test("test_ends_and_even_length", () => {
   assert.equal(plainSearch([2, 4, 6, 8], 8), 3);
   assert.equal(plainSearch([2, 4], 2), 0);
 });
+
+test("missing between adjacent values", () => {
+  assert.deepEqual(plainSearch([-1, 1], 0), -1);
+});

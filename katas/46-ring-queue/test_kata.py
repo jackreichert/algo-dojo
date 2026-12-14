@@ -65,3 +65,13 @@ def test_bad_capacity_and_empty():
     assert queue.is_empty() is True
     with pytest.raises(ValueError):
         queue.dequeue()
+
+
+def test_full_single_slot_preserves_front():
+    queue = RingQueue(1)
+    assert queue.enqueue(0) == True
+    assert queue.enqueue(1) == False
+    assert queue.front() == 0
+    assert queue.dequeue() == 0
+    assert queue.enqueue(2) == True
+    assert queue.front() == 2

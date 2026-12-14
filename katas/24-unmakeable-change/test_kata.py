@@ -26,3 +26,7 @@ def test_rejects_non_positive():
         unmakeable_change([1, 0])
     with pytest.raises(ValueError):
         unmakeable_change([-1])
+
+
+def test_gap_after_duplicate_coins():
+    assert unmakeable_change([8, 1, 1, 3]) == 6

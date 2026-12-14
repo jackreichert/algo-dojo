@@ -10,4 +10,4 @@ Count each value, shifted so the minimum lands at index 0. Turn the counts into 
 
 ## 3
 
-Walk the input from the right. The prefix says the slot. Decrement it after you place the value.
+Walk the input from the right. Each cumulative count is one past the last available slot for that value. Decrement the count first, then use it as the zero-based output index.

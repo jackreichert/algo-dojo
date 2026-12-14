@@ -60,7 +60,7 @@ common_lead(root, "d", "z") is None
 
 ## In the interview
 
-Ask whether a node can be the answer for itself, and what to do when a name is missing. This prompt answers both. Do not search for each node and then compare parent chains unless you say that costs two searches plus extra parent links.
+A team asks thousands of questions about the same reporting tree each day. What would you precompute? Compare the cost of answering a query with the cost of moving a whole team.
 
 ```bash
 uv run dojo test 06

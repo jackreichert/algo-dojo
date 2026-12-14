@@ -21,3 +21,9 @@ test("shapes", () => {
   assert.deepEqual(leafTotals(new Node(1, new Node(2, new Node(3)), null)), [6]);
   assert.deepEqual(leafTotals(new Node(-1, new Node(-2), new Node(5))), [-3, 4]);
 });
+
+test("different paths with equal totals", () => {
+  const root = new Node(4, new Node(-1), new Node(2, null, new Node(-3)));
+  assert.deepEqual(leafTotals(root), [3, 3]);
+  assert.deepEqual(leafTotals(root), [3, 3]);
+});

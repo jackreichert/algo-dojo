@@ -20,3 +20,7 @@ def test_order_case_and_duplicates():
     assert grouped_labels(["Ab", "bA", "ab"]) == [["Ab", "bA"], ["ab"]]
     assert grouped_labels(["aa", "aa"]) == [["aa", "aa"]]
     assert grouped_labels(["a"]) == [["a"]]
+
+
+def test_empty_labels_and_repeated_letters():
+    assert grouped_labels(["", "aba", "ab", "", "baa"]) == [["", ""], ["aba", "baa"], ["ab"]]

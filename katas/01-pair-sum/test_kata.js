@@ -44,3 +44,7 @@ test("test_does_not_reuse_an_index", () => {
   assert.equal(pairSum([4], 8), null);
   assert.equal(pairSum([4, 2], 8), null);
 });
+
+test("earliest left index for a shared right index", () => {
+  assert.deepEqual(pairSum([2, 2, 5], 7), [0, 2]);
+});

@@ -28,3 +28,11 @@ test("test_ties_and_extra_k", () => {
 test("test_negative_k", () => {
   assert.throws(() => frequentAlerts(["a"], -1), Error);
 });
+
+test("tie at cutoff with prefix names", () => {
+  assert.deepEqual(frequentAlerts(["app", "api", "ap", "app"], 2), ["app", "ap"]);
+});
+
+test("unicode tie break", () => {
+  assert.deepEqual(frequentAlerts(["😀", "Ａ"], 1), ["Ａ"]);
+});

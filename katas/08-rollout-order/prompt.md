@@ -31,6 +31,8 @@ Features with no dependencies still appear in the order.
 
 An empty feature list returns an empty list.
 
+Compare names case-sensitively by Unicode code point. If one name is a prefix of the other, the shorter name comes first.
+
 ## Examples
 
 ```python
@@ -49,7 +51,7 @@ rollout_order([], []) == []
 
 ## In the interview
 
-Ask what to do on a cycle, and what to do when several features are ready. This prompt says return `None` on a cycle, and break ties by name. A queue of ready nodes is Kahn's algorithm. A heap makes the tie-break stable.
+Features `b` and `z` are ready. Shipping `b` makes `a` ready. Trace what happens if you finish the original batch first. How would you report an actual cycle separately from features waiting on it?
 
 ```bash
 uv run dojo test 08

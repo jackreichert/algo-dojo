@@ -56,7 +56,7 @@ The cheapest cost is 5. The straight top walk costs 11.
 
 ## In the interview
 
-Ask whether a diagonal step is allowed. This prompt says no. The Manhattan distance is an estimate. The number you return is still the true cheapest cost.
+Suppose a new tile costs zero to enter. Give a small plan where Manhattan distance overestimates the remaining cost. What estimate would still guarantee a cheapest route?
 
 ```bash
 uv run dojo test 57

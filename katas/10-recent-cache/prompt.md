@@ -52,9 +52,7 @@ cache.get("c")        # 3
 
 ## In the interview
 
-Ask whether a read refreshes recency. This prompt says yes. Ask what happens when you put a key that already exists. This prompt says update in place and refresh.
-
-A map gives O(1) lookup. A map does not remember order. Pair it with a structure that can move a key to the front and drop the back in O(1). In an interview, that structure is a doubly linked list. In Python, `collections.OrderedDict` is the same idea if you can explain the list.
+A cache now limits total bytes instead of the number of entries. What happens when one update doubles the size of an existing entry? Revisit the worst-case cost of a write.
 
 ```bash
 uv run dojo test 10

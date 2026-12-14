@@ -25,3 +25,7 @@ def test_bounds():
         kth_largest([], 1)
     assert kth_largest([4], 1) == 4
     assert kth_largest([5, 1, 5], 3) == 1
+
+
+def test_last_rank_includes_duplicate_minima():
+    assert kth_largest([-2, 0, -2, 1], 4) == -2

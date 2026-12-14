@@ -49,7 +49,7 @@ None                         False
 
 ## In the interview
 
-Ask whether you may mark nodes, and whether values are unique. This prompt says do not modify the chain, and values can repeat. Two pointers are the constant-memory answer. A set of seen node identities is the clear answer, and it uses O(n) memory. Mention both.
+Once you know a cycle exists, how could you find its length without changing a link? Then explain how you would locate the first node in the cycle.
 
 ```bash
 uv run dojo test 11

@@ -19,6 +19,7 @@ def _count_digit(values: list[int], place: int) -> list[int]:
     for index in range(1, 10):
         counts[index] += counts[index - 1]
     ordered = [0] * len(values)
+    # Fill from the right so an earlier digit's order survives.
     for value in reversed(values):
         digit = (value // place) % 10
         counts[digit] -= 1

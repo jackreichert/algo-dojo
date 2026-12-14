@@ -40,7 +40,7 @@ orderings([]) == [[]]
 
 ## In the interview
 
-There are n! orderings. You write each one once. The order above is the contract, so say which unused value you try first.
+Allow repeated values and return each distinct ordering once. Trace `[1, 1, 2]`. How do you skip an equivalent choice at one depth while still using both copies in an ordering?
 
 ```bash
 uv run dojo test 52

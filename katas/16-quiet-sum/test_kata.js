@@ -29,3 +29,7 @@ test("skips", () => {
 test("rejects negatives", () => {
   assert.throws(() => quietSum([1, -1, 1]), Error);
 });
+
+test("skip a local maximum", () => {
+  assert.deepEqual(quietSum([6, 10, 6, 0, 5]), 17);
+});

@@ -20,3 +20,7 @@ def test_duplicates_collapse():
     assert three_sum([1, -1, 0, 0, 1, -1]) == [[-1, 0, 1]]
     assert three_sum([0, 0]) == []
     assert three_sum([-1, -1, 2]) == [[-1, -1, 2]]
+
+
+def test_overlapping_triplets_with_repeated_values():
+    assert three_sum([-2, -2, 0, 0, 0, 2, 2]) == [[-2, 0, 2], [0, 0, 0]]

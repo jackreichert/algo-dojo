@@ -12,6 +12,7 @@ def ordered_tree(root: Node | None) -> bool:
     def walk(node: Node | None, low: int | None, high: int | None) -> bool:
         if node is None:
             return True
+        # A value sitting on a bound is out of order.
         if low is not None and node.value <= low:
             return False
         if high is not None and node.value >= high:

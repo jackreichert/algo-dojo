@@ -18,7 +18,7 @@ Towns are numbered `0` through `towns - 1`. Each road is `[from, to, toll]`.
 
 `start == end` costs `0`. Return `None` when no route exists.
 
-Raise `ValueError` when `towns < 1`, a town id is out of range, a road is not three numbers, or a toll is negative.
+Raise `ValueError` when `towns < 1`, a town id is out of range, a road is not three integers, or a toll is negative.
 
 A heap from the standard library is fine. You do not have to build the heap class from kata 43.
 
@@ -37,7 +37,7 @@ The direct hop `1-3` costs `7` from the start. `0-2-3` costs `6`.
 
 ## In the interview
 
-Ask whether a toll can be negative. This prompt says no. A walk that counts hops is the right tool only when every toll is the same.
+A direct road to the destination costs 9. A route through another town costs 2 plus 1. When is it safe to stop searching? Explain how a zero-cost cycle affects your update rule.
 
 ```bash
 uv run dojo test 56

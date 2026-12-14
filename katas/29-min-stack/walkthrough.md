@@ -54,23 +54,30 @@ class MinStack:
         self._items: list[tuple[int, int]] = []
 
     def push(self, value: int) -> None:
-        current = value if not self._items else min(value, self._items[-1][1])
-        self._items.append((value, current))
+        if not self._items:
+            running_min = value
+        else:
+            _value, previous_min = self._items[-1]
+            running_min = min(value, previous_min)
+        self._items.append((value, running_min))
 
     def pop(self) -> int:
         if not self._items:
             raise ValueError("empty")
-        return self._items.pop()[0]
+        value, _running_min = self._items.pop()
+        return value
 
     def top(self) -> int:
         if not self._items:
             raise ValueError("empty")
-        return self._items[-1][0]
+        value, _running_min = self._items[-1]
+        return value
 
     def minimum(self) -> int:
         if not self._items:
             raise ValueError("empty")
-        return self._items[-1][1]
+        _value, running_min = self._items[-1]
+        return running_min
 ```
 
 This is the same code as `reference.py`.
@@ -87,4 +94,4 @@ This is the same code as `reference.py`.
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

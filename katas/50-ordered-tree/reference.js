@@ -11,6 +11,7 @@ export function orderedTree(root) {
     if (node === null) {
       return true;
     }
+    // A value sitting on a bound is out of order.
     if ((low !== null && node.value <= low) || (high !== null && node.value >= high)) {
       return false;
     }

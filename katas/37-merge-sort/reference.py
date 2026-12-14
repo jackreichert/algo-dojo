@@ -9,15 +9,16 @@ def merge_sort(values: list[int]) -> list[int]:
 
 def _merge(left: list[int], right: list[int]) -> list[int]:
     merged: list[int] = []
-    i = 0
-    j = 0
-    while i < len(left) and j < len(right):
-        if left[i] <= right[j]:
-            merged.append(left[i])
-            i += 1
+    left_index = 0
+    right_index = 0
+    while left_index < len(left) and right_index < len(right):
+        # Equal heads take the left run.
+        if left[left_index] <= right[right_index]:
+            merged.append(left[left_index])
+            left_index += 1
         else:
-            merged.append(right[j])
-            j += 1
-    merged.extend(left[i:])
-    merged.extend(right[j:])
+            merged.append(right[right_index])
+            right_index += 1
+    merged.extend(left[left_index:])
+    merged.extend(right[right_index:])
     return merged

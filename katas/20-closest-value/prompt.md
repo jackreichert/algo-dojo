@@ -60,7 +60,7 @@ A tie: target `12` on a tree whose values are 10 and 14. Both are 2 away. Return
 
 ## In the interview
 
-At each node, go left when the target is smaller and right when it is larger. Keep the closest value you have seen, including the tie rule.
+Give an example where the last node visited is farther from the target than an ancestor. Which ordering property lets you rule out the other subtree at each step?
 
 ```bash
 uv run dojo test 20

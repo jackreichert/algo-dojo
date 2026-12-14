@@ -31,7 +31,7 @@ uv run dojo test 01 --lang js
 
 The tests call the function in the prompt. A passing run marks that language solved on this machine. Python and JavaScript are tracked separately. The mark lives in `.dojo/`, which git ignores.
 
-Say the slow version, its cost, and a better version before you type. When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. The lesson has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments from [Mithril](https://github.com/jackreichert/mithril). Then:
+Say the slow version, its cost, and a better version before you type. Those moves are [The drill](lessons/the-drill.md). The names come from [Mithril](https://github.com/jackreichert/mithril). When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. The lesson has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments. Then:
 
 ```bash
 uv run dojo next
@@ -168,6 +168,14 @@ Katas 43–48 are the structures you build by hand: a minimum heap, a hash map, 
 Katas 49–57 are the next algorithms. Three trees: rows, a search-tree check, and root-to-leaf totals. Then every ordering of a list, the extra road in a web of towns, the smallest ferry that finishes on time, the longest shared subsequence, the cheapest toll, and a grid walk that estimates the remaining distance. Each of those lessons codes the best version and a lesser one an interview still asks to see. Start them with `uv run dojo show 49`.
 
 Say the slow version, then the cost, then the better version, before you write code. `uv run dojo drill --pair` is the 45-minute shape.
+
+## System design
+
+System design is a second catalog. It is not part of `dojo next` or `dojo test`.
+
+The map is [designs/README.md](designs/README.md). It follows the question list on [SystemsExpert](https://www.algoexpert.io/systems/questions). The prompts and the answers are original. Each prompt is one vague line. You ask the clarifying questions, then you design.
+
+Each folder has `question.md` and `answers.md`. The answers file locks the clarifying questions, then gives a basic design, an advanced one, and the principles that design uses. The lessons for those names are [designs/principles.md](designs/principles.md). They come from [Mithril](https://github.com/jackreichert/mithril): queues, locks, load spreading, and the failure patterns around them. v1 is those thirteen questions.
 
 ## Commands
 

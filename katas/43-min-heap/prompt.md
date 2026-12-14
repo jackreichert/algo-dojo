@@ -42,7 +42,7 @@ Push 5, then 1, then 4. Peek is 1. Pop returns 1, then 4, then 5.
 
 ## In the interview
 
-Say the array layout before you write the swaps. Kata 39 sorts with a heap. This kata is the heap itself. `heapq` is the library version of this class.
+A caller needs to lower the priority of an existing item. How would you locate it quickly and keep that lookup correct after swaps? Consider two items with equal priorities.
 
 ```bash
 uv run dojo test 43

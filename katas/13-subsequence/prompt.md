@@ -34,7 +34,7 @@ contains_subsequence([], [1]) is False
 
 ## In the interview
 
-Ask whether the match must be contiguous. This prompt says no. A subsequence keeps order and may skip. A substring may not.
+You receive a million short queries against the same long list. What could you index once? Explain how a query with repeated values would use that index without reusing a position.
 
 ```bash
 uv run dojo test 13

@@ -43,3 +43,11 @@ test("test_single_node_and_deeper_split", () => {
   assert.equal(commonLead(root, "c", "d"), "b");
   assert.equal(commonLead(root, "c", "e"), "a");
 });
+
+test("deep chain", () => {
+  let root = new Node("9999");
+  for (let value = 9998; value >= 0; value -= 1) {
+    root = new Node(String(value), null, root);
+  }
+  assert.equal(commonLead(root, "8000", "9999"), "8000");
+});

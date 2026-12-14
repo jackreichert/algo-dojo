@@ -30,3 +30,7 @@ test("test_skips_and_duplicates", () => {
   assert.equal(containsSubsequence([], []), true);
   assert.equal(containsSubsequence([8], [8, 8]), false);
 });
+
+test("cannot reuse a match", () => {
+  assert.deepEqual(containsSubsequence([1, 2, 1], [1, 1, 1]), false);
+});

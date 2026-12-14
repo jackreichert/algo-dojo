@@ -98,3 +98,7 @@ test("invalid", () => {
     assert.throws(() => guidedRoute(plan), Error);
   }
 });
+
+test("cheaper longer detour", () => {
+  assert.deepEqual(guidedRoute(["S99E", "...."]), 5);
+});

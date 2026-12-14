@@ -34,7 +34,7 @@ counting_sort([-1, 2, -1]) == [-1, -1, 2]
 
 ## In the interview
 
-Shift every value by the minimum so the counts start at index 0. Negatives are allowed. If the span is millions and n is small, say that a comparison sort is the better choice.
+Compare sorting 100,000 integers in the range 0 to 100 with sorting three integers spread across a billion possible values. Which quantity drives memory use? When would you switch algorithms?
 
 ```bash
 uv run dojo test 40

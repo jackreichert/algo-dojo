@@ -48,7 +48,7 @@ Capacity 3. Enqueue 1, 2, and 3. Each returns true. Enqueue 4 returns false. Deq
 
 ## In the interview
 
-A head index and a tail index can describe both an empty ring and a full ring. A stored count tells those two states apart. The slot for the next enqueue is `(head + size) modulo capacity`.
+A full queue wraps around, then the caller asks to double its capacity. In what order would you copy the elements? Give a case where copying the backing array as-is breaks the next dequeue.
 
 ```bash
 uv run dojo test 46

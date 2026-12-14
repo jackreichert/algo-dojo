@@ -28,3 +28,7 @@ test("test_duplicates_collapse", () => {
   assert.deepEqual(threeSum([0, 0]), []);
   assert.deepEqual(threeSum([-1, -1, 2]), [[-1, -1, 2]]);
 });
+
+test("overlapping triplets with repeated values", () => {
+  assert.deepEqual(threeSum([-2, -2, 0, 0, 0, 2, 2]), [[-2, 0, 2], [0, 0, 0]]);
+});

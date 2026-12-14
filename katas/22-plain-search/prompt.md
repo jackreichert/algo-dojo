@@ -35,7 +35,7 @@ plain_search([4], 4) == 0
 
 ## In the interview
 
-This is the search kata 05 starts from, before the rotation. Keep the window inclusive, and stop when it is empty. Check the midpoint before you discard a half.
+Change the input to allow duplicates and return the first matching index. Which part of the search can you discard after finding a match? Trace a match that appears at both ends.
 
 ```bash
 uv run dojo test 22

@@ -30,7 +30,7 @@ Partition around a pivot, then recurse on each side. The sides are shorter, so t
 
 ### Insight
 
-Lomuto partition walks the window once. Values smaller than the pivot swap into a growing left region. The pivot swaps into the boundary. Then both sides are sorted the same way.
+Lomuto partition walks the window once. Values smaller than the pivot swap into a growing left region. The pivot swaps into the boundary. Recurse on the smaller side and process the larger side in the current loop. Each recursive call gets at most half the remaining elements.
 
 ### Walk `[5, 1, 4, 2]` with the last value as pivot
 
@@ -41,7 +41,7 @@ The left side is `[1]`. The right side is `[4, 5]`, already in order after its o
 ### Cost
 
 - Time: O(n log n) average. O(n^2) when every partition is lopsided. A sorted or reverse-sorted list does that with this pivot.
-- Memory: O(log n) stack on average, O(n) in the worst case. The sort itself is in place on a copy.
+- Memory: O(log n) stack even in the worst case, plus O(n) for the returned copy. The sort itself is in place on a copy.
 
 ## 3. The code
 
@@ -57,11 +57,15 @@ def quick_sort(values: list[int]) -> list[int]:
 
 
 def _quick(ordered: list[int], lo: int, hi: int) -> None:
-    if lo >= hi:
-        return
-    pivot = _partition(ordered, lo, hi)
-    _quick(ordered, lo, pivot - 1)
-    _quick(ordered, pivot + 1, hi)
+    # Each recursive call handles at most half of the remaining values.
+    while lo < hi:
+        pivot = _partition(ordered, lo, hi)
+        if pivot - lo < hi - pivot:
+            _quick(ordered, lo, pivot - 1)
+            lo = pivot + 1
+        else:
+            _quick(ordered, pivot + 1, hi)
+            hi = pivot - 1
 
 
 def _partition(ordered: list[int], lo: int, hi: int) -> int:
@@ -80,7 +84,7 @@ This is the same code as `reference.py`.
 ## Follow-ups
 
 - Swap a random index into the pivot slot before you partition.
-- Three-way partition keeps one region for values equal to the pivot. Duplicates then cost linear time.
+- Three-way partition keeps one region for values equal to the pivot. An all-equal input then takes linear time.
 - Introsort switches to heap sort when the recursion gets too deep. That caps the worst case at O(n log n).
 
 ## Close the interview
@@ -91,4 +95,4 @@ This is the same code as `reference.py`.
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

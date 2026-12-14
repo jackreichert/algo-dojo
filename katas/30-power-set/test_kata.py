@@ -26,3 +26,7 @@ def test_three_and_distinct_lists():
         [],
     ]
     assert len({id(group) for group in groups}) == len(groups)
+
+
+def test_retain_unsorted_input_order():
+    assert power_set([4, -1]) == [[4, -1], [4], [-1], []]

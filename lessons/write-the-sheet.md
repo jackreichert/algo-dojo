@@ -1,6 +1,6 @@
 # Write the sheet
 
-Open this with any walkthrough. It is one idea from [Mithril](https://github.com/jackreichert/mithril): the code on the sheet should read as the sentence you say out loud.
+Open this with any walkthrough. It is one idea from [Mithril](https://github.com/jackreichert/mithril): the code on the sheet should read as the sentence you say out loud. The moves before you code are [The drill](the-drill.md).
 
 The shape of this page follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md). The tutor explains one idea and cites the library. A review of your sheet is a different Mithril skill.
 
@@ -22,7 +22,7 @@ An interviewer reads the sheet once, while you talk. A name like `a` or `temp` m
 
 ## One example
 
-Kata 34 asks for a stable bubble sort. This version can pass a check that only looks at the final order, and it still hides the idea:
+Kata 34's walkthrough keeps the sort stable. The prompt's integer checks cannot see two equal values trade places. This version can pass those checks, and it still hides the idea:
 
 ```python
 def f(a):

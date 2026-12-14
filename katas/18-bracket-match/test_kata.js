@@ -29,3 +29,7 @@ test("nesting and order", () => {
   assert.equal(bracketsMatch("())"), false);
   assert.equal(bracketsMatch("(]"), false);
 });
+
+test("whitespace inside balanced brackets", () => {
+  assert.deepEqual(bracketsMatch("[ ]"), false);
+});

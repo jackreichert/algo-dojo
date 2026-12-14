@@ -22,3 +22,8 @@ test("shapes", () => {
   const root = new Node(1, new Node(2), new Node(3, null, new Node(4)));
   assert.deepEqual(rowBands(root), [[1], [2, 3], [4]]);
 });
+
+test("sparse cousins stay in parent order", () => {
+  const root = new Node(0, new Node(1, null, new Node(4)), new Node(2, new Node(3)));
+  assert.deepEqual(rowBands(root), [[0], [1, 2], [4, 3]]);
+});

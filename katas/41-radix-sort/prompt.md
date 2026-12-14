@@ -35,7 +35,7 @@ radix_sort([0, 10, 2]) == [0, 2, 10]
 
 ## In the interview
 
-The pass must be stable, or an earlier digit decision is lost. Least-significant digit first is the version that uses a stable pass. Most-significant digit first is a different recursion.
+Trace `[12, 11, 21]` through the ones and tens passes. Show how an unstable tens pass can undo earlier work. What changes if you process two digits per pass?
 
 ```bash
 uv run dojo test 41

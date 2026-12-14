@@ -12,7 +12,8 @@ The deepest node that has both names in its subtree. A node counts as being in i
 
 ### Gotchas
 
-- Returning as soon as one name is found, without letting the other subtree answer. The early `return node` is correct only because the other name, if it is below this node, was already found in `left` or `right`. Check the children first.
+- Finding one target is insufficient. Its descendant might be the other target, or the other name might be missing.
+
 - Forgetting the missing-name case. The classic walk assumes both nodes exist.
 - Comparing names that are not unique. This prompt guarantees unique names.
 - Treating the root as a special case. The same rule covers it.
@@ -27,28 +28,18 @@ Find the path from the root to `a` and the path to `b`. Walk those paths while t
 
 ### Insight
 
-From a node, look at the left subtree and the right subtree.
+Count the distinct target names encountered so far. An entry frame saves the current count before visiting the node. An exit frame compares that saved count with the count after both children finish. Only matches in this subtree contribute to the difference.
 
-- Both sides report a find: this node is the split, so it is the lowest common lead.
-- This node is `a` or `b`: return it upward. An ancestor will either be the split, or this node already covers the other name in its subtree.
-- Only one side reports a find: pass that find upward.
-- Neither side reports a find: pass nothing.
-
-That rule returns a node even when the other name does not exist. The walk found `d` and never found `z`, but it still returns `d`. Record whether each name was seen. If either flag is false, discard the node and return `None`.
-
-When `a` and `b` are the same name, set both flags on that one visit.
+The first subtree to finish with every target is the lowest common lead. A set makes identical names one target. If no subtree qualifies, return `None`. An explicit stack also handles a chain deeper than the language recursion limit.
 
 ### Walk `d` and `e` on the sample tree
 
-- `d` returns itself.
-- `e` returns itself.
-- `b` sees a find on both sides, so `b` is the answer.
-- Higher nodes see a find on only one side and pass `b` up.
+Enter `b` with zero matches. Visiting `d` adds one. Enter `e` with one match and leave with two. Its own contribution is only one, so `e` cannot be the answer. Exiting `b` gives two minus zero, so return `b` before exiting its parent.
 
 ### Cost
 
 - Time: O(n). Every node is visited once.
-- Memory: O(h) for the call stack. A skewed tree makes that O(n).
+- Memory: O(h) for the explicit stack. A skewed tree makes that O(n).
 
 ## 3. The code
 
@@ -58,36 +49,35 @@ Write this version on the sheet.
 
 ```python
 def common_lead(root: Node | None, a: str, b: str) -> str | None:
-    found_a = False
-    found_b = False
-
-    def walk(node: Node | None) -> Node | None:
-        nonlocal found_a, found_b
-        if node is None:
-            return None
-        left = walk(node.left)
-        right = walk(node.right)
-        if node.value == a:
-            found_a = True
-        if node.value == b:
-            found_b = True
-        if node.value == a or node.value == b:
-            return node
-        if left is not None and right is not None:
-            return node
-        return left if left is not None else right
-
-    answer = walk(root)
-    if answer is None or not found_a or not found_b:
+    if root is None:
         return None
-    return answer.value
+
+    targets = {a, b}
+    matches = 0
+    # On exit, the change in matches counts targets in this subtree.
+    stack: list[tuple[Node, int | None]] = [(root, None)]
+    while stack:
+        node, before = stack.pop()
+        if before is not None:
+            if matches - before == len(targets):
+                return node.value
+            continue
+
+        stack.append((node, matches))
+        if node.value in targets:
+            matches += 1
+        if node.right is not None:
+            stack.append((node.right, None))
+        if node.left is not None:
+            stack.append((node.left, None))
+    return None
 ```
 
 This is the same code as `reference.py`.
 
 ## Follow-ups
 
-- Both nodes are guaranteed to exist. You can drop the flags.
+- If both names are guaranteed to exist, how would a recursive solution combine the two child results?
 - Parent pointers exist. Walk one node to the root, store the ancestors, then walk the other node until you hit that set.
 - The tree is a binary search tree. You can descend once: if both names are smaller, go left; if both are larger, go right; otherwise this node is the split. That costs O(h).
 
@@ -97,4 +87,4 @@ This is the same code as `reference.py`.
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

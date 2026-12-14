@@ -63,7 +63,7 @@ export function cheapestRoute(towns, roads, start, end) {
     graph.push([]);
   }
   for (const road of roads) {
-    if (road.length !== 3) {
+    if (!Array.isArray(road) || road.length !== 3 || !Array.from(road).every(Number.isInteger)) {
       throw new Error("a road needs two towns and a cost");
     }
     const from = road[0];
@@ -92,6 +92,7 @@ export function cheapestRoute(towns, roads, start, end) {
     }
     for (const edge of graph[town]) {
       const nxtCost = cost + edge[1];
+      // A zero toll must be strictly cheaper before the town is opened again.
       if (best[edge[0]] === null || nxtCost < best[edge[0]]) {
         best[edge[0]] = nxtCost;
         heapPush(heap, [nxtCost, edge[0]]);

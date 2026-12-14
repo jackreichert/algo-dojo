@@ -28,3 +28,14 @@ def test_empty_word():
     assert tree.contains("") is True
     assert tree.starts_with("") is True
     assert tree.contains("a") is False
+
+
+def test_insert_prefix_after_longer_word():
+    tree = PrefixTree()
+    tree.insert("cart")
+    tree.insert("car")
+    tree.insert("car")
+    assert tree.contains("cart") == True
+    assert tree.contains("car") == True
+    assert tree.starts_with("ca") == True
+    assert tree.contains("ca") == False

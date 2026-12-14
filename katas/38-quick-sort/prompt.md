@@ -1,6 +1,6 @@
 # Quick sort
 
-Pick a pivot, partition the other values into those smaller than the pivot and those larger, then sort the two sides.
+Pick a pivot, partition the other values into those smaller than the pivot and those greater than or equal to it, then sort the two sides.
 
 ## Contract
 
@@ -34,7 +34,7 @@ quick_sort([3, 3, 1]) == [1, 3, 3]
 
 ## In the interview
 
-Name the worst case. Last-value pivot on a sorted list is O(n^2) and the recursion is O(n) deep. A random pivot or a median of three is the usual repair. This sort is not stable.
+Compare already sorted input with an array of equal values. Which case can a random pivot fix? Explain how to limit call-stack depth even when the partitions remain uneven.
 
 ```bash
 uv run dojo test 38

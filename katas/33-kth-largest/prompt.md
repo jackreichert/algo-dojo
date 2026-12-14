@@ -36,7 +36,7 @@ kth_largest([3, 3], 2) == 3
 
 ## In the interview
 
-Sorting is correct and costs O(n log n). A heap of size k is enough when you only need one rank. Say which value the heap throws away.
+The input becomes a stream too large to store. How much memory do you need if the rank is fixed in advance? What breaks if the caller can change the rank after the stream ends?
 
 ```bash
 uv run dojo test 33

@@ -57,3 +57,12 @@ def test_invalid():
         cheapest_route(2, [[0, 2, 1]], 0, 1)
     with pytest.raises(ValueError):
         cheapest_route(2, [[0, 1]], 0, 1)
+
+
+def test_zero_cost_cycle_and_parallel_roads():
+    assert cheapest_route(3, [[0, 1, 9], [0, 1, 0], [1, 0, 0], [1, 2, 2]], 0, 2) == 2
+
+
+def test_reject_numeric_strings_in_roads():
+    with pytest.raises(ValueError):
+        cheapest_route(1, [[0, 0, "1"]], 0, 0)

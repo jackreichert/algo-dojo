@@ -20,3 +20,8 @@ def test_shapes():
     assert row_bands(Node(1, Node(2, Node(3)), None)) == [[1], [2], [3]]
     root = Node(1, Node(2), Node(3, None, Node(4)))
     assert row_bands(root) == [[1], [2, 3], [4]]
+
+
+def test_sparse_cousins_stay_in_parent_order():
+    root = Node(0, Node(1, None, Node(4)), Node(2, Node(3)))
+    assert row_bands(root) == [[0], [1, 2], [4, 3]]

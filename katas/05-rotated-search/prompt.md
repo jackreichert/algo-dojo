@@ -37,7 +37,7 @@ rotated_search([], 1) == -1
 
 ## In the interview
 
-Ask whether duplicates are allowed. This prompt says no. Duplicates are the follow-up, and they break a clean log-n search. One half of the list is always sorted. Decide which half, then decide whether the target sits in it.
+Allow repeated values. Compare an array of all 1s with one that hides a single 0 among the 1s. Can you still guarantee logarithmic time when searching for 0? Defend your answer.
 
 ```bash
 uv run dojo test 05

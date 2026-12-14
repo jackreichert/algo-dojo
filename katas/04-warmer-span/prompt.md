@@ -33,7 +33,7 @@ warmer_span([]) == []
 
 ## In the interview
 
-Ask whether "warmer" means strictly greater. This prompt says yes. A nested scan is a fair first answer. Then replace it with a stack of indexes whose temperatures are still waiting.
+A week gets colder every day, followed by one record high. How much work does that last day cause? Account for the work across the whole input to justify your time bound.
 
 ```bash
 uv run dojo test 04

@@ -29,7 +29,11 @@ test("test_edges", () => {
 });
 
 test("test_repeat_behind_the_window_does_not_shrink_it", () => {
-  // The first "a" is already outside the window when the third "a" arrives.
+  // In "tmmzuxt", the repeated m pushes the first t outside the window.
   assert.equal(longestUniqueSpan("abca"), 3);
   assert.equal(longestUniqueSpan("tmmzuxt"), 5);
+});
+
+test("repeated supplementary character", () => {
+  assert.deepEqual(longestUniqueSpan("😀a😀b"), 3);
 });

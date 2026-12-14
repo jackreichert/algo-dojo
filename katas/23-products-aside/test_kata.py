@@ -18,3 +18,7 @@ def test_negatives_and_input_unchanged():
     values = [2, 3, 4]
     assert products_aside(values) == [12, 8, 6]
     assert values == [2, 3, 4]
+
+
+def test_zero_with_negative_factors():
+    assert products_aside([-2, 0, 3]) == [0, -6, 0]

@@ -34,3 +34,7 @@ test("test_rejects_a_reversed_block", () => {
   assert.throws(() => mergeBlocks([[2, 1]]), Error);
   assert.throws(() => mergeBlocks([[0, 2], [5, 4]]), Error);
 });
+
+test("point and touching chain", () => {
+  assert.deepEqual(mergeBlocks([[4, 4], [2, 4], [1, 2], [4, 6]]), [[1, 6]]);
+});

@@ -2,7 +2,7 @@
 
 ## 1
 
-Grow a window from the left. When can it no longer grow?
+Extend the right edge one character at a time. When the new character is already in the window, how far must the left edge move?
 
 ## 2
 

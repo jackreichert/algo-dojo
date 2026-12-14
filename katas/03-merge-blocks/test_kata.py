@@ -30,3 +30,7 @@ def test_rejects_a_reversed_block():
         merge_blocks([(2, 1)])
     with pytest.raises(ValueError):
         merge_blocks([(0, 2), (5, 4)])
+
+
+def test_point_and_touching_chain():
+    assert merge_blocks([(4, 4), (2, 4), (1, 2), (4, 6)]) == [(1, 6)]

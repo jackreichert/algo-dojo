@@ -46,3 +46,15 @@ test("test_independent_chain", () => {
     ["a", "b", "c", "d"],
   );
 });
+
+test("cycle with a blocked successor", () => {
+  assert.deepEqual(rolloutOrder(["a", "b", "c", "d"], [["a", "b"], ["b", "a"], ["b", "c"]]), null);
+});
+
+test("newly ready name outranks waiting name", () => {
+  assert.deepEqual(rolloutOrder(["z", "b", "a"], [["b", "a"]]), ["b", "a", "z"]);
+});
+
+test("unicode name order", () => {
+  assert.deepEqual(rolloutOrder(["😀", "Ａ"], []), ["Ａ", "😀"]);
+});

@@ -60,6 +60,7 @@ def ordered_tree(root: Node | None) -> bool:
     def walk(node: Node | None, low: int | None, high: int | None) -> bool:
         if node is None:
             return True
+        # A value sitting on a bound is out of order.
         if low is not None and node.value <= low:
             return False
         if high is not None and node.value >= high:
@@ -102,4 +103,4 @@ def ordered_tree_slow(root):
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

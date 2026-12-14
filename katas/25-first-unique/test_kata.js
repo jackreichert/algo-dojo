@@ -25,3 +25,7 @@ test("test_later_unique_and_space", () => {
   assert.equal(firstUnique("  a "), "a");
   assert.equal(firstUnique("zzy"), "y");
 });
+
+test("unique supplementary character", () => {
+  assert.deepEqual(firstUnique("a😀a"), "😀");
+});

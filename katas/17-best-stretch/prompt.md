@@ -36,7 +36,7 @@ best_stretch([5, -1, 2]) == 6
 
 ## In the interview
 
-Checking every stretch is O(n²). The useful fact is local: a stretch that is already negative should be thrown away before you add the next value.
+Return the start and end of the best stretch as well as its sum. Prefer the shortest stretch on ties. How does a running sum of zero affect your choice on `[0, 3, -3, 3]`?
 
 ```bash
 uv run dojo test 17

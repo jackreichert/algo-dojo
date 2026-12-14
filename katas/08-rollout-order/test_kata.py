@@ -28,3 +28,15 @@ def test_rejects_bad_graphs():
 
 def test_independent_chain():
     assert rollout_order(["d", "c", "b", "a"], [("a", "c"), ("b", "d")]) == ["a", "b", "c", "d"]
+
+
+def test_cycle_with_a_blocked_successor():
+    assert rollout_order(["a", "b", "c", "d"], [("a", "b"), ("b", "a"), ("b", "c")]) is None
+
+
+def test_newly_ready_name_outranks_waiting_name():
+    assert rollout_order(["z", "b", "a"], [("b", "a")]) == ["b", "a", "z"]
+
+
+def test_unicode_name_order():
+    assert rollout_order(["😀", "Ａ"], []) == ["Ａ", "😀"]

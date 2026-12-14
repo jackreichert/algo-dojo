@@ -14,7 +14,7 @@ export function threeSum(values) {}
 
 The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `None`, and it throws `Error` where this prompt says `ValueError`.
 
-Return the unique triplets. Sort each triplet from small to large. Order the triplets the way a sorted scan finds them: sort a copy of `values`, then for each new first value scan the rest from both ends.
+Return the unique triplets. Sort each triplet from small to large. Order the triplets lexicographically by numeric value. Compare first elements, then second elements, then third elements.
 
 Do not change `values`. The same three numbers count once, even when the input repeats them.
 
@@ -36,7 +36,7 @@ three_sum([-2, 0, 0, 2, 2]) == [[-2, 0, 2]]
 
 ## In the interview
 
-Say why a triple loop is the baseline, and what sorting buys you. Duplicates must collapse to one triplet.
+Fix the first value of a triplet. When the sum is too small, which remaining pairs can you rule out at once? Show why skipping a duplicate must still allow `[-2, 1, 1]`.
 
 ```bash
 uv run dojo test 26

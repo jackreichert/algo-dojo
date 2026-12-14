@@ -10,11 +10,11 @@ export function closestValue(root, target) {
   let best = null;
   let node = root;
   while (node !== null) {
-    if (
-      best === null ||
-      Math.abs(node.value - target) < Math.abs(best - target) ||
-      (Math.abs(node.value - target) === Math.abs(best - target) && node.value < best)
-    ) {
+    const distance = Math.abs(node.value - target);
+    const bestDistance = best === null ? null : Math.abs(best - target);
+    const closer = best === null || distance < bestDistance;
+    const tieToSmaller = best !== null && distance === bestDistance && node.value < best;
+    if (closer || tieToSmaller) {
       best = node.value;
     }
     if (target < node.value) {

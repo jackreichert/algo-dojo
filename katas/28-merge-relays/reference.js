@@ -9,6 +9,7 @@ export function mergeRelays(left, right) {
   const dummy = new Relay(0);
   let tail = dummy;
   while (left !== null && right !== null) {
+    // Equal heads take the node from the left chain.
     if (left.value <= right.value) {
       tail.next = left;
       left = left.next;

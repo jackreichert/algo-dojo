@@ -53,7 +53,37 @@ export class SearchTree {
   }
 
   delete(value) {
-    this._root = this._remove(this._root, value);
+    let parent = null;
+    let node = this._root;
+    while (node !== null && node.value !== value) {
+      parent = node;
+      node = value < node.value ? node.left : node.right;
+    }
+    if (node === null) {
+      return;
+    }
+
+    // Copy the successor, then unlink it at its original position.
+    if (node.left !== null && node.right !== null) {
+      const target = node;
+      parent = node;
+      node = node.right;
+      while (node.left !== null) {
+        parent = node;
+        node = node.left;
+      }
+      target.value = node.value;
+    }
+
+    const child = node.left ?? node.right;
+    if (parent === null) {
+      this._root = child;
+    } else if (parent.left === node) {
+      parent.left = child;
+    } else {
+      parent.right = child;
+    }
+    this._size -= 1;
   }
 
   size() {
@@ -62,40 +92,17 @@ export class SearchTree {
 
   inorder() {
     const values = [];
-    const walk = (node) => {
-      if (node === null) {
-        return;
+    const stack = [];
+    let node = this._root;
+    while (stack.length > 0 || node !== null) {
+      while (node !== null) {
+        stack.push(node);
+        node = node.left;
       }
-      walk(node.left);
+      node = stack.pop();
       values.push(node.value);
-      walk(node.right);
-    };
-    walk(this._root);
+      node = node.right;
+    }
     return values;
-  }
-
-  _remove(node, value) {
-    if (node === null) {
-      return null;
-    }
-    if (value < node.value) {
-      node.left = this._remove(node.left, value);
-      return node;
-    }
-    if (value > node.value) {
-      node.right = this._remove(node.right, value);
-      return node;
-    }
-    if (node.left !== null && node.right !== null) {
-      let successor = node.right;
-      while (successor.left !== null) {
-        successor = successor.left;
-      }
-      node.value = successor.value;
-      node.right = this._remove(node.right, successor.value);
-      return node;
-    }
-    this._size -= 1;
-    return node.left === null ? node.right : node.left;
   }
 }

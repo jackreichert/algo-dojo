@@ -65,3 +65,11 @@ test("invalid", () => {
   assert.throws(() => cheapestRoute(2, [[0, 2, 1]], 0, 1), Error);
   assert.throws(() => cheapestRoute(2, [[0, 1]], 0, 1), Error);
 });
+
+test("zero cost cycle and parallel roads", () => {
+  assert.deepEqual(cheapestRoute(3, [[0, 1, 9], [0, 1, 0], [1, 0, 0], [1, 2, 2]], 0, 2), 2);
+});
+
+test("reject numeric strings in roads", () => {
+  assert.throws(() => cheapestRoute(1, [[0, 0, "1"]], 0, 0), Error);
+});

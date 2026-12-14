@@ -18,3 +18,7 @@ def test_skips_and_duplicates():
     assert contains_subsequence([1, 2, 3, 4], [4, 3]) is False
     assert contains_subsequence([], []) is True
     assert contains_subsequence([8], [8, 8]) is False
+
+
+def test_cannot_reuse_a_match():
+    assert contains_subsequence([1, 2, 1], [1, 1, 1]) is False

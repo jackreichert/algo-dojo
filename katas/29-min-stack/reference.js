@@ -4,30 +4,29 @@ export class MinStack {
   }
 
   push(value) {
-    const current = this._items.length === 0
-      ? value
-      : Math.min(value, this._items[this._items.length - 1][1]);
-    this._items.push([value, current]);
+    const previous = this._items[this._items.length - 1];
+    const runningMin = previous === undefined ? value : Math.min(value, previous.runningMin);
+    this._items.push({ value, runningMin });
   }
 
   pop() {
     if (this._items.length === 0) {
       throw new Error("empty");
     }
-    return this._items.pop()[0];
+    return this._items.pop().value;
   }
 
   top() {
     if (this._items.length === 0) {
       throw new Error("empty");
     }
-    return this._items[this._items.length - 1][0];
+    return this._items[this._items.length - 1].value;
   }
 
   minimum() {
     if (this._items.length === 0) {
       throw new Error("empty");
     }
-    return this._items[this._items.length - 1][1];
+    return this._items[this._items.length - 1].runningMin;
   }
 }

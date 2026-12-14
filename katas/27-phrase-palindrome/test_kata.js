@@ -26,3 +26,7 @@ test("test_edges", () => {
   assert.equal(phrasePalindrome(".,"), true);
   assert.equal(phrasePalindrome("A b1b a"), true);
 });
+
+test("digits matter across punctuation", () => {
+  assert.deepEqual(phrasePalindrome("1-a-2"), false);
+});

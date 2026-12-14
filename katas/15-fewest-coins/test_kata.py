@@ -31,3 +31,17 @@ def test_rejects_bad_input():
         fewest_coins(-1, [1])
     with pytest.raises(ValueError):
         fewest_coins(3, [1, 0])
+
+
+def test_reuse_beats_greedy_with_duplicate_coins():
+    assert fewest_coins(8, [5, 4, 4, 1]) == 2
+
+
+def test_same_coins_different_greedy_outcomes():
+    assert fewest_coins(10, [1, 5, 6]) == 2
+    assert fewest_coins(11, [1, 5, 6]) == 2
+
+
+def test_validate_coins_even_for_zero_amount():
+    with pytest.raises(ValueError):
+        fewest_coins(0, [0])

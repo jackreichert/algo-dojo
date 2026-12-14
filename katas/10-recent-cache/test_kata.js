@@ -56,3 +56,13 @@ test("test_get_on_the_oldest_key_saves_it", () => {
   assert.equal(cache.get("b"), null);
   assert.equal(cache.get("c"), 3);
 });
+
+test("zero value refreshes recency", () => {
+  const cache = new RecentCache(2);
+  cache.put("a", 0);
+  cache.put("b", 1);
+  assert.deepEqual(cache.get("a"), 0);
+  cache.put("c", 2);
+  assert.deepEqual(cache.get("b"), null);
+  assert.deepEqual(cache.get("a"), 0);
+});

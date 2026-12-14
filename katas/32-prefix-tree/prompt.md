@@ -36,7 +36,7 @@ Insert `apple`. `contains("apple")` is true. `contains("app")` is false. `starts
 
 ## In the interview
 
-A set of words answers `contains`. It does not answer `starts_with` without a scan. Say that before you share letters across words.
+Add deletion to the prefix tree. After inserting `car`, `cart` and `cat`, which nodes can you remove when deleting `car`? What changes if you delete `cart` next?
 
 ```bash
 uv run dojo test 32

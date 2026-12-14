@@ -6,7 +6,7 @@ A letter may be skipped in either label. A match uses that letter in both and mo
 
 ## 2
 
-Fill a table. One axis is a prefix of the left label. The other is a prefix of the right label.
+Fill a table. Let cell (i, j) hold the longest shared length for the first i and j characters. What belongs in the row and column for empty prefixes?
 
 ## 3
 

@@ -13,7 +13,7 @@ The fewest coins that sum to an amount, with unlimited use of each denomination.
 ### Gotchas
 
 - Taking the largest coin first and stopping. Name a counterexample before you code.
-- Looping the amount outside and the coins inside, downward. You then allow each coin once.
+- With coins in the outer loop, scanning amounts downward lets each entry contribute only once.
 - Using 0 as the sentinel for impossible. Zero already means "no coins needed."
 - Forgetting `amount == 0`.
 
@@ -39,15 +39,17 @@ Walk values upward so a coin can be used more than once. If you walked downward,
 
 If the final cell is still impossible, return `None`.
 
-### Walk amount 11 with coins 1, 5, 6
+### Compare 10 and 11 with coins 1, 5 and 6
 
-After the 1s, every amount costs that many pennies. The 5s and 6s then improve the later cells. `best[11]` becomes 2, from `best[5] + 1` or `best[6] + 1`.
+For 10, greedy takes 6 and then four 1s. The table already found 5 + 5 before it considered 6, so it keeps the better count of two.
 
-Greedy takes 6 and then five 1s. That is six coins. The table finds two.
+For 11, greedy takes 6 and then 5. This time it matches the optimum. One successful example cannot establish that a rule always works.
+
+Repeated denominations repeat an update that already allowed unlimited copies. They cannot improve the result, so we can process the input directly without sorting or building a set.
 
 ### Cost
 
-- Time: O(amount * denominations).
+- Time: O((amount + 1) × (len(coins) + 1)), including validation and initialization.
 - Memory: O(amount).
 
 ## 3. The code
@@ -60,13 +62,13 @@ Write this version on the sheet.
 def fewest_coins(amount: int, coins: list[int]) -> int | None:
     if amount < 0 or any(coin < 1 for coin in coins):
         raise ValueError("amount and coins must be non-negative, coins at least 1")
-    denominations = sorted(set(coins))
     impossible = amount + 1
     best = [0] + [impossible] * amount
-    for coin in denominations:
+    for coin in coins:
+        # Walking upward lets the same coin be used again.
         for value in range(coin, amount + 1):
             best[value] = min(best[value], best[value - coin] + 1)
-    if best[amount] > amount:
+    if best[amount] == impossible:
         return None
     return best[amount]
 ```
@@ -85,4 +87,4 @@ This is the same code as `reference.py`.
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

@@ -32,7 +32,7 @@ phrase_palindrome("0P") is False
 
 ## In the interview
 
-Ask whether spaces and punctuation count. This prompt says they do not. Ask whether digits count. This prompt says they do.
+The text arrives from a stream you cannot rewind. Which assumption of your current algorithm breaks? Compare buffering the text with accepting a probabilistic answer.
 
 ```bash
 uv run dojo test 27

@@ -10,4 +10,4 @@ Union-find answers that question. Keep a parent for each town. Kata 47 is the fu
 
 ## 3
 
-Add the roads in the given order. Return the road that refuses to join, with the endpoints in that same order.
+Add the roads in the given order. Save the first road whose endpoints are already connected. Keep checking the remaining roads for invalid endpoints or a second cycle before returning a copy.

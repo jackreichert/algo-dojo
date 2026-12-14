@@ -36,7 +36,7 @@ In `"abacab"`, `a` and `b` repeat. `c` appears once, and it is the first such ch
 
 ## In the interview
 
-A count map is the whole model. The second pass has to walk the original string, not the map. Map order is not the same question as earliest index unless you built the map in a way that preserves first-seen uniques. Walking the string again is the clear version.
+Characters arrive one at a time and the caller wants the first unique character after every arrival. What state would you keep? Trace `aabcbc` and account for the cost of removing stale candidates.
 
 ```bash
 uv run dojo test 25

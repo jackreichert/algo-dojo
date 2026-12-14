@@ -1,6 +1,6 @@
 # Common thread
 
-Two labels share a thread when the letters of one appear inside the other in the same order. The letters may have other letters between them. Return the length of the longest shared thread.
+Find the longest sequence of characters that appears in both labels in the same order. You may skip characters in either label. Return the length in Unicode code points.
 
 ## Contract
 
@@ -17,6 +17,8 @@ The JavaScript sheet is `solution.js`. It uses `null` where this prompt says `No
 An empty label shares nothing. Matching is case sensitive.
 
 ## Examples
+
+`common_thread("axb", "ayb")` is `2`. Skip `x` and `y` to get `ab`.
 
 `common_thread("ace", "abcde")` is `3`. The thread is `a`, `c`, `e`.
 
@@ -37,7 +39,7 @@ An empty label shares nothing. Matching is case sensitive.
 
 ## In the interview
 
-Ask whether the shared letters have to sit together. This prompt allows letters between them. Sitting together would be a different table.
+You only need the length and one label is much shorter than the other. How little memory can you use? Which information would you lose if you later had to return a shared sequence?
 
 ```bash
 uv run dojo test 55

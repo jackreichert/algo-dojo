@@ -35,12 +35,12 @@ Either argument may be `None`.
 
 ## Constraints
 
-- Each chain is sorted ascending.
+- Both chains are finite, sorted in ascending order and share no nodes.
 - Aim for one pass and O(1) extra memory. A dummy head is fine. It must not appear in the result.
 
 ## In the interview
 
-Say that the dummy head is not a data node. The values in the answer are the input nodes.
+Suppose the two chains share a tail. Draw the smallest example where rewiring creates a cycle. How would you detect shared nodes if the caller could no longer guarantee disjoint inputs?
 
 ```bash
 uv run dojo test 28

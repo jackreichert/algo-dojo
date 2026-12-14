@@ -28,3 +28,7 @@ test("bounds", () => {
 });
 
 void readFileSync;
+
+test("last rank includes duplicate minima", () => {
+  assert.deepEqual(kthLargest([-2, 0, -2, 1], 4), -2);
+});

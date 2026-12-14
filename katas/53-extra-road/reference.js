@@ -36,7 +36,7 @@ export function extraRoad(towns, roads) {
   }
   let extra = null;
   for (const road of roads) {
-    if (road.length !== 2) {
+    if (!Array.isArray(road) || road.length !== 2 || !Array.from(road).every(Number.isInteger)) {
       throw new Error("a road needs two towns");
     }
     const left = road[0];

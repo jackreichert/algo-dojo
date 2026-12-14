@@ -18,7 +18,7 @@ There are `towns` roads. A tree on that many towns would have one fewer. Exactly
 
 Return the two town ids in the same order as that road. Return a new list.
 
-Raise `ValueError` when `towns < 1`, a road is not a pair of towns in range, the road count is not `towns`, more than one road closes a loop, or the towns do not form one web.
+Raise `ValueError` when `towns < 1`, a road is not a pair of integer town ids in range, the road count is not `towns`, more than one road closes a loop, or the towns do not form one web.
 
 Do not change `roads`.
 
@@ -37,7 +37,7 @@ Two towns and `[[0, 1], [0, 1]]` returns `[0, 1]`.
 
 ## In the interview
 
-Ask whether a road runs both ways. This prompt says yes. Add the roads in order. The one whose towns are already connected is the extra road.
+Now return every road in the loop. Which information about the original roads is missing from a connectivity check? How would you recover the path between the endpoints?
 
 ```bash
 uv run dojo test 53

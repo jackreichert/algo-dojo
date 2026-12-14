@@ -34,3 +34,15 @@ def test_invalid():
         extra_road(2, [[0, 2], [0, 1]])
     with pytest.raises(ValueError):
         extra_road(2, [[0], [0, 1]])
+
+
+def test_reject_numeric_strings_in_roads():
+    with pytest.raises(ValueError):
+        extra_road(1, [[0, "0"]])
+
+
+def test_validate_roads_after_the_first_cycle():
+    with pytest.raises(ValueError):
+        extra_road(3, [[0, 1], [1, 0], [2, 3]])
+    with pytest.raises(ValueError):
+        extra_road(4, [[0, 1], [1, 0], [2, 3], [3, 2]])

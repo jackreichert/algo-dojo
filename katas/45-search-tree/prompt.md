@@ -42,7 +42,7 @@ Insert 5, 3, 7, 2, 4. `contains(4)` is true. `contains(6)` is false. `inorder` r
 
 ## In the interview
 
-Insert and search are the easy walk. Delete has three shapes: a leaf, one child, and two children. Say all three before you write the two-child case. The successor is the leftmost node of the right subtree.
+Delete 5 from a tree built by inserting 5, 2, 9, 7 and 8 in that order. Where does 8 end up if you use the successor? Show why the size changes exactly once.
 
 ```bash
 uv run dojo test 45

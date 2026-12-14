@@ -57,9 +57,11 @@ def cheapest_route(towns: int, roads: list[list[int]], start: int, end: int) -> 
         raise ValueError("town out of range")
     graph: list[list[tuple[int, int]]] = [[] for _ in range(towns)]
     for road in roads:
-        if len(road) != 3:
+        if not isinstance(road, (list, tuple)) or len(road) != 3:
             raise ValueError("a road needs two towns and a cost")
         src, dst, cost = road
+        if any(type(value) is not int for value in road):
+            raise ValueError("road entries must be integers")
         if not (0 <= src < towns and 0 <= dst < towns):
             raise ValueError("town out of range")
         if cost < 0:
@@ -76,6 +78,7 @@ def cheapest_route(towns: int, roads: list[list[int]], start: int, end: int) -> 
             return cost
         for nxt, step in graph[town]:
             nxt_cost = cost + step
+            # A zero toll must be strictly cheaper before the town is opened again.
             if best[nxt] is None or nxt_cost < best[nxt]:
                 best[nxt] = nxt_cost
                 heapq.heappush(heap, (nxt_cost, nxt))
@@ -127,4 +130,4 @@ def cheapest_route_slow(towns, roads, start, end):
 
 ## Write the sheet
 
-The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md).
+The tests already say what the function must do. The sheet should read as the sentence you say. The craft lesson is [Write the sheet](../../lessons/write-the-sheet.md). It follows [Mithril's tutor](https://github.com/jackreichert/mithril/blob/main/skills/tutor.md) and the [readable-code theme](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/03-Readable-Code.md). The moves before the code are [The drill](../../lessons/the-drill.md).

@@ -5,12 +5,17 @@ export function quickSort(values) {
 }
 
 function quick(ordered, lo, hi) {
-  if (lo >= hi) {
-    return;
+  // Each recursive call handles at most half of the remaining values.
+  while (lo < hi) {
+    const pivot = partition(ordered, lo, hi);
+    if (pivot - lo < hi - pivot) {
+      quick(ordered, lo, pivot - 1);
+      lo = pivot + 1;
+    } else {
+      quick(ordered, pivot + 1, hi);
+      hi = pivot - 1;
+    }
   }
-  const pivot = partition(ordered, lo, hi);
-  quick(ordered, lo, pivot - 1);
-  quick(ordered, pivot + 1, hi);
 }
 
 function partition(ordered, lo, hi) {

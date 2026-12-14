@@ -40,3 +40,10 @@ def test_longer_chain_is_the_same_nodes():
     reversed_head = reverse_relay(first)
     assert reversed_head is nodes[-1]
     assert _values(reversed_head) == [7, 6, 5, 4]
+
+
+def test_reverse_twice_restores_identity():
+    tail = Relay(7)
+    head = Relay(7, tail)
+    assert reverse_relay(reverse_relay(head)) is head
+    assert head.next is tail and tail.next is None

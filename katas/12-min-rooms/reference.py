@@ -11,6 +11,7 @@ def min_rooms(meetings: list[tuple[int, int]]) -> int:
     open_ends: list[int] = []
     rooms = 0
     for start, end in ordered:
+        # A meeting that ends when the next one starts has already freed the room.
         while open_ends and open_ends[0] <= start:
             heapq.heappop(open_ends)
         heapq.heappush(open_ends, end)

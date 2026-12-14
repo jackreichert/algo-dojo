@@ -91,6 +91,7 @@ export function minRooms(meetings) {
   const openEnds = new MinHeap(compareNumbers);
   let rooms = 0;
   for (const [start, end] of ordered) {
+    // A meeting that ends when the next one starts has already freed the room.
     while (openEnds.length > 0 && openEnds.peek() <= start) {
       openEnds.pop();
     }

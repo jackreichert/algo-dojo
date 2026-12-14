@@ -37,7 +37,7 @@ products_aside([7]) == [1]
 
 ## In the interview
 
-The forbidden move is "product of everything, then divide by this value." It breaks on zero, and the prompt bans it anyway. Each output is the product of everything to the left times the product of everything to the right.
+A teammate wants separate arrays for products to the left and right. Which intermediate values have to coexist? Explain how your answer handles one zero and two zeros without dividing.
 
 ```bash
 uv run dojo test 23

@@ -1,0 +1,8 @@
+{
+  "id": "70",
+  "slug": "nest-pairs",
+  "title": "Nest pairs",
+  "pattern": "backtracking",
+  "difficulty": "medium",
+  "minutes": 25
+}

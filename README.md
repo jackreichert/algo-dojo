@@ -240,7 +240,8 @@ Each folder has `question.md` and `answers.md`. The answers file locks the clari
 ## Commands
 
 ```bash
-uv run dojo list          # catalog and which katas you have solved here
+uv run dojo list          # catalog, with a Python column and a JavaScript column
+uv run dojo patterns      # open and solved counts by pattern and language
 uv run dojo next          # first kata not marked solved
 uv run dojo show 01       # last solved, then the prompt
 uv run dojo attempts      # every archived sheet

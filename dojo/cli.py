@@ -45,6 +45,15 @@ def _add_lang(parser: argparse.ArgumentParser, *, default: str | None = "py") ->
     parser.add_argument("--lang", choices=("py", "js"), default=default, help=help_text)
 
 
+def _add_chart_lang(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--lang",
+        choices=("py", "js"),
+        default=None,
+        help="Show one language. The default shows Python and JavaScript.",
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="dojo",
@@ -52,10 +61,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    listing = sub.add_parser("list", help="Show the kata catalog")
-    _add_lang(listing)
-    patterns = sub.add_parser("patterns", help="Show open and solved counts by pattern")
-    _add_lang(patterns)
+    listing = sub.add_parser(
+        "list",
+        help="Show the kata catalog",
+        description="Show the catalog and the solved mark for Python and JavaScript.",
+    )
+    _add_chart_lang(listing)
+    patterns = sub.add_parser(
+        "patterns",
+        help="Show open and solved counts by pattern and language",
+        description="Show open and solved counts for Python and JavaScript.",
+    )
+    _add_chart_lang(patterns)
 
     nxt = sub.add_parser("next", help="Show the next kata that is not marked solved")
     nxt.add_argument("--pattern", help="Only katas whose pattern contains this text")
@@ -186,16 +203,27 @@ def main(argv: list[str] | None = None) -> int:
     return 2
 
 
-def _list(katas: list[Kata], *, lang: str) -> int:
+def _list(katas: list[Kata], *, lang: str | None) -> int:
     progress = load_progress()
-    if lang == "js":
-        print("Language: js")
-    print(f"{'id':<4} {'slug':<20} {'level':<8} {'min':>4}  {'pattern':<22} status")
-    for kata in katas:
-        status = sheet_status(progress, kata.id, lang)
-        print(
-            f"{kata.id:<4} {kata.slug:<20} {kata.difficulty:<8} {kata.minutes:>4}  {kata.pattern:<22} {status}"
-        )
+    if lang is None:
+        print(f"{'id':<4} {'slug':<20} {'level':<8} {'min':>4}  {'pattern':<22} {'py':<6} js")
+        for kata in katas:
+            py_status = sheet_status(progress, kata.id, "py")
+            js_status = sheet_status(progress, kata.id, "js")
+            print(
+                f"{kata.id:<4} {kata.slug:<20} {kata.difficulty:<8} {kata.minutes:>4}  "
+                f"{kata.pattern:<22} {py_status:<6} {js_status}"
+            )
+    else:
+        if lang == "js":
+            print("Language: js")
+        print(f"{'id':<4} {'slug':<20} {'level':<8} {'min':>4}  {'pattern':<22} status")
+        for kata in katas:
+            status = sheet_status(progress, kata.id, lang)
+            print(
+                f"{kata.id:<4} {kata.slug:<20} {kata.difficulty:<8} {kata.minutes:>4}  "
+                f"{kata.pattern:<22} {status}"
+            )
     print()
     print(f"Start a clock:  uv run dojo drill{_flag(lang)}")
     print(f"No clock:       uv run dojo drill --untimed{_flag(lang)}")
@@ -203,7 +231,14 @@ def _list(katas: list[Kata], *, lang: str) -> int:
     return 0
 
 
-def _patterns(katas: list[Kata], *, lang: str) -> int:
+def _patterns(katas: list[Kata], *, lang: str | None) -> int:
+    if lang is None:
+        print(f"{'pattern':<22} {'py open':>7} {'py solved':>9} {'js open':>7} {'js solved':>9}")
+        py_rows = pattern_rows(katas, lang="py")
+        js_rows = pattern_rows(katas, lang="js")
+        for (pattern, py_open, py_solved), (_, js_open, js_solved) in zip(py_rows, js_rows, strict=True):
+            print(f"{pattern:<22} {py_open:>7} {py_solved:>9} {js_open:>7} {js_solved:>9}")
+        return 0
     if lang == "js":
         print("Language: js")
     print(f"{'pattern':<22} {'open':>5} {'solved':>7}")
@@ -325,8 +360,8 @@ def _save_result(kata_id: str, passed: bool, lang: str) -> None:
     mark_progress(kata_id, False, lang=lang)
 
 
-def _flag(lang: str) -> str:
-    return "" if lang == "py" else " --lang js"
+def _flag(lang: str | None) -> str:
+    return " --lang js" if lang == "js" else ""
 
 
 def _sheet(lang: str) -> str:

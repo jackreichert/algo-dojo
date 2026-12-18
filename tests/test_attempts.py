@@ -10,7 +10,7 @@ import pytest
 import dojo.catalog as catalog
 import dojo.practice as practice
 from dojo.catalog import Kata
-from dojo.cli import _attempts, _grade, _run, _show, main
+from dojo.cli import _attempts, _grade, _list, _patterns, _run, _show, main
 from dojo.practice import (
     format_attempt_line,
     last_solved_line,
@@ -411,6 +411,28 @@ def test_a_failing_test_keeps_a_solved_mark(tmp_path, monkeypatch):
     assert _run([kata], reference=False, record=True, lang="py", submit=True) == 1
     progress = json.loads((dojo_dir / "progress.json").read_text(encoding="utf-8"))
     assert progress["90"]["passed"] is False
+
+
+def test_list_and_patterns_show_both_languages(tmp_path, monkeypatch, capsys):
+    _isolate(tmp_path, monkeypatch)
+    (catalog.PROGRESS).write_text(
+        json.dumps({"04": {"passed": True}, "05": {"passed_js": True, "solves": 1}}) + "\n",
+        encoding="utf-8",
+    )
+    wider = Kata("04", "widest-hold", "Widest hold", "two pointers", "medium", 20, tmp_path)
+    rain = Kata("05", "caught-rain", "Caught rain", "two pointers", "medium", 25, tmp_path)
+    assert _list([wider, rain], lang=None) == 0
+    listed = capsys.readouterr().out
+    assert "py     js" in listed
+    assert "04   widest-hold" in listed
+    assert "solved open" in listed
+    assert "again  solved" in listed
+    assert "dojo drill --lang js" not in listed
+    assert _patterns([wider, rain], lang=None) == 0
+    chart = capsys.readouterr().out
+    assert "py open" in chart and "js solved" in chart
+    assert "two pointers" in chart
+    assert "1         1" in chart
 
 
 def test_a_passing_grade_does_not_mark_solved(tmp_path, monkeypatch, capsys):

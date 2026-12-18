@@ -88,6 +88,11 @@ def main(argv: list[str] | None = None) -> int:
 
     redo_cmd = sub.add_parser("redo", aliases=["reset"], help="Archive your sheet and restore the blank stub")
     redo_cmd.add_argument("kata", help="Id, slug, or folder name")
+    redo_cmd.add_argument(
+        "--all",
+        action="store_true",
+        help="Restore the blank sheet in Python and JavaScript",
+    )
     redo_cmd.set_defaults(command="redo")
     _add_lang(redo_cmd)
 
@@ -132,6 +137,8 @@ def main(argv: list[str] | None = None) -> int:
             show_all=args.all,
         )
     if args.command == "redo":
+        if args.all:
+            return redo(resolve(args.kata, katas), langs=("py", "js"))
         return redo(resolve(args.kata, katas), lang=args.lang)
     if args.command == "drill":
         chosen = choose_drill(

@@ -170,6 +170,39 @@ def test_redo_of_a_failing_sheet_does_not_count_a_solve(tmp_path, monkeypatch):
     assert "minutes" not in record
 
 
+def test_redo_all_restores_python_and_javascript(tmp_path, monkeypatch):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    kata_dir = tmp_path / "35-selection-sort"
+    kata_dir.mkdir()
+    (kata_dir / "stub.py").write_text("def selection_sort():\n    raise NotImplementedError\n", encoding="utf-8")
+    (kata_dir / "solution.py").write_text("def selection_sort():\n    return []\n", encoding="utf-8")
+    (kata_dir / "stub.js").write_text("export function selectionSort() {}\n", encoding="utf-8")
+    (kata_dir / "solution.js").write_text(
+        "export function selectionSort() { return []; }\n",
+        encoding="utf-8",
+    )
+    (dojo_dir / "progress.json").write_text(
+        json.dumps({"35": {"passed": True, "solves": 1, "passed_js": True, "solves_js": 1}}) + "\n",
+        encoding="utf-8",
+    )
+    kata = Kata("35", "selection-sort", "Selection sort", "sorting", "easy", 15, kata_dir)
+    now = datetime(2026, 11, 28, 13, 36, 20, tzinfo=timezone.utc)
+    assert practice.redo(kata, now=now, langs=("py", "js")) == 0
+    assert (kata_dir / "solution.py").read_text(encoding="utf-8") == (
+        kata_dir / "stub.py"
+    ).read_text(encoding="utf-8")
+    assert (kata_dir / "solution.js").read_text(encoding="utf-8") == (
+        kata_dir / "stub.js"
+    ).read_text(encoding="utf-8")
+    progress = json.loads((dojo_dir / "progress.json").read_text(encoding="utf-8"))
+    assert progress["35"]["passed"] is False
+    assert progress["35"]["passed_js"] is False
+    assert progress["35"]["solves"] == 2
+    assert progress["35"]["solves_js"] == 2
+    records = load_attempt_records()
+    assert {record["lang"] for record in records} == {"py", "js"}
+
+
 def test_redo_js_leaves_the_python_solve(tmp_path, monkeypatch):
     dojo_dir = _isolate(tmp_path, monkeypatch)
     kata_dir = tmp_path / "35-selection-sort"

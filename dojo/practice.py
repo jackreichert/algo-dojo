@@ -250,13 +250,29 @@ def _archive_path(kata_id: str, moment: datetime, suffix: str) -> Path:
     return archive
 
 
-def redo(kata: Kata, *, now: datetime | None = None, lang: str = "py") -> int:
+def redo(
+    kata: Kata,
+    *,
+    now: datetime | None = None,
+    lang: str = "py",
+    langs: tuple[str, ...] | None = None,
+) -> int:
+    chosen = langs or (lang,)
+    moment = now or datetime.now(timezone.utc)
+    for item in chosen:
+        _redo_one(kata, now=moment, lang=item)
+    if len(chosen) > 1:
+        print(f"Both sheets for {kata.key} are blank.")
+    return 0
+
+
+def _redo_one(kata: Kata, *, now: datetime, lang: str) -> None:
     stub_name, solution_name = sheet_names(lang)
     stub = kata.path / stub_name
     solution = kata.path / solution_name
     current = solution.read_text(encoding="utf-8")
     blank = stub.read_text(encoding="utf-8")
-    moment = now or datetime.now(timezone.utc)
+    moment = now
     if current != blank:
         load_attempt_records()
         ATTEMPTS.mkdir(parents=True, exist_ok=True)
@@ -281,7 +297,7 @@ def redo(kata: Kata, *, now: datetime | None = None, lang: str = "py") -> int:
             fields[solves_field(lang)] = solve_count(load_progress(), kata.id, lang) + 1
         mark_progress(kata.id, False, lang=lang, **fields)
     else:
-        print("The sheet is already blank.")
+        print(f"The {lang} sheet is already blank.")
         mark_progress(kata.id, False, lang=lang)
     solution.write_text(blank, encoding="utf-8")
     state = _load_json(HINTS)
@@ -289,8 +305,10 @@ def redo(kata: Kata, *, now: datetime | None = None, lang: str = "py") -> int:
     _save_json(HINTS, state)
     print(f"Restored {solution}")
     print("Hints are closed again.")
-    print(f"uv run dojo show {kata.id}")
-    return 0
+    if lang == "py":
+        print(f"uv run dojo show {kata.id}")
+    else:
+        print(f"uv run dojo show {kata.id} --lang {lang}")
 
 
 def format_attempt_line(index: int, record: dict) -> str:

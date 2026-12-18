@@ -72,9 +72,10 @@ Each hint is one nudge. The walkthrough stays closed. If you still want the less
 
 ```bash
 uv run dojo redo 01
+uv run dojo redo 01 --all
 ```
 
-`redo` archives the current `solution.py` under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then restores the blank sheet and closes the hints. `dojo list` shows `again` after a passing sheet is archived. `dojo attempts 01` lists those sheets.
+`redo` archives the current sheet under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then restores the blank sheet and closes the hints. The default sheet is Python. `--lang js` restores `solution.js`. `--all` restores both languages. `dojo list` shows `again` after a passing sheet is archived. `dojo attempts 01` lists those sheets.
 
 ## Get sharp
 
@@ -87,13 +88,14 @@ uv run dojo grade
 uv run dojo hint 01
 uv run dojo hint 01 --all
 uv run dojo redo 01
+uv run dojo redo 01 --all
 uv run dojo patterns
 uv run dojo next --pattern "dynamic programming"
 ```
 
 `drill` starts a round and prints a four-step talk track. One kata uses that kata's minute budget. `--pair` takes the next two open katas and caps a timed round at 45 minutes. `--untimed` keeps the same round and drops the clock and the budget. `grade` runs the tests. A timed round also reports the clock. An untimed round does not.
 
-`hint` reveals one of three nudges. The walkthrough stays closed. `--all` opens the three nudges. `redo` archives `solution.py` under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then copies `stub.py` back and closes the hints. A passing sheet counts as one solve. `dojo list` shows `again` while that sheet is blank.
+`hint` reveals one of three nudges. The walkthrough stays closed. `dojo hint 01 --all` opens the three nudges. `redo` archives the current sheet when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then copies the stub back and closes the hints. `dojo redo 01 --all` does that for Python and JavaScript. A passing sheet counts as one solve. `dojo list` shows `again` while that sheet is blank.
 
 When one kata passes, the command prints the follow-up questions. Answer them out loud. Then open the lesson.
 

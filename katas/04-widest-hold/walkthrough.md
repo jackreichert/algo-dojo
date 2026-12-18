@@ -28,9 +28,13 @@ Score every pair. That is correct and quadratic.
 
 The shorter end is the limit. Any hold that keeps that end and uses a wall further in is no taller and no wider. Move the shorter end. The taller end stays, because a later wall might be shorter than it and still wider than what you have.
 
-### Walk
+### Walk `[1, 3, 2, 5, 4]`
 
-`[1, 3, 2, 5, 4]`. Ends 1 and 4, gap 4, hold 4. Move the left end. Ends 3 and 4, gap 3, hold 9. Move the left end. Ends 2 and 4, gap 2, hold 4. Ends 5 and 4, gap 1, hold 4. The best is 9.
+- Ends 1 and 4. Gap 4, hold 4. 1 is shorter, so the left end moves.
+- Ends 3 and 4. Gap 3, hold 9. 3 is shorter, so the left end moves.
+- Ends 2 and 4. Gap 2, hold 4. 2 is shorter, so the left end moves.
+- Ends 5 and 4. Gap 1, hold 4. 4 is shorter, so the right end moves.
+- The ends meet. The best is 9.
 
 ### Cost
 

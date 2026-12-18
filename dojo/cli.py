@@ -18,7 +18,6 @@ from dojo.catalog import (
     resolve,
     solved_at_field,
 )
-from dojo.race import race
 from dojo.practice import (
     archived_sheet,
     choose_drill,
@@ -87,15 +86,24 @@ def main(argv: list[str] | None = None) -> int:
     hint.add_argument("--all", action="store_true", help="Reveal all three hints")
     _add_lang(hint)
 
-    redo_cmd = sub.add_parser("redo", aliases=["reset"], help="Archive your sheet and restore the blank stub")
+    redo_cmd = sub.add_parser(
+        "redo",
+        aliases=["reset"],
+        help="Archive your sheets and restore the blank stubs",
+        description=(
+            "Archive the current sheets and restore the blank stubs. "
+            "The default restores Python and JavaScript. "
+            "--lang restores one language."
+        ),
+    )
     redo_cmd.add_argument("kata", help="Id, slug, or folder name")
     redo_cmd.add_argument(
-        "--all",
-        action="store_true",
-        help="Restore the blank sheet in Python and JavaScript",
+        "--lang",
+        choices=("py", "js"),
+        default=None,
+        help="Restore one language. The default restores Python and JavaScript.",
     )
     redo_cmd.set_defaults(command="redo")
-    _add_lang(redo_cmd)
 
     drill = sub.add_parser("drill", help="Start a round")
     drill.add_argument("kata", nargs="?", help="Id, slug, or folder name")
@@ -107,28 +115,24 @@ def main(argv: list[str] | None = None) -> int:
     grade = sub.add_parser("grade", help="Test the open drill. A timed drill also reports the clock")
     _add_lang(grade, default=None)
 
-    test = sub.add_parser("test", help="Run tests against your worksheet")
+    test = sub.add_parser(
+        "test",
+        help="Run tests against your worksheet",
+        description="Run tests against your worksheet. A pass does not mark the kata solved.",
+    )
     test.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to run every kata.")
     _add_lang(test)
 
     submit = sub.add_parser(
         "submit",
         help="Run the worksheet tests and compare each call with the reference",
-        description="Run the worksheet tests and compare each call with the reference. The lesson stays closed.",
+        description=(
+            "Run the worksheet tests and compare each call with the reference. "
+            "A pass marks that language solved. The lesson stays closed."
+        ),
     )
     submit.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to run every kata.")
     _add_lang(submit)
-
-    race_cmd = sub.add_parser(
-        "race",
-        help="Time your sheet against the reference at a few sizes",
-        description=(
-            "Time your sheet and the reference on the same inputs at a few sizes. "
-            "The lesson stays closed, and the solved mark does not change."
-        ),
-    )
-    race_cmd.add_argument("kata", help="Id, slug, or folder name")
-    _add_lang(race_cmd)
 
     check = sub.add_parser("check", help="Run tests against the reference solutions")
     check.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to check every kata.")
@@ -157,8 +161,6 @@ def main(argv: list[str] | None = None) -> int:
             show_all=args.all,
         )
     if args.command == "redo":
-        if args.all:
-            return redo(resolve(args.kata, katas), langs=("py", "js"))
         return redo(resolve(args.kata, katas), lang=args.lang)
     if args.command == "drill":
         chosen = choose_drill(
@@ -173,12 +175,10 @@ def main(argv: list[str] | None = None) -> int:
         return _grade(katas, lang=args.lang)
     if args.command == "test":
         chosen = [resolve(args.kata, katas)] if args.kata else katas
-        return _run(chosen, reference=False, record=True, lang=args.lang)
+        return _run(chosen, reference=False, record=False, lang=args.lang)
     if args.command == "submit":
         chosen = [resolve(args.kata, katas)] if args.kata else katas
         return _run(chosen, reference=False, record=True, lang=args.lang, submit=True)
-    if args.command == "race":
-        return race(resolve(args.kata, katas), lang=args.lang)
     if args.command == "check":
         chosen = [resolve(args.kata, katas)] if args.kata else katas
         return _run(chosen, reference=True, record=False, lang=args.lang)
@@ -358,10 +358,11 @@ def _run(katas: list[Kata], *, reference: bool, record: bool, lang: str, submit:
         print("Node 20 or newer is required for --lang js.", file=sys.stderr)
         return 1
     passed = completed.returncode == 0
-    if record and len(katas) == 1:
-        _save_result(katas[0].id, passed, lang)
+    if len(katas) == 1:
+        if record:
+            _save_result(katas[0].id, passed, lang)
         if passed:
-            _celebrate(katas[0], lang=lang)
+            _celebrate(katas[0], solved=record)
         else:
             _failed(katas[0], lang=lang)
     return completed.returncode
@@ -373,9 +374,10 @@ def _failed(kata: Kata, lang: str) -> None:
     print(f"One nudge, the lesson stays closed: uv run dojo hint {kata.id}")
 
 
-def _celebrate(kata: Kata, lang: str) -> None:
+def _celebrate(kata: Kata, *, solved: bool) -> None:
     print()
-    print(f"Solved {kata.key}.")
+    if solved:
+        print(f"Solved {kata.key}.")
     followups = extract_followups((kata.path / "walkthrough.md").read_text(encoding="utf-8"))
     if followups:
         print("Answer these out loud before you open the lesson:")
@@ -383,7 +385,7 @@ def _celebrate(kata: Kata, lang: str) -> None:
         print(followups)
         print()
     print(f"Lesson: {kata.path / 'walkthrough.md'}")
-    print(f"Blank sheet, when you want the pattern again: uv run dojo redo {kata.id}{_flag(lang)}")
+    print(f"Blank sheets, when you want the pattern again: uv run dojo redo {kata.id}")
 
 
 def _grade(katas: list[Kata], lang: str | None) -> int:
@@ -405,12 +407,6 @@ def _grade(katas: list[Kata], lang: str | None) -> int:
     elapsed = _elapsed_minutes(started_at, now)
     exit_code = _run(chosen, reference=False, record=False, lang=lang)
     passed = exit_code == 0
-    if len(chosen) == 1:
-        _save_result(chosen[0].id, passed, lang)
-        if passed:
-            _celebrate(chosen[0], lang=lang)
-        else:
-            _failed(chosen[0], lang=lang)
     line = clock_line(elapsed, timed=timed, budget=budget)
     if line:
         print(line)

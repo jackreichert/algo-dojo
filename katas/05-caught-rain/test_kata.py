@@ -11,6 +11,9 @@ def test_examples():
     assert caught_rain([2, 0, 1, 0, 3]) == 5
     assert caught_rain([3, 0, 0, 3]) == 6
     assert caught_rain([1, 2, 3]) == 0
+    assert caught_rain([1, 0, 4, 0, 2]) == 3
+    assert caught_rain([2, 0, 3, 0, 4, 0, 2]) == 7
+    assert caught_rain([2, 0, 3, 0, 4, 0, 2]) == 7
     assert caught_rain([]) == 0
 
 

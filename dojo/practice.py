@@ -97,7 +97,7 @@ def show_hint(kata: Kata, *, reset: bool = False, show_all: bool = False) -> int
     else:
         print("That is the last nudge.")
         print(f"The lesson is {kata.path / 'walkthrough.md'}.")
-        print(f"After you read it, blank the sheet with: uv run dojo redo {kata.id}")
+        print(f"After you read it, blank the sheets with: uv run dojo redo {kata.id}")
     return 0
 
 
@@ -254,10 +254,13 @@ def redo(
     kata: Kata,
     *,
     now: datetime | None = None,
-    lang: str = "py",
+    lang: str | None = None,
     langs: tuple[str, ...] | None = None,
 ) -> int:
-    chosen = langs or (lang,)
+    if langs is None:
+        chosen = ("py", "js") if lang is None else (lang,)
+    else:
+        chosen = langs
     moment = now or datetime.now(timezone.utc)
     for item in chosen:
         _redo_one(kata, now=moment, lang=item)

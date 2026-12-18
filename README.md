@@ -38,16 +38,7 @@ uv run dojo submit 01 --lang js
 
 `submit` runs the same tests. Each call also runs on the reference. The results have to match. The lesson stays closed. A result the tests accept can still fail here when it differs from the reference. `dojo check` runs the tests on the reference only.
 
-To time your sheet against the reference:
-
-```bash
-uv run dojo race 10
-uv run dojo race 10 --lang js
-```
-
-`race` runs both on the same inputs at a few sizes and prints the ratio. Same growth can still be a constant times slower. A gap that widens as the input grows means your cost is higher. The lesson stays closed, and the solved mark does not change. A list, a string, or a list plus a number can scale. A class, a tree, or a graph has no clock yet.
-
-The tests call the function in the prompt. A passing run marks that language solved on this machine. Python and JavaScript are tracked separately. The mark lives in `.dojo/`, which git ignores.
+The tests call the function in the prompt. A passing `dojo submit` marks that language solved on this machine. `dojo test` and `dojo grade` do not. Python and JavaScript are tracked separately. The mark lives in `.dojo/`, which git ignores.
 
 Say the slow version, its cost, and a better version before you type. Those moves are [The drill](lessons/the-drill.md). The names come from [Mithril](https://github.com/jackreichert/mithril). When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. The lesson has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments. Then:
 
@@ -63,7 +54,7 @@ uv run dojo next
 | `solution.py` | Python sheet. The tests load it. |
 | `stub.py` | Leave it. It stays blank. `dojo redo` copies it over `solution.py`. |
 | `solution.js` | JavaScript sheet. `dojo test 01 --lang js` loads it. |
-| `stub.js` | Leave it. `dojo redo 01 --lang js` copies it over `solution.js`. |
+| `stub.js` | Leave it. `dojo redo` copies it over `solution.js` too. `--lang` restores one language. |
 | `hints.md` | Leave it closed. `dojo hint 01` prints one nudge. |
 | `test_kata.py` | Leave it. These are the Python checks. |
 | `test_kata.js` | Leave it. These are the JavaScript checks. |
@@ -90,10 +81,11 @@ Each hint is one nudge. The walkthrough stays closed. If you still want the less
 
 ```bash
 uv run dojo redo 01
-uv run dojo redo 01 --all
+uv run dojo redo 01 --lang py
+uv run dojo redo 01 --lang js
 ```
 
-`redo` archives the current sheet under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then restores the blank sheet and closes the hints. The default sheet is Python. `--lang js` restores `solution.js`. `--all` restores both languages. `dojo list` shows `again` after a passing sheet is archived. `dojo attempts 01` lists those sheets.
+`redo` and `reset` are the same command. Each archives a sheet under `.dojo/attempts/` when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then restores the blank sheet and closes the hints. With no `--lang`, both languages are restored. `--lang py` or `--lang js` restores that language only. `dojo list` shows `again` after a passing sheet is archived. `dojo attempts 01` lists those sheets.
 
 ## Get sharp
 
@@ -106,14 +98,14 @@ uv run dojo grade
 uv run dojo hint 01
 uv run dojo hint 01 --all
 uv run dojo redo 01
-uv run dojo redo 01 --all
+uv run dojo redo 01 --lang js
 uv run dojo patterns
 uv run dojo next --pattern "dynamic programming"
 ```
 
-`drill` starts a round and prints a four-step talk track. One kata uses that kata's minute budget. `--pair` takes the next two open katas and caps a timed round at 45 minutes. `--untimed` keeps the same round and drops the clock and the budget. `grade` runs the tests. A timed round also reports the clock. An untimed round does not.
+`drill` starts a round and prints a four-step talk track. One kata uses that kata's minute budget. `--pair` takes the next two open katas and caps a timed round at 45 minutes. `--untimed` keeps the same round and drops the clock and the budget. `grade` runs the tests. A timed round also reports the clock. An untimed round does not. A passing grade does not mark the kata solved.
 
-`hint` reveals one of three nudges. The walkthrough stays closed. `dojo hint 01 --all` opens the three nudges. `redo` archives the current sheet when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then copies the stub back and closes the hints. `dojo redo 01 --all` does that for Python and JavaScript. A passing sheet counts as one solve. `dojo list` shows `again` while that sheet is blank.
+`hint` reveals one of three nudges. The walkthrough stays closed. `dojo hint 01 --all` opens the three nudges. `redo` archives each current sheet when it differs from the stub, adds a line to `.dojo/attempts.jsonl`, then copies the stub back and closes the hints. `dojo redo 01` does that for Python and JavaScript. `dojo redo 01 --lang js` restores JavaScript only. `reset` is the same command. A passing sheet counts as one solve. `dojo list` shows `again` while that sheet is blank.
 
 When one kata passes, the command prints the follow-up questions. Answer them out loud. Then open the lesson.
 
@@ -254,12 +246,10 @@ uv run dojo show 01       # last solved, then the prompt
 uv run dojo attempts      # every archived sheet
 uv run dojo attempts 01   # one kata, oldest first
 uv run dojo attempts 01 2 # print the second archived sheet
-uv run dojo test 01       # pytest against your solution.py
+uv run dojo test 01       # pytest against your solution.py. A pass does not mark it solved
 uv run dojo test 01 --lang js   # node tests against your solution.js
-uv run dojo submit 01     # same tests, and each call must match the reference
+uv run dojo submit 01     # same tests, match the reference, and mark this language solved
 uv run dojo submit 01 --lang js
-uv run dojo race 10       # time your sheet against the reference at a few sizes
-uv run dojo race 10 --lang js
 uv run dojo test          # every Python worksheet, including the ones you have not started
 uv run dojo check         # prove the Python reference solutions still pass
 uv run dojo check --lang js     # prove the JavaScript reference solutions still pass
@@ -275,9 +265,9 @@ uv run pytest             # layout checks only; stubs stay blank
 katas/01-phrase-palindrome/
   prompt.md         # the question
   solution.py       # Python sheet
-  stub.py           # the blank Python sheet, used by `dojo redo`
+  stub.py           # the blank Python sheet, restored by `dojo redo`
   solution.js       # JavaScript sheet
-  stub.js           # the blank JavaScript sheet, used by `dojo redo --lang js`
+  stub.js           # the blank JavaScript sheet, restored by `dojo redo`
   hints.md          # three nudges, opened by `dojo hint`
   test_kata.py      # Python checks
   test_kata.js      # JavaScript checks

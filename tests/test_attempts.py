@@ -1,13 +1,16 @@
 """Archived sheets stay readable after a redo."""
 
 import json
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
+
+import pytest
 
 import dojo.catalog as catalog
 import dojo.practice as practice
 from dojo.catalog import Kata
-from dojo.cli import _attempts, _show
+from dojo.cli import _attempts, _grade, _run, _show, main
 from dojo.practice import (
     format_attempt_line,
     last_solved_line,
@@ -170,7 +173,7 @@ def test_redo_of_a_failing_sheet_does_not_count_a_solve(tmp_path, monkeypatch):
     assert "minutes" not in record
 
 
-def test_redo_all_restores_python_and_javascript(tmp_path, monkeypatch):
+def test_redo_defaults_to_python_and_javascript(tmp_path, monkeypatch):
     dojo_dir = _isolate(tmp_path, monkeypatch)
     kata_dir = tmp_path / "35-selection-sort"
     kata_dir.mkdir()
@@ -187,7 +190,7 @@ def test_redo_all_restores_python_and_javascript(tmp_path, monkeypatch):
     )
     kata = Kata("35", "selection-sort", "Selection sort", "sorting", "easy", 15, kata_dir)
     now = datetime(2026, 11, 28, 13, 36, 20, tzinfo=timezone.utc)
-    assert practice.redo(kata, now=now, langs=("py", "js")) == 0
+    assert practice.redo(kata, now=now) == 0
     assert (kata_dir / "solution.py").read_text(encoding="utf-8") == (
         kata_dir / "stub.py"
     ).read_text(encoding="utf-8")
@@ -324,3 +327,109 @@ def test_attempts_command_prints_one_archived_sheet(tmp_path, monkeypatch, capsy
     assert capsys.readouterr().out == "second\n"
     assert _attempts([kata], token="04", number=3, lang="py") == 1
     assert "No sheet 3" in capsys.readouterr().out
+
+
+def test_reset_without_lang_asks_for_both(monkeypatch):
+    kata = Kata("90", "sample", "Sample", "arrays", "easy", 15, Path("/tmp/unused"))
+    seen: dict[str, object] = {}
+    monkeypatch.setattr("dojo.cli.discover", lambda: [kata])
+    monkeypatch.setattr("dojo.cli.resolve", lambda _token, _katas: kata)
+
+    def fake_redo(chosen, **kwargs):
+        seen["kata"] = chosen
+        seen["kwargs"] = kwargs
+        return 0
+
+    monkeypatch.setattr("dojo.cli.redo", fake_redo)
+    assert main(["reset", "90"]) == 0
+    assert seen == {"kata": kata, "kwargs": {"lang": None}}
+    assert main(["redo", "90", "--lang", "py"]) == 0
+    assert seen["kwargs"] == {"lang": "py"}
+    assert main(["reset", "90", "--lang", "js"]) == 0
+    assert seen["kwargs"] == {"lang": "js"}
+
+
+def test_reset_help_names_both_languages(capsys):
+    with pytest.raises(SystemExit) as caught:
+        main(["reset", "--help"])
+    assert caught.value.code == 0
+    text = capsys.readouterr().out
+    assert "Python and JavaScript" in text
+    assert "--lang" in text
+    assert "--all" not in text
+
+
+def test_race_is_not_a_command():
+    with pytest.raises(SystemExit) as caught:
+        main(["race", "10"])
+    assert caught.value.code == 2
+
+
+def _sample(tmp_path: Path) -> Kata:
+    kata_dir = tmp_path / "90-sample"
+    kata_dir.mkdir()
+    (kata_dir / "walkthrough.md").write_text(
+        "# Lesson\n\n## Follow-ups\n\n- Say the cost.\n\n## Close\n",
+        encoding="utf-8",
+    )
+    return Kata("90", "sample", "Sample", "arrays", "easy", 15, kata_dir)
+
+
+def _quiet_run(monkeypatch, code: int) -> None:
+    def fake_run(command, cwd, env):
+        return subprocess.CompletedProcess(command, code)
+
+    monkeypatch.setattr("dojo.cli.subprocess.run", fake_run)
+
+
+def test_a_passing_test_does_not_mark_solved(tmp_path, monkeypatch, capsys):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    kata = _sample(tmp_path)
+    _quiet_run(monkeypatch, 0)
+    assert _run([kata], reference=False, record=False, lang="py") == 0
+    assert not (dojo_dir / "progress.json").exists()
+    out = capsys.readouterr().out
+    assert "Solved" not in out
+    assert "Say the cost." in out
+    assert _run([kata], reference=False, record=True, lang="py", submit=True) == 0
+    progress = json.loads((dojo_dir / "progress.json").read_text(encoding="utf-8"))
+    assert progress["90"]["passed"] is True
+    assert "Solved 90-sample." in capsys.readouterr().out
+
+
+def test_a_failing_test_keeps_a_solved_mark(tmp_path, monkeypatch):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    kata = _sample(tmp_path)
+    (dojo_dir / "progress.json").write_text(
+        json.dumps({"90": {"passed": True, "solved_at": "2026-11-25T12:00:00+00:00"}}) + "\n",
+        encoding="utf-8",
+    )
+    _quiet_run(monkeypatch, 1)
+    assert _run([kata], reference=False, record=False, lang="py") == 1
+    progress = json.loads((dojo_dir / "progress.json").read_text(encoding="utf-8"))
+    assert progress["90"]["passed"] is True
+    assert _run([kata], reference=False, record=True, lang="py", submit=True) == 1
+    progress = json.loads((dojo_dir / "progress.json").read_text(encoding="utf-8"))
+    assert progress["90"]["passed"] is False
+
+
+def test_a_passing_grade_does_not_mark_solved(tmp_path, monkeypatch, capsys):
+    dojo_dir = _isolate(tmp_path, monkeypatch)
+    monkeypatch.setattr(practice, "ROUNDS", dojo_dir / "rounds.jsonl")
+    kata = _sample(tmp_path)
+    practice.SESSION.write_text(
+        json.dumps(
+            {
+                "kata_ids": ["90"],
+                "started_at": "2026-11-25T14:00:00+00:00",
+                "timed": False,
+                "lang": "py",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    _quiet_run(monkeypatch, 0)
+    assert _grade([kata], lang="py") == 0
+    assert not (dojo_dir / "progress.json").exists()
+    assert "Solved" not in capsys.readouterr().out

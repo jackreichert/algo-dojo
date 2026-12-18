@@ -14,6 +14,8 @@ test("examples", () => {
   assert.equal(caughtRain([2, 0, 1, 0, 3]), 5);
   assert.equal(caughtRain([3, 0, 0, 3]), 6);
   assert.equal(caughtRain([1, 2, 3]), 0);
+  assert.equal(caughtRain([1, 0, 4, 0, 2]), 3);
+  assert.equal(caughtRain([2, 0, 3, 0, 4, 0, 2]), 7);
   assert.equal(caughtRain([]), 0);
 });
 

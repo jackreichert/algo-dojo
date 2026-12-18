@@ -18,6 +18,7 @@ from dojo.catalog import (
     resolve,
     solved_at_field,
 )
+from dojo.race import race
 from dojo.practice import (
     archived_sheet,
     choose_drill,
@@ -110,6 +111,25 @@ def main(argv: list[str] | None = None) -> int:
     test.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to run every kata.")
     _add_lang(test)
 
+    submit = sub.add_parser(
+        "submit",
+        help="Run the worksheet tests and compare each call with the reference",
+        description="Run the worksheet tests and compare each call with the reference. The lesson stays closed.",
+    )
+    submit.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to run every kata.")
+    _add_lang(submit)
+
+    race_cmd = sub.add_parser(
+        "race",
+        help="Time your sheet against the reference at a few sizes",
+        description=(
+            "Time your sheet and the reference on the same inputs at a few sizes. "
+            "The lesson stays closed, and the solved mark does not change."
+        ),
+    )
+    race_cmd.add_argument("kata", help="Id, slug, or folder name")
+    _add_lang(race_cmd)
+
     check = sub.add_parser("check", help="Run tests against the reference solutions")
     check.add_argument("kata", nargs="?", help="Id, slug, or folder name. Omit to check every kata.")
     _add_lang(check)
@@ -154,6 +174,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "test":
         chosen = [resolve(args.kata, katas)] if args.kata else katas
         return _run(chosen, reference=False, record=True, lang=args.lang)
+    if args.command == "submit":
+        chosen = [resolve(args.kata, katas)] if args.kata else katas
+        return _run(chosen, reference=False, record=True, lang=args.lang, submit=True)
+    if args.command == "race":
+        return race(resolve(args.kata, katas), lang=args.lang)
     if args.command == "check":
         chosen = [resolve(args.kata, katas)] if args.kata else katas
         return _run(chosen, reference=True, record=False, lang=args.lang)
@@ -308,12 +333,21 @@ def _sheet(lang: str) -> str:
     return "solution.js" if lang == "js" else "solution.py"
 
 
-def _run(katas: list[Kata], *, reference: bool, record: bool, lang: str) -> int:
+def _child_env(*, reference: bool, submit: bool) -> dict[str, str]:
     env = os.environ.copy()
     if reference:
         env["DOJO_REFERENCE"] = "1"
     else:
         env.pop("DOJO_REFERENCE", None)
+    if submit and not reference:
+        env["DOJO_SUBMIT"] = "1"
+    else:
+        env.pop("DOJO_SUBMIT", None)
+    return env
+
+
+def _run(katas: list[Kata], *, reference: bool, record: bool, lang: str, submit: bool = False) -> int:
+    env = _child_env(reference=reference, submit=submit)
     if lang == "js":
         command = ["node", "--test", *[str(kata.path / "test_kata.js") for kata in katas]]
     else:

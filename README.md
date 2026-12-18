@@ -29,6 +29,24 @@ The same kata in JavaScript is `solution.js`:
 uv run dojo test 01 --lang js
 ```
 
+To compare your sheet with the reference as well as the tests:
+
+```bash
+uv run dojo submit 01
+uv run dojo submit 01 --lang js
+```
+
+`submit` runs the same tests. Each call also runs on the reference. The results have to match. The lesson stays closed. A result the tests accept can still fail here when it differs from the reference. `dojo check` runs the tests on the reference only.
+
+To time your sheet against the reference:
+
+```bash
+uv run dojo race 10
+uv run dojo race 10 --lang js
+```
+
+`race` runs both on the same inputs at a few sizes and prints the ratio. Same growth can still be a constant times slower. A gap that widens as the input grows means your cost is higher. The lesson stays closed, and the solved mark does not change. A list, a string, or a list plus a number can scale. A class, a tree, or a graph has no clock yet.
+
 The tests call the function in the prompt. A passing run marks that language solved on this machine. Python and JavaScript are tracked separately. The mark lives in `.dojo/`, which git ignores.
 
 Say the slow version, its cost, and a better version before you type. Those moves are [The drill](lessons/the-drill.md). The names come from [Mithril](https://github.com/jackreichert/mithril). When the tests pass, the command prints follow-up questions. Answer them out loud. Then read `walkthrough.md`. The lesson has three parts: the problem and the gotchas, the other solutions, and the code. Every walkthrough ends with a pointer to [Write the sheet](lessons/write-the-sheet.md), a short lesson on names, depth, and comments. Then:
@@ -52,8 +70,8 @@ uv run dojo next
 | `walkthrough.md` | Open after you have a solution, or when you want the lesson. Part 1 is the problem and the gotchas. Part 2 walks the solutions. Part 3 is the code. The lesson code is Python. |
 | `lessons/write-the-sheet.md` | How the sheet should read: names, depth, and comments. Open it with any walkthrough. |
 | `interview.md` | Sort katas only. Say it while you write the sheet. Open it with the lesson. |
-| `reference.py` | Leave it closed. It is the walkthrough as code. `dojo check` loads it. |
-| `reference.js` | Leave it closed. `dojo check --lang js` loads it. |
+| `reference.py` | Leave it closed. `dojo check` runs the tests on it. `dojo submit` compares your calls with it. |
+| `reference.js` | Leave it closed. Same commands with `--lang js`. |
 
 A print in `stub.py` does not run. The tests never import that file.
 
@@ -238,6 +256,10 @@ uv run dojo attempts 01   # one kata, oldest first
 uv run dojo attempts 01 2 # print the second archived sheet
 uv run dojo test 01       # pytest against your solution.py
 uv run dojo test 01 --lang js   # node tests against your solution.js
+uv run dojo submit 01     # same tests, and each call must match the reference
+uv run dojo submit 01 --lang js
+uv run dojo race 10       # time your sheet against the reference at a few sizes
+uv run dojo race 10 --lang js
 uv run dojo test          # every Python worksheet, including the ones you have not started
 uv run dojo check         # prove the Python reference solutions still pass
 uv run dojo check --lang js     # prove the JavaScript reference solutions still pass
@@ -267,7 +289,7 @@ katas/01-phrase-palindrome/
 
 `lessons/write-the-sheet.md` sits beside `katas/`. It is the craft lesson on names, depth, and comments. Every walkthrough links to it.
 
-Tests load `solution.py`, or `solution.js` when you pass `--lang js`. `uv run dojo check` sets `DOJO_REFERENCE=1` and loads the reference file instead. See [How to work](#how-to-work) for the edit loop.
+Tests load `solution.py`, or `solution.js` when you pass `--lang js`. `uv run dojo check` sets `DOJO_REFERENCE=1` and loads the reference file instead. `uv run dojo submit` sets `DOJO_SUBMIT=1`. The tests still call your sheet, and each call is also checked against the reference. See [How to work](#how-to-work) for the edit loop.
 
 ## Requirements
 

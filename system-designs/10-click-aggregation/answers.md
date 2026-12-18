@@ -10,7 +10,7 @@ Acknowledge only durable appends. Partition the event log by click id, deduplica
 
 ## Advanced answer
 
-Peak input is 50 MB/s or 4.32 TB/day if sustained, before replication. A hot campaign spreads across shards. A two-day retry horizon could require 34.56 billion ids at sustained peak. Budget for that state or separate approximate live reporting from exact batch close.
+Peak input is 50 MB/s or 4.32 TB/day if sustained, before replication. A hot campaign spreads across shards. A two-day retry horizon could require 34.56 billion ids at sustained peak. Budget for that state or separate approximate live reporting from exact batch close. Live unique viewers can be a HyperLogLog on the campaign. That sketch is for the dashboard. The daily close sums the versioned shard totals and does not read the sketch.
 
 ## Decision review
 

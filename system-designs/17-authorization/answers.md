@@ -2,7 +2,7 @@
 
 ## Clarifying answers
 
-Forty services make 50,000 checks/s. Private reads must honor revocation within five seconds of commit. Public content can use a separate path. Nested groups are allowed. Previously downloaded bytes cannot be recalled.
+Forty services make 50,000 checks/s. Private reads must honor revocation within five seconds of commit. Public content can use a separate path. Nested groups are allowed. Previously downloaded bytes cannot be recalled. Login is a separate system. It answers who the caller is, including a company-wide single sign-on. This service answers whether that caller may take this action on this resource. A valid login is not an allow.
 
 ## Basic answer
 

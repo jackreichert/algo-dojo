@@ -22,6 +22,8 @@ Fence source writes at the database before promotion, drain in-flight transactio
 
 Start with an internal tenant. Before target writes, rollback can reopen the source. After target writes, require verified reverse replication and a new fence or repair forward. The platform team owns tooling. Client teams must retire direct access. Fund dual operation until the last rollback window closes.
 
+Interviewers use two names here. A strangler retires the old path one tenant at a time. A dual-write sends each new request to both stores. This cutover is a strangler. The source stays authoritative until the fence. The target catches up from the change log. Direct access for that tenant ends when its rollback window closes.
+
 ### What would force a tenant to stay on the original database?
 
 Cross-tenant operations that require one atomic transaction can make independent migration unsafe. Move a tightly coupled group together or retain the shared database until the product accepts a different consistency boundary.

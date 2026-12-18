@@ -61,7 +61,7 @@ Compress chunks in storage. Hash the uncompressed bytes so the same content stil
 
 ### Large uploads
 
-Upload chunks in parallel with checksums. Reject a commit whose chunks are not all durable. Garbage-collect unreferenced chunks after a grace period so an in-flight commit does not lose a chunk it still needs.
+Upload chunks in parallel with checksums. A checksum tells the client a chunk was torn in transit. The commit names each chunk by the hash of its bytes, and the server accepts a chunk only when the stored bytes hash to that name. A matching checksum does not prove the chunk belongs to this version. Reject a commit whose chunks are not all durable. Garbage-collect unreferenced chunks after a grace period so an in-flight commit does not lose a chunk it still needs.
 
 ### The client
 
@@ -79,7 +79,7 @@ Realtime co-editing of a document, LAN sync between two laptops, and a long vers
 
 **An offline laptop reconnects after the change log has expired. Can it safely sync?**
 
-A missing deletion can resurrect a file. Return an explicit cursor-expired result and fetch a snapshot tied to a log position. Preserve unsent local edits separately. Compare against the last synced base before uploading any local changes.
+A missing deletion can resurrect a file. Return an explicit cursor-expired result and fetch a snapshot tied to a log position. Preserve unsent local edits separately. Compare the client's tree of chunk hashes with the snapshot's tree. A matching subtree is unchanged, so that part of the disk stays. Compare against the last synced base before uploading any local changes.
 
 ### Prove it
 

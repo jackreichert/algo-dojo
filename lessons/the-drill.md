@@ -2,7 +2,7 @@
 
 Say these moves before you code, and again when you open a walkthrough. The round already asks for them. This page names the principles underneath. The names come from [Mithril](https://github.com/jackreichert/mithril). A page there is how that framework uses a book. The book is the authority for what the book said.
 
-The sheet is a different lesson. [Write the sheet](write-the-sheet.md) is names, depth, and comments. The thirteen system designs use a different list, in [designs/principles.md](../designs/principles.md).
+The sheet is a different lesson. [Write the sheet](write-the-sheet.md) is names, depth, and comments. The twenty system designs use a different list, in [system-designs/principles.md](../system-designs/principles.md).
 
 ## The short answer
 

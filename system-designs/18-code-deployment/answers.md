@@ -79,13 +79,13 @@ A dead build worker returns the job by lease. A dead agent is a machine that doe
 
 ### Leave these until asked
 
-Feature flags (a different system, for behavior inside a running binary), database migrations (often want to run before the binary, as a step the controller waits on), and multi-tenant build isolation. The build worker is untrusted with respect to the source it compiles only in the sense that it must not be able to publish an artifact under another service's name. Signing the artifact and checking the signature on the agent is the line to add when they ask about supply chain.
+Database migrations (often want to run before the binary, as a step the controller waits on) and multi-tenant build isolation. The build worker is untrusted with respect to the source it compiles only in the sense that it must not be able to publish an artifact under another service's name. Signing the artifact and checking the signature on the agent is the line to add when they ask about supply chain.
 
 ## Decision review
 
 **The canary is healthy but checkout conversion drops. The release also changed a schema. Would you roll back?**
 
-Readiness shows that processes started. Compare checkout success for matched traffic and inspect errors by version. At 1% of 100,000 hosts, a 10 GB artifact still moves 10 TB before cache savings at origin.
+Readiness shows that processes started. Compare checkout success for matched traffic and inspect errors by version. At 1% of 100,000 hosts, a 10 GB artifact still moves 10 TB before cache savings at origin. A canary is the slice that moved to the new artifact. Rollback is a pointer flip to the previous artifact on that slice. A feature flag is a third lever: it stops the new behavior inside a binary that stays. Use the flag when the schema has already moved and the previous binary cannot read the new rows. Two controllers awake at once are a fourth failure. Only the controller that holds the lease may change a slice's desired id. The generation on the command rejects a write from the controller that lost the lease.
 
 ### Prove it
 
@@ -103,7 +103,8 @@ Lessons: [principles](../principles.md).
 - **Build once.** The artifact is stored by hash. Every region and every rollback points at that id. Rebuilding per region would ship a binary you did not just test. Twelve-Factor separates build, release, and run.
 - **Claim check.** The deploy record holds the artifact id. The machines pull the bytes from a regional cache. The controller does not push 10 GB itself.
 - **Canary and rolling deploy.** A slice moves, health is checked, then the next slice. Old and new versions run together, so a bad slice stops inside a blast radius you chose. Rollback sets that slice's desired id to the previous artifact. It is not a second deploy.
-- **Control plane.** Desired version is one record per slice: service, slice, artifact id. Agents in that slice converge to it. A machine that was off during its slice's window pulls that slice's id when it returns.
+- **Control plane.** Desired version is one record per slice: service, slice, artifact id. Agents in that slice converge to it. A machine that was off during its slice's window pulls that slice's id when it returns. One leased controller writes that record. A second awake controller reads it.
+- **Feature flag.** The flag stops new behavior without putting the previous binary back. That is the lever when a schema change means rollback cannot read the rows the canary already wrote.
 - **Handshaking.** The rollout waits on a ready check after restart. A silent machine counts as not updated. Too many silences stop the rollout.
 - **Bulkhead.** One service deploys at a time. Other services are not in that lock. Two versions of one service racing is the mixed fleet you are avoiding.
 - **Back pressure.** The build queue is bounded. A new deploy is refused when the queue is full. Batches are the canary, not this principle. A regional cache and peer copies keep the origin from being the single pipe for every machine.

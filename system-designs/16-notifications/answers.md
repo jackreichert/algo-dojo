@@ -6,7 +6,7 @@ A campaign targets 3 million recipients in 30 minutes. The provider accepts 2,00
 
 ## Basic answer
 
-Accept an intent keyed by tenant, event, recipient and channel. Commit it with an outbox entry. Separate urgent and bulk queues feed workers with independent provider budgets. Check current preferences and expiry immediately before dispatch. Record provider id and callbacks separately from user receipt.
+Accept an intent keyed by tenant, event, recipient and channel. Commit it with an outbox entry. Separate urgent and bulk queues feed workers with independent provider budgets. Check current preferences and expiry immediately before dispatch. Record provider id and callbacks separately from user receipt. A send that fails a fixed number of attempts leaves the urgent queue for a dead-letter channel. Messaging owns that channel and any replay. A poison message does not stay at the head of the urgent queue.
 
 ## Advanced answer
 

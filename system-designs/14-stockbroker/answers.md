@@ -40,7 +40,7 @@ For a buy capped at 100 units of cash, a fill costing 36 leaves 64 reserved. Rec
 
 ### Reconciliation
 
-Run callbacks and query responses through the same transaction. If cancellation says five shares traded and only three are recorded, fetch the missing executions before releasing the remainder. A timeout or temporary absence in a lookup cannot prove rejection. Require definitive closure that rules out a delayed send, or keep the reserve and escalate to an owner.
+Before the first call to the venue, store the client's idempotency key on the trade. If a response arrives, store the venue's id on that same row. One trace id joins the key, the trade, and the callback. A retry reads the row. It does not mint a new key. Run callbacks and query responses through the same transaction. If cancellation says five shares traded and only three are recorded, fetch the missing executions before releasing the remainder. A timeout or temporary absence in a lookup cannot prove rejection. Require definitive closure that rules out a delayed send, or keep the reserve and escalate to an owner.
 
 ### Spikes
 

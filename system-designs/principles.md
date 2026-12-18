@@ -104,6 +104,10 @@ Split rows by a key so one machine does not hold the table. Hash the key when yo
 
 A hot key defeats both. One Reddit post, one Amazon SKU, one celebrity account. The fix is to isolate that key: a cache, a queue of deltas, a waiting room, or extra stripes whose counts you add at read time. Name the hot key out loud. It is the part of the design that breaks first.
 
+### Write path and read path
+
+An append-only log of votes or clicks is written in order and almost never updated in place. That store wants a structure that accepts sequential writes and merges them in the background. Interviewers call that an LSM tree. A score row, a folder listing, and a prefix lookup want a structure that stays sorted, so a range or a point read is cheap. That is a B-tree. Putting the click log in the same B-tree as the daily total makes the write path do the read path's work.
+
 ### Replication lag
 
 A replica is behind its primary. [Theme 15](https://github.com/jackreichert/mithril/blob/main/Resources/Themes/15-Distributed-Systems.md) says you pick the consistency a read needs. A product page, a feed, and a search pin can be a few seconds old. A vote that must match the arrow, a seat that must not sell twice, and a balance that must not go negative read and write the primary.
@@ -160,9 +164,13 @@ The binary you tested is the binary you ship. Rebuilding per region creates a se
 
 [Release It! chapter 13](https://github.com/jackreichert/mithril/blob/main/Resources/Books/Domain-Systems-Design/13-Release-It.md): move a slice of the fleet, watch health, then move the next slice. Old and new versions run at the same time, so the protocol between them has to tolerate that. Rollback points the fleet at the previous artifact id. It does not rebuild.
 
+### Feature flag
+
+A canary moves a binary onto a slice of machines. A flag turns a behavior on for a slice of traffic inside a binary that is already running. When a schema has moved and the old binary cannot read the new rows, pointing the slice back at the old artifact does not undo the data. The flag stops the new behavior. Repair goes forward.
+
 ### Control plane
 
-A record of what should be running, separate from what is running. Agents converge toward it. A machine that was off during the rollout catches up from that record. [Release It! chapter 10](https://github.com/jackreichert/mithril/blob/main/Resources/Books/Domain-Systems-Design/13-Release-It.md) calls this the control plane.
+A record of what should be running, separate from what is running. Agents converge toward it. A machine that was off during the rollout catches up from that record. [Release It! chapter 10](https://github.com/jackreichert/mithril/blob/main/Resources/Books/Domain-Systems-Design/13-Release-It.md) calls this the control plane. Only the controller that holds the lease may change a slice's desired id. A second controller that is also awake reads that record. The generation on a command rejects a write from the controller that lost the lease.
 
 ### Handshaking
 
@@ -176,15 +184,15 @@ Data and holds that are no longer true get deleted or ignored. An expired Airbnb
 
 ### Transactional outbox
 
-Write the business change and a pending message in one local transaction. A relay can crash after sending but before marking the message sent. The receiver still needs a stable identity and atomic duplicate handling. Trace that crash in [notifications](15-notifications/question.md).
+Write the business change and a pending message in one local transaction. A relay can crash after sending but before marking the message sent. The receiver still needs a stable identity and atomic duplicate handling. Trace that crash in [notifications](16-notifications/question.md).
 
 ### Fencing
 
-A lease can expire while a worker is paused. Give each new owner a higher generation and require the destination to reject stale generations. A check made only by the old worker leaves a race. Try [tenant migration](17-tenant-migration/question.md).
+A lease can expire while a worker is paused. Give each new owner a higher generation and require the destination to reject stale generations. A check made only by the old worker leaves a race. Try [tenant migration](19-tenant-migration/question.md).
 
 ### Recovery objectives
 
-A recovery time objective sets the target duration of interruption. A recovery point objective bounds tolerable data loss measured in time. Measure both during a drill, including the time to notice failure and verify restored data. Compare regional loss with accidental deletion in [regional recovery](18-regional-recovery/question.md).
+A recovery time objective sets the target duration of interruption. A recovery point objective bounds tolerable data loss measured in time. Measure both during a drill, including the time to notice failure and verify restored data. Compare regional loss with accidental deletion in [regional recovery](20-regional-recovery/question.md).
 
 ### Backlog recovery
 
@@ -192,7 +200,7 @@ With a backlog of B items, service rate S and continuing arrivals A, drain time 
 
 ### Reversibility
 
-Restoring an old binary cannot withdraw an email or reverse an incompatible write. Identify the first irreversible effect and decide whether you need a compatibility window, compensation or manual repair. Practice with [deployment](13-code-deployment/question.md).
+Restoring an old binary cannot withdraw an email or reverse an incompatible write. Identify the first irreversible effect and decide whether you need a compatibility window, compensation or manual repair. Practice with [deployment](18-code-deployment/question.md).
 
 ## A check
 
